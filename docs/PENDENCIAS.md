@@ -46,5 +46,4 @@ O `PAINEL.md` do `minha-empresa` continua sem commit (o comando de commit foi bl
 | P-31 | O motor trouxe as regras de direito e ética da igreja (louvor mudo, imagem de fiel). Elas foram ratificadas pela liderança? | B | Fase 2 | Levar `projeto/restricoes.md` à liderança |
 | P-32 | Máscara da pessoa (PyTorch) ou detecção de rosto para posicionar o vermelho? | O | Fase 3 | Rosto primeiro; medir; só então decidir a máscara |
 | P-33 | A referência de edição (REF-F) põe a legenda em três tamanhos **sobre o peito** do orador. Substitui a regra do vermelho acima da cabeça, ou é uso de capa? | B | Fase 3 | Decidir olhando as duas versões lado a lado |
-| P-34 | O verificador de neutro e de pele (IG12) falha em palco com LED colorido, como na REF-F. Ajustar a régua ou mascarar o fundo? | O | Fase 3 | Máscara do fundo, medir primeiro |
-| P-35 | Enviar o vídeo da REF-F (gravação de tela serve) e os slides da REF-E; só vi a capa de cada um | B | Fase 3 | Gravação de tela no Drive |
+| P-34 | A REF-F tem luma média 68 (o IG13 exige 70 a 150) e fundo de LED azul (o IG12 exige neutro). Recalibrar as réguas se esse for o alvo de imagem? | O | Fase 3 | Decidir o alvo de cor primeiro; depois recalibrar |

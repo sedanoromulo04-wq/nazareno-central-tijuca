@@ -87,3 +87,8 @@ Motivo: o dono pediu o modelo oficial de edição de vídeo com as legendas vali
 Fato: o motor da igreja está na branch `claude/notebook-2026-10-31` do `minha-empresa`, não na `master`. O **estilo** de legenda (branca com palavra-chave em vermelho gigante, acima da cabeça) é decisão do dono de 27/10/2026. As 5 peças do lote 1 **não foram aprovadas por humano**: duas `travada`, duas reprovadas em um critério, uma `produzida`.
 Decisão: copiar como **referência de leitura** em `referencia/minha-empresa/`, documentar (`LEGENDAS.md`, `MOTOR-VIDEO.md`) e só então extrair para `nucleo/render/` em etapas validadas. O motor original não roda daqui.
 Descartado: copiar o motor inteiro para o núcleo e rodar, por causa do acoplamento a `lutas`, do estilo fixo no código, de dependências do Windows e do peso.
+
+### D-018 · 2026-12-01 · Análise completa das referências de edição e carrossel
+Motivo: o dono pediu a análise de legenda, enquadramento, efeito visual, filtro e tratamento, feita por mim com as ferramentas disponíveis.
+Feito: o vídeo inteiro da REF-F e os 7 slides da REF-E foram obtidos pela página pública de incorporação do Instagram, sem login, medidos (cortes, cor, loudness) e analisados quadro a quadro. Os arquivos ficaram fora do repositório por serem de terceiros. Resultado em `projeto/design/referencias-edicao.md`. Resolve a P-35.
+Achados principais: abertura pela frase-tese, 4 flashes nas mudanças de seção, legenda em dois modos (corrida pequena e 2 frases de impacto em branco e vermelho sobre o corpo), duas câmeras, imagem escura e fria com pele quente, −14,2 LUFS com faixa de 2 LU; carrossel de recap em 3:4 com 7 slides.
