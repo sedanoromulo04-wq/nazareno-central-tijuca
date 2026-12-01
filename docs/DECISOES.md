@@ -92,3 +92,9 @@ Descartado: copiar o motor inteiro para o núcleo e rodar, por causa do acoplame
 Motivo: o dono pediu a análise de legenda, enquadramento, efeito visual, filtro e tratamento, feita por mim com as ferramentas disponíveis.
 Feito: o vídeo inteiro da REF-F e os 7 slides da REF-E foram obtidos pela página pública de incorporação do Instagram, sem login, medidos (cortes, cor, loudness) e analisados quadro a quadro. Os arquivos ficaram fora do repositório por serem de terceiros. Resultado em `projeto/design/referencias-edicao.md`. Resolve a P-35.
 Achados principais: abertura pela frase-tese, 4 flashes nas mudanças de seção, legenda em dois modos (corrida pequena e 2 frases de impacto em branco e vermelho sobre o corpo), duas câmeras, imagem escura e fria com pele quente, −14,2 LUFS com faixa de 2 LU; carrossel de recap em 3:4 com 7 slides.
+
+### D-019 · 2026-12-01 · Modelo de edição atual e templates de reel e carrossel salvos
+Pedido do dono: "o modelo é esse novo; o do vídeo e o do carrossel são templates para deixar salvos".
+Decisão: o modelo de legenda atual é o da nova referência (corrida pequena + no máximo 2 frases de impacto em branco e vermelho, sobre o corpo). O vermelho gigante acima da cabeça vira **modelo anterior**, mantido como alternativa. A estrutura do Reel e a do carrossel de 7 slides ficam salvas como templates em `nucleo/templates/` (estrutura, sem conteúdo de terceiros), com os valores da igreja em `projeto/templates/` e `projeto/estilo.json`.
+Resolve: P-33. Reduz o peso de P-32 (máscara de pessoa deixa de ser requisito).
+Cuidado: os valores vêm de **uma** referência, medidos e marcados com `fonte: "referencia"`; são ponto de partida, não regra.

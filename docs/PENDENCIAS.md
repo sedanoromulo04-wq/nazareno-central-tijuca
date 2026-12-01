@@ -44,6 +44,7 @@ O `PAINEL.md` do `minha-empresa` continua sem commit (o comando de commit foi bl
 | P-29 | Ver os 5 Reels do lote 1 do `minha-empresa` e dizer se a legenda vermelho-gigante está **realmente** aprovada (as peças estão na máquina do dono, fora do git) | B | Fase 3 | Rodar a prova 3.0 no computador do dono com um take real |
 | P-30 | As decisões abertas da revisão de 27/10: hook de capa, IG12 (mão no rosto), IG15 (teclado ao vivo), destravar `agora-nao` e `casa-vazia` | O | Fase 3 | Decidir no contexto desta central, já que o projeto da igreja migra para cá |
 | P-31 | O motor trouxe as regras de direito e ética da igreja (louvor mudo, imagem de fiel). Elas foram ratificadas pela liderança? | B | Fase 2 | Levar `projeto/restricoes.md` à liderança |
-| P-32 | Máscara da pessoa (PyTorch) ou detecção de rosto para posicionar o vermelho? | O | Fase 3 | Rosto primeiro; medir; só então decidir a máscara |
-| P-33 | A referência de edição (REF-F) põe a legenda em três tamanhos **sobre o peito** do orador. Substitui a regra do vermelho acima da cabeça, ou é uso de capa? | B | Fase 3 | Decidir olhando as duas versões lado a lado |
+| P-32 | Máscara da pessoa deixou de ser requisito com D-019 (o texto de impacto fica sobre o corpo). Ainda há uso para ela na capa e na posição da corrida? | O | Fase 3 | Provavelmente não; reavaliar depois do primeiro render |
 | P-34 | A REF-F tem luma média 68 (o IG13 exige 70 a 150) e fundo de LED azul (o IG12 exige neutro). Recalibrar as réguas se esse for o alvo de imagem? | O | Fase 3 | Decidir o alvo de cor primeiro; depois recalibrar |
+| P-36 | Confirmar com o dono os valores do template de reel (acento `#F31708`, no máximo 2 frases de impacto, corrida a 47% da altura) e escolher as fontes (a da referência não foi identificada) | B | Fase 3 | Ver o primeiro render e ajustar |
+| P-37 | Qual acento de cor para o carrossel de recap (a referência usa amarelo e lilás)? | O | Fase 5 | Um acento só, da paleta da casa |

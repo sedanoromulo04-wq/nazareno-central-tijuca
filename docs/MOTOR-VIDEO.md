@@ -28,6 +28,15 @@ Mais: a skill `editar-reel-igreja` (a sequência de 18 passos) e uma peça-model
 | Direito e ética no corte | Louvor de terceiros mudo; risco de imagem por take; palavra incerta fica fora |
 | Publicação humana | A skill não publica nem aprova |
 
+## 2.1 Efeito da decisão D-019
+
+O dono escolheu como modelo a legenda "corrida e impacto" (`LEGENDAS.md`). O motor de referência só implementa o vermelho-gigante. Portanto:
+
+- a etapa 3.2 passa a ser **escrever o módulo novo** de legenda corrida e de impacto, e não só tornar o antigo configurável;
+- a posição do vermelho **acima da cabeça** (e a máscara de pessoa, P-32) **deixa de ser requisito** do modelo atual; o texto de impacto fica sobre o corpo;
+- o módulo antigo continua útil como modelo de código para posição, zona segura e correção de métrica de fonte;
+- os verificadores IG12 e IG13 precisam de recalibração para a imagem escura e fria do template (P-34).
+
 ## 3. O que choca e precisa de decisão
 
 | Ponto | Problema | Direção |

@@ -39,6 +39,7 @@ Uma central local que organiza a produção de conteúdo de um projeto de market
 | Artes estáticas: método de design com IA | `docs/ARTES.md` |
 | Design da igreja: famílias, paletas, prompts | `projeto/design/` |
 | Legenda validada e motor de vídeo de referência | `docs/LEGENDAS.md`, `docs/MOTOR-VIDEO.md`, `referencia/minha-empresa/` |
+| Templates salvos (reel de corte com impacto, carrossel de recap) | `nucleo/templates/`, `projeto/templates/` |
 | Termos fixos | `docs/GLOSSARIO.md` |
 | Decisões datadas | `docs/DECISOES.md` |
 | Perguntas abertas | `docs/PENDENCIAS.md` |

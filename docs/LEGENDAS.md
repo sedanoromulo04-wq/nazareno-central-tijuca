@@ -1,4 +1,10 @@
-# Legendas: o modelo validado
+# Legendas
+
+> **Atualização (2026-12-01, D-019).** O dono decidiu que o **modelo atual** é o da nova referência de edição: legenda **corrida pequena** (branco, centro do quadro) mais **no máximo 2 frases de impacto** em branco e vermelho, com tamanhos misturados, sobre o corpo. A especificação está em `nucleo/templates/reel-corte-fala-impacto.json` e `projeto/estilo.json` (`legenda`). O modelo "branco grande com vermelho gigante acima da cabeça", descrito abaixo, passa a ser **modelo anterior**: mantido como alternativa de teste e como documentação do motor de referência, não como padrão.
+>
+> Consequência: o motor de referência (`referencia/minha-empresa/`) **não implementa o modelo atual**. Falta escrever o módulo de legenda corrida e de impacto (`docs/MOTOR-VIDEO.md`, etapa 3.2).
+
+# Modelo anterior (vermelho gigante): o que estava validado
 
 Fonte: motor `igreja` do `minha-empresa` (`referencia/minha-empresa/`). Este documento descreve o **estilo de legenda aprovado pelo dono**, o que foi **verificado por código** e o que **ainda não foi validado**. Camada: o mecanismo é de núcleo, o estilo é de projeto (`projeto/estilo.json`).
 
