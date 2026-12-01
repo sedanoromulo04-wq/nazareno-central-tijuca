@@ -218,7 +218,7 @@ def render_slide(spec, fundo_path, saida):
         if spec.get("apoio"):
             f = F("apoio", 40)
             for ln in quebrar(d, spec["apoio"], f, 940):
-                texto(d, (70, y+44), ln, f, ct); y += 56
+                texto(d, (70, y+70), ln, f, ct); y += 56
         if spec.get("cta"):
             faixa_horario(d, 70+300, 1260, spec["cta"][0], spec["cta"][1], ct)
         texto(d, (70, 1370), spec["rodape"].upper(), F("rotulo", 22), ct, esp=6)
