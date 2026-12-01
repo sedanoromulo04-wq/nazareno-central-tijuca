@@ -1,0 +1,18 @@
+{
+  "id": "q-q-oracao",
+  "familia": "Q",
+  "fundo": "rodada2/p3.png",
+  "paleta": {
+    "texto": "#F2EBDD",
+    "destaque": "#8FB0E8"
+  },
+  "rodape": "Igreja do Nazareno · Tijuca · RJ",
+  "texto": [
+    "Senhor, que esta semana eu te encontre em cada passo.",
+    "Que eu descanse em ti."
+  ],
+  "assinatura": "Oração da semana",
+  "dia": "Quinta",
+  "hora": "19h30",
+  "corpo_px": 74
+}

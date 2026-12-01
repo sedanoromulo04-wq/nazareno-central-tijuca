@@ -1,0 +1,18 @@
+{
+  "id": "d-f-anil",
+  "familia": "F",
+  "fundo": "rodada2/p2.png",
+  "paleta": {
+    "texto": "#F6F1E6",
+    "destaque": "#F6F1E6",
+    "sombra": "#2A3F78"
+  },
+  "rodape": "Igreja do Nazareno · Tijuca · RJ",
+  "titulo": [
+    "Culto",
+    "de Domingo"
+  ],
+  "dia": "Domingo",
+  "faixa": "Toda semana às 19h",
+  "gigante": "19H"
+}
