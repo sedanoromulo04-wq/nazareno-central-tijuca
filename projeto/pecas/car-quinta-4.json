@@ -1,0 +1,21 @@
+{
+  "id": "car-quinta-4",
+  "familia": "S",
+  "fundo": "rodada2/p1.png",
+  "paleta": {
+    "texto": "#F7F1E4",
+    "destaque": "#F0D39E"
+  },
+  "rotulo": "Palavra",
+  "n": 4,
+  "total": 7,
+  "linhas": [
+    "Palavra"
+  ],
+  "px": 230,
+  "y": 600,
+  "rodape": "Igreja do Nazareno · Tijuca · RJ",
+  "escuro": 0.7,
+  "cobertura": true,
+  "apoio": "Uma mensagem simples da Bíblia para a vida de segunda a sexta."
+}

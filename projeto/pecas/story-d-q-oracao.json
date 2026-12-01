@@ -1,0 +1,19 @@
+{
+  "id": "story-d-q-oracao",
+  "familia": "Q",
+  "fundo": "rodada2/p5.png",
+  "paleta": {
+    "texto": "#F2EBDD",
+    "destaque": "#D8B56A"
+  },
+  "rodape": "Igreja do Nazareno · Tijuca · RJ",
+  "texto": [
+    "Obrigado, Senhor, por mais um dia de graça.",
+    "Faz de nós um só coração."
+  ],
+  "assinatura": "Oração da semana",
+  "dia": "Domingo",
+  "hora": "19h",
+  "corpo_px": 74,
+  "formato": "story"
+}

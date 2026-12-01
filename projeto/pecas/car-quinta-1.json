@@ -1,0 +1,23 @@
+{
+  "id": "car-quinta-1",
+  "familia": "S",
+  "fundo": "rodada1/p3.png",
+  "paleta": {
+    "texto": "#F7F1E4",
+    "destaque": "#F0D39E"
+  },
+  "rotulo": "Quinta-feira",
+  "n": 1,
+  "total": 7,
+  "linhas": [
+    "Como é um",
+    "culto de",
+    "quinta?"
+  ],
+  "px": 190,
+  "y": 540,
+  "rodape": "Igreja do Nazareno · Tijuca · RJ",
+  "escuro": 0.7,
+  "cobertura": true,
+  "apoio": "Toda semana, às 19h30. Um guia rápido para quem nunca veio."
+}

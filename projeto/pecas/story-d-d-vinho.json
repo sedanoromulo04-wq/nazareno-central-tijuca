@@ -1,0 +1,21 @@
+{
+  "id": "story-d-d-vinho",
+  "familia": "D",
+  "fundo": "rodada2/p1.png",
+  "paleta": {
+    "texto": "#F0D39E",
+    "destaque": "#E58A8A",
+    "sombra": "#7A1424"
+  },
+  "rodape": "Igreja do Nazareno · Tijuca · RJ",
+  "kicker": "Todo domingo",
+  "titulo": [
+    "Culto",
+    "de Domingo"
+  ],
+  "dia": "Domingo",
+  "hora": "19h",
+  "referencia": "“Entrai por suas portas com ações de graças.” Sl 100:4",
+  "espelhar": false,
+  "formato": "story"
+}

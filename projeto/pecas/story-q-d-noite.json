@@ -1,0 +1,20 @@
+{
+  "id": "story-q-d-noite",
+  "familia": "D",
+  "fundo": "rodada1/p3.png",
+  "paleta": {
+    "texto": "#F0D39E",
+    "destaque": "#8FB0E8",
+    "sombra": "#1B3E8F"
+  },
+  "rodape": "Igreja do Nazareno · Tijuca · RJ",
+  "kicker": "Toda quinta-feira",
+  "titulo": [
+    "Culto",
+    "de Quinta"
+  ],
+  "dia": "Quinta-feira",
+  "hora": "19h30",
+  "referencia": "“Vinde a mim.” Mt 11:28",
+  "formato": "story"
+}

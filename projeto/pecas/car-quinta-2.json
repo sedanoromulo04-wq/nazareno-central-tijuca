@@ -1,0 +1,22 @@
+{
+  "id": "car-quinta-2",
+  "familia": "S",
+  "fundo": "rodada2/p5.png",
+  "paleta": {
+    "texto": "#F7F1E4",
+    "destaque": "#F0D39E"
+  },
+  "rotulo": "Chegue",
+  "n": 2,
+  "total": 7,
+  "linhas": [
+    "Chegue",
+    "como está"
+  ],
+  "px": 170,
+  "y": 560,
+  "rodape": "Igreja do Nazareno · Tijuca · RJ",
+  "escuro": 0.7,
+  "cobertura": true,
+  "apoio": "Sem roupa especial, sem cobrança. Tem lugar para você."
+}

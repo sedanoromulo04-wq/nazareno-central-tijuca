@@ -1,0 +1,26 @@
+{
+  "id": "car-quinta-7",
+  "familia": "S",
+  "fundo": "rodada2/p2.png",
+  "paleta": {
+    "texto": "#F7F1E4",
+    "destaque": "#F0D39E"
+  },
+  "rotulo": "Convite",
+  "n": 7,
+  "total": 7,
+  "linhas": [
+    "Vem",
+    "com a gente"
+  ],
+  "px": 180,
+  "y": 520,
+  "rodape": "Igreja do Nazareno · Tijuca · RJ",
+  "escuro": 0.7,
+  "cobertura": true,
+  "apoio": "Traga alguém. Toda quinta-feira.",
+  "cta": [
+    "Quinta",
+    "19h30"
+  ]
+}

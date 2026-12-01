@@ -1,0 +1,19 @@
+{
+  "id": "story-d-v-petroleo",
+  "familia": "V",
+  "fundo": "rodada1/p1.png",
+  "paleta": {
+    "texto": "#FFFFFF",
+    "destaque": "#7FD0C6"
+  },
+  "rodape": "Igreja do Nazareno · Tijuca · RJ",
+  "kicker": "Domingo às 19h",
+  "titulo": [
+    "Venha",
+    "adorar"
+  ],
+  "apoio": "Louvor, Palavra e comunhão. Traga quem você ama.",
+  "dia": "Domingo",
+  "hora": "19h",
+  "formato": "story"
+}

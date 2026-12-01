@@ -1,0 +1,21 @@
+{
+  "id": "car-quinta-3",
+  "familia": "S",
+  "fundo": "rodada1/p1.png",
+  "paleta": {
+    "texto": "#F7F1E4",
+    "destaque": "#F0D39E"
+  },
+  "rotulo": "Louvor",
+  "n": 3,
+  "total": 7,
+  "linhas": [
+    "Louvor"
+  ],
+  "px": 230,
+  "y": 600,
+  "rodape": "Igreja do Nazareno · Tijuca · RJ",
+  "escuro": 0.7,
+  "cobertura": true,
+  "apoio": "Cantamos juntos. Se não souber a letra, é só ouvir e acompanhar."
+}

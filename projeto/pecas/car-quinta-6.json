@@ -1,0 +1,21 @@
+{
+  "id": "car-quinta-6",
+  "familia": "S",
+  "fundo": "rodada1/p3.png",
+  "paleta": {
+    "texto": "#F7F1E4",
+    "destaque": "#F0D39E"
+  },
+  "rotulo": "Comunhão",
+  "n": 6,
+  "total": 7,
+  "linhas": [
+    "Comunhão"
+  ],
+  "px": 200,
+  "y": 600,
+  "rodape": "Igreja do Nazareno · Tijuca · RJ",
+  "escuro": 0.7,
+  "cobertura": true,
+  "apoio": "No fim, um abraço, uma conversa e o café, se der tempo."
+}

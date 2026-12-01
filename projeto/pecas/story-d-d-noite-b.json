@@ -1,0 +1,20 @@
+{
+  "id": "story-d-d-noite-b",
+  "familia": "D",
+  "fundo": "rodada1/p6.png",
+  "paleta": {
+    "texto": "#FFFFFF",
+    "destaque": "#C9B8FF",
+    "sombra": "#2B1B8A"
+  },
+  "rodape": "Igreja do Nazareno · Tijuca · RJ",
+  "kicker": "Domingo · 19h",
+  "titulo": [
+    "Esperança",
+    "viva"
+  ],
+  "dia": "Domingo",
+  "hora": "19h",
+  "referencia": "“Em ti, Senhor, esperamos.” Sl 33:22",
+  "formato": "story"
+}

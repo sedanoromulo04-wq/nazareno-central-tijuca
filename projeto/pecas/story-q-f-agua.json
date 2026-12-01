@@ -1,0 +1,18 @@
+{
+  "id": "story-q-f-agua",
+  "familia": "F",
+  "fundo": "rodada2/p4.png",
+  "paleta": {
+    "texto": "#F0D39E",
+    "destaque": "#F0D39E"
+  },
+  "rodape": "Igreja do Nazareno · Tijuca · RJ",
+  "titulo": [
+    "Culto",
+    "de Quinta"
+  ],
+  "dia": "Quinta-feira",
+  "faixa": "Toda semana às 19h30",
+  "gigante": "19H30",
+  "formato": "story"
+}

@@ -88,6 +88,8 @@ def faixa_horario(d, cx, y, dia, hora, cor, cor_fundo=None):
     texto(d, (cx, y + 4), t, f, cor, esp=5, ancora="c")
 
 def render(spec, fundo_path, saida):
+    if spec.get("formato") == "story": return render_story(spec, fundo_path, saida)
+    if spec["familia"] == "S": return render_slide(spec, fundo_path, saida)
     fam = spec["familia"]; p = spec["paleta"]
     cor_t, cor_d = hexc(p["texto"]), hexc(p["destaque"])
     im = fundo(fundo_path, spec)
@@ -122,7 +124,7 @@ def render(spec, fundo_path, saida):
             texto(d, (70, y), ln.upper(), f, cor_t); y += int(f.size * 1.08)
         f = F("apoio", 38)
         y += 26
-        for ln in quebrar(d, spec["apoio"], f, 980):
+        for ln in quebrar(d, spec["apoio"], f, 940):
             texto(d, (70, y + 14), ln, f, cor_t); y += 52
         faixa_horario(d, 70 + 250, y + 40, spec["dia"], spec["hora"], cor_t)
         texto(d, (70, 1275), spec["rodape"].upper(), F("rotulo", 22), cor_t, esp=6)
@@ -164,6 +166,67 @@ def render(spec, fundo_path, saida):
 
     im = grao(im, 9)
     im.convert("RGB").save(saida, quality=95)
+
+def render_story(spec, fundo_path, saida, SH=1920):
+    import tempfile
+    base = dict(spec); base["formato"] = "feed"
+    # fundo em 1080x1920; o miolo 1080x1350 é centralizado
+    bg = Image.open(fundo_path).convert("RGB")
+    r = max(W / bg.width, SH / bg.height)
+    bg = bg.resize((int(bg.width*r)+1, int(bg.height*r)+1), Image.LANCZOS)
+    x = (bg.width - W)//2; y0 = int((bg.height - SH) * spec.get("ancora_y", 0.5))
+    bg = bg.crop((x, y0, x+W, y0+SH))
+    dy = (SH - H)//2
+    with tempfile.TemporaryDirectory() as t:
+        fp = os.path.join(t, "m.png"); bg.crop((0, dy, W, dy+H)).save(fp)
+        mid = os.path.join(t, "o.png"); render(base, fp, mid)
+        art = Image.open(mid).convert("RGBA")
+    canvas = bg.convert("RGBA")
+    # escurece topo e base do story para continuar a vinheta
+    canvas = degrade_base_h(canvas, SH)
+    m = Image.new("L", (W, H), 255)
+    for i in range(140):
+        v = int(255*i/140); m.paste(v, (0, i, W, i+1)); m.paste(v, (0, H-1-i, W, H-i))
+    canvas.paste(art, (0, dy), m)
+    canvas.convert("RGB").save(saida, quality=95)
+
+def degrade_base_h(im, SH):
+    ov = Image.new("RGBA", im.size, (0,0,0,0)); d = ImageDraw.Draw(ov)
+    for y in range(SH):
+        a = int(150 * max(0, 1 - y/420)) if y < 420 else int(150 * max(0, (y-(SH-420))/420))
+        d.line((0, y, W, y), fill=(0,0,0,min(a,150)))
+    return Image.alpha_composite(im, ov)
+
+def render_slide(spec, fundo_path, saida):
+    SW, SH = 1080, 1440
+    global H
+    h0 = H; H = SH
+    try:
+        p = spec["paleta"]; ct, cd = hexc(p["texto"]), hexc(p["destaque"])
+        im = fundo(fundo_path, spec)
+        im = degrade_base(im, 0.0 if spec.get("cobertura") else 0.35, 1.0, spec.get("escuro", 0.75))
+        d = ImageDraw.Draw(im, "RGBA"); cx = W//2
+        d.rectangle((0,0,W,12), fill=cd)
+        texto(d, (70, 70), spec["rotulo"].upper(), F("rotulo", 26), cd, esp=8)
+        texto(d, (W-70, 70), f'{spec["n"]}/{spec["total"]}', F("rotulo", 26), ct, esp=4, ancora="r")
+        y = spec.get("y", 560)
+        for ln in spec["linhas"]:
+            nome = spec.get("fonte", "titulo")
+            f = ajustar(d, ln.upper() if nome=="titulo" else ln, nome, 940, spec.get("px", 190))
+            texto(d, (70, y), ln.upper() if nome=="titulo" else ln, f, cd if ln.startswith("*") is False and spec.get("acento")==ln else ct)
+            y += int(f.size*1.1)
+        if spec.get("apoio"):
+            f = F("apoio", 40)
+            for ln in quebrar(d, spec["apoio"], f, 940):
+                texto(d, (70, y+44), ln, f, ct); y += 56
+        if spec.get("cta"):
+            faixa_horario(d, 70+300, 1260, spec["cta"][0], spec["cta"][1], ct)
+        texto(d, (70, 1370), spec["rodape"].upper(), F("rotulo", 22), ct, esp=6)
+        if spec["n"] < spec["total"]: texto(d, (W-70, 1370), "DESLIZE  →", F("rotulo", 22), cd, esp=6, ancora="r")
+        im = grao(im, 9) if False else im
+        im.convert("RGB").save(saida, quality=95)
+    finally:
+        H = h0
 
 if __name__ == "__main__":
     spec = json.load(open(sys.argv[1], encoding="utf-8"))
