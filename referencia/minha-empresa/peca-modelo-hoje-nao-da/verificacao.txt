@@ -1,0 +1,34 @@
+OK  IG1  duração 16.50 s (12–90)
+OK  IG2  voz 15.70 + preto 0.8 = 16.50 s, arquivo 16.50 s; planos 15.70 s
+OK  IG3  6 planos, menor 1.30 s
+OK  IG4  6 plano(s) de vídeo do material do cliente, 0 imagem(ns) em producao/reels/igreja/2026-10-25-hoje-nao-da/ilustracoes/
+OK  IG5  legenda em y=1180; 0 destaque(s) -
+OK  IG6  voz -16 LUFS, trilha -28.1 LUFS, margem 12.1 LU
+OK  IG7  final -13.6 LUFS, pico real -2.3 dBTP
+OK  IG8  final.srt, 20 pedaços, até 3 palavras por pedaço
+OK  IG9  luma média 0.0 nos últimos 15 quadros (< 20)
+OK  IG10  final 1080x1920; fonte IMG_5740.MOV desrotacionada 1080x1920 (rotação -90)
+OK  IG11  6 plano(s) de câmera e 4 bloco(s) de voz com perfil (IMG_5740); 0 estabilizado(s)
+OK  IG12  12 quadro(s) com neutro (pior |R−G| 1.0, |B−G| 1.8; limite 4); 12 quadro(s) com pele (ângulo 124/122/125/126/123/125/126/128/127/129/128/125°; faixa 111–135)
+OK  IG13  luma média 97.3 (70–150); estourado máx 0.00 % (≤ 2); esmagado máx 3.41 % (≤ 6) em 12 quadros
+OK  IG14  nenhum plano ficou estabilizado (tremor medido ≤ 0,7 px, plano < 1,5 s ou estabilização revertida por não reduzir o tremor: 0 revertido(s))
+OK  IG15  voz tratada: piso -49.3 dB, fala -12.1 dB, margem 37.1 dB (≥ 30; bruto 19.8); 250–350 Hz 3.48 % (bruto 6.03 %, não pode subir); pico 0.7946 (< 0,99)
+OK  IG16  ΔE entre planos consecutivos: 0.8, 1.1, 3.1, 3.2, 0.8 (≤ 8)
+
+família igreja: todos os critérios passaram (IG1–IG16)
+
+verificar-video — final.mp4
+
+  ok      arquivo presente (9.6 MB)
+  ok      dimensão 1080×1920
+  ok      faixa de áudio presente
+  ok      áudio e vídeo do mesmo tamanho (dif. 0.00s)
+  ok      duração 16.5s dentro de 10–90s
+  ok      SRT presente
+  ok      modelo verificado: igreja
+  ok      volume final -13.6 LUFS
+  ok      pico -2.3 dBFS, sem clipping
+  aviso   família `igreja`: os critérios do modelo são medidos por producao/video/igreja/verificar.js, que precisa rodar também
+
+OK — 9 critérios verificados por código. 1 aviso(s) para o humano ler.
+

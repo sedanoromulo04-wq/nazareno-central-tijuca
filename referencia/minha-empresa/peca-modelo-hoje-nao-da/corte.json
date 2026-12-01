@@ -1,0 +1,52 @@
+{
+ "chave": "hoje-nao-da",
+ "duracao_voz": 15.7,
+ "blocos": [
+  {
+   "take": "IMG_5740",
+   "arquivo": "clientes/igreja/material-recebido/culto-2026-10-25/media/IMG_5740.MOV",
+   "in": 41.55,
+   "out": 44.75,
+   "words": "clientes/igreja/material-recebido/culto-2026-10-25/catalogo/janelas/IMG_5740_28-61.json",
+   "texto": "Mas sabe o que você fala? Hoje não dá não, pastor."
+  },
+  {
+   "take": "IMG_5740",
+   "arquivo": "clientes/igreja/material-recebido/culto-2026-10-25/media/IMG_5740.MOV",
+   "in": 30.9,
+   "out": 39.85,
+   "words": "clientes/igreja/material-recebido/culto-2026-10-25/catalogo/janelas/IMG_5740_28-61.json",
+   "texto": "Só que existe um banquete que já foi posto pra você e o dono do banquete está te chamando todo dia."
+  },
+  {
+   "take": "IMG_5740",
+   "arquivo": "clientes/igreja/material-recebido/culto-2026-10-25/media/IMG_5740.MOV",
+   "in": 49.9,
+   "out": 52.15,
+   "words": "clientes/igreja/material-recebido/culto-2026-10-25/catalogo/janelas/IMG_5740_28-61.json",
+   "texto": "Pastorzão, hoje não dá pra mim não, pastor."
+  },
+  {
+   "take": "IMG_5740",
+   "arquivo": "clientes/igreja/material-recebido/culto-2026-10-25/media/IMG_5740.MOV",
+   "in": 52.25,
+   "out": 53.55,
+   "words": "clientes/igreja/material-recebido/culto-2026-10-25/catalogo/janelas/IMG_5740_28-61.json",
+   "texto": "Desculpa aí, pastor."
+  }
+ ],
+ "correcoes": [
+  {
+   "de": "pastor.",
+   "para": "pastor.",
+   "t": 44.46,
+   "take": "IMG_5740",
+   "por": "sem mudança (marca de conferência)"
+  }
+ ],
+ "excluido": [
+  "IMG_5740 28,0–29,5 ('Você nunca foi chamado por aqui de vez?'): frase incerta",
+  "IMG_5740 46,6–48,9 ('Desculpa. Hoje não dá não, pastor.'): a última palavra não tem tempo confiável no Whisper medium",
+  "IMG_5740 54,3–59,5: os dois modelos discordam ('enxergar'/'chegar na próxima')"
+ ]
+}

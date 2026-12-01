@@ -1,0 +1,242 @@
+{
+ "gerado_por": "producao/video/igreja/antes-depois.js",
+ "peca": "2026-10-25-hoje-nao-da",
+ "como_ler": "ANTES = mesmo trecho do bruto com o look antigo (sem tratamento); DEPOIS = imagem tratada (trabalho/video-limpo.mp4). Voz: bruta e tratada no mesmo volume (loudnorm linear).",
+ "voz_10s": {
+  "antes": {
+   "piso_db": -34,
+   "fala_db": -11.6,
+   "snr_db": 22.4,
+   "e250_350_pct": 5.84,
+   "e200_400_pct": 12.5,
+   "centroide_hz": 576,
+   "pico": 0.7961
+  },
+  "depois": {
+   "piso_db": -53.8,
+   "fala_db": -11.7,
+   "snr_db": 42.1,
+   "e250_350_pct": 2.66,
+   "e200_400_pct": 5.7,
+   "centroide_hz": 506,
+   "pico": 0.7796
+  },
+  "delta_snr_db": 19.7,
+  "delta_e250_350_pct": -3.18
+ },
+ "voz_peca_inteira": {
+  "antes": {
+   "piso_db": -31.8,
+   "fala_db": -12,
+   "snr_db": 19.8,
+   "e250_350_pct": 6.03,
+   "e200_400_pct": 11.9,
+   "centroide_hz": 552,
+   "pico": 0.7961
+  },
+  "depois": {
+   "piso_db": -48.9,
+   "fala_db": -12.1,
+   "snr_db": 36.8,
+   "e250_350_pct": 2.82,
+   "e200_400_pct": 6.1,
+   "centroide_hz": 559,
+   "pico": 0.7796
+  },
+  "delta_snr_db": 17,
+  "delta_e250_350_pct": -3.21
+ },
+ "imagem": {
+  "quadros": [
+   {
+    "plano": 0,
+    "perfil": "IMG_5740",
+    "t": 1.6
+   },
+   {
+    "plano": 1,
+    "perfil": "IMG_5740",
+    "t": 4.7
+   },
+   {
+    "plano": 2,
+    "perfil": "IMG_5740",
+    "t": 7.85
+   },
+   {
+    "plano": 3,
+    "perfil": "IMG_5740",
+    "t": 10.82
+   },
+   {
+    "plano": 4,
+    "perfil": "IMG_5740",
+    "t": 13.28
+   },
+   {
+    "plano": 5,
+    "perfil": "IMG_5740",
+    "t": 15.05
+   }
+  ],
+  "antes": {
+   "luma_media": 99.64,
+   "estourado_pct": 0,
+   "esmagado_pct": 2.14,
+   "neutro_R_menos_G": -0.76,
+   "neutro_B_menos_G": -5.74,
+   "pele_angulo": 136.59,
+   "ruido_area_escura_sigma": 0.92
+  },
+  "depois": {
+   "luma_media": 97.47,
+   "estourado_pct": 0,
+   "esmagado_pct": 1.43,
+   "neutro_R_menos_G": -1.13,
+   "neutro_B_menos_G": -2.07,
+   "pele_angulo": 126.86,
+   "ruido_area_escura_sigma": 0.54
+  },
+  "por_quadro": [
+   {
+    "plano": 0,
+    "perfil": "IMG_5740",
+    "t": 1.6,
+    "antes": {
+     "luma_media": 98.49,
+     "estourado_pct": 0,
+     "esmagado_pct": 5.18,
+     "neutro_R_menos_G": -0.01,
+     "neutro_B_menos_G": -7.04,
+     "pele_angulo": 137.66,
+     "ruido_area_escura_sigma": 0.77
+    },
+    "depois": {
+     "luma_media": 98.15,
+     "estourado_pct": 0,
+     "esmagado_pct": 3.19,
+     "neutro_R_menos_G": -0.49,
+     "neutro_B_menos_G": -3.22,
+     "pele_angulo": 126.42,
+     "ruido_area_escura_sigma": 0.5
+    }
+   },
+   {
+    "plano": 1,
+    "perfil": "IMG_5740",
+    "t": 4.7,
+    "antes": {
+     "luma_media": 99.32,
+     "estourado_pct": 0,
+     "esmagado_pct": 1.17,
+     "neutro_R_menos_G": -0.66,
+     "neutro_B_menos_G": -5.86,
+     "pele_angulo": 140.63,
+     "ruido_area_escura_sigma": 0.99
+    },
+    "depois": {
+     "luma_media": 96.18,
+     "estourado_pct": 0,
+     "esmagado_pct": 1.03,
+     "neutro_R_menos_G": -0.82,
+     "neutro_B_menos_G": -1.45,
+     "pele_angulo": 125.32,
+     "ruido_area_escura_sigma": 0.61
+    }
+   },
+   {
+    "plano": 2,
+    "perfil": "IMG_5740",
+    "t": 7.85,
+    "antes": {
+     "luma_media": 98.35,
+     "estourado_pct": 0,
+     "esmagado_pct": 1.85,
+     "neutro_R_menos_G": -0.91,
+     "neutro_B_menos_G": -5.63,
+     "pele_angulo": 137.79,
+     "ruido_area_escura_sigma": 0.84
+    },
+    "depois": {
+     "luma_media": 96.41,
+     "estourado_pct": 0,
+     "esmagado_pct": 1.11,
+     "neutro_R_menos_G": -1.04,
+     "neutro_B_menos_G": -1.49,
+     "pele_angulo": 123.96,
+     "ruido_area_escura_sigma": 0.49
+    }
+   },
+   {
+    "plano": 3,
+    "perfil": "IMG_5740",
+    "t": 10.82,
+    "antes": {
+     "luma_media": 99.3,
+     "estourado_pct": 0,
+     "esmagado_pct": 1.31,
+     "neutro_R_menos_G": -0.78,
+     "neutro_B_menos_G": -5.49,
+     "pele_angulo": 140.19,
+     "ruido_area_escura_sigma": 1.18
+    },
+    "depois": {
+     "luma_media": 95.18,
+     "estourado_pct": 0,
+     "esmagado_pct": 1.38,
+     "neutro_R_menos_G": -1.08,
+     "neutro_B_menos_G": -1.7,
+     "pele_angulo": 127.5,
+     "ruido_area_escura_sigma": 0.69
+    }
+   },
+   {
+    "plano": 4,
+    "perfil": "IMG_5740",
+    "t": 13.28,
+    "antes": {
+     "luma_media": 100.66,
+     "estourado_pct": 0,
+     "esmagado_pct": 1.9,
+     "neutro_R_menos_G": -1.12,
+     "neutro_B_menos_G": -5.31,
+     "pele_angulo": 130.97,
+     "ruido_area_escura_sigma": 0.82
+    },
+    "depois": {
+     "luma_media": 99.39,
+     "estourado_pct": 0,
+     "esmagado_pct": 1.07,
+     "neutro_R_menos_G": -1.09,
+     "neutro_B_menos_G": -2.33,
+     "pele_angulo": 129.11,
+     "ruido_area_escura_sigma": 0.46
+    }
+   },
+   {
+    "plano": 5,
+    "perfil": "IMG_5740",
+    "t": 15.05,
+    "antes": {
+     "luma_media": 101.72,
+     "estourado_pct": 0,
+     "esmagado_pct": 1.43,
+     "neutro_R_menos_G": -1.08,
+     "neutro_B_menos_G": -5.12,
+     "pele_angulo": 132.32,
+     "ruido_area_escura_sigma": 0.92
+    },
+    "depois": {
+     "luma_media": 99.54,
+     "estourado_pct": 0,
+     "esmagado_pct": 0.84,
+     "neutro_R_menos_G": -2.28,
+     "neutro_B_menos_G": -2.23,
+     "pele_angulo": 128.83,
+     "ruido_area_escura_sigma": 0.5
+    }
+   }
+  ]
+ },
+ "medidas": "SNR = RMS das janelas de 50 ms do quartil mais alto menos o piso (percentil 10); e250_350_pct = parcela da energia 100-8000 Hz da fala em 250-350 Hz; ângulo da pele no vectorscope (eixo da pele = 123°); neutro = média RGB das áreas de baixa saturação"
+}

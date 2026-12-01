@@ -1,0 +1,29 @@
+{
+ "origem": "fila/2026-10-26-igreja-hoje-nao-da.md ### Texto de tela (voz, Sonnet)",
+ "palavras_chave": [
+  "banquete",
+  "posto",
+  "dono",
+  "chamando",
+  "hoje",
+  "desculpa"
+ ],
+ "destaques": [],
+ "destaques_removidos": {
+  "motivo": "FC7 (decisão do usuário 2026-09-20); exceção para a igreja pendente em metodo/decisoes.md 2026-10-27",
+  "itens": [
+   {
+    "texto": "TODO DIA",
+    "bloco": 1,
+    "palavra": "todo",
+    "dur": 1.4
+   },
+   {
+    "texto": "HOJE NÃO DÁ",
+    "bloco": 2,
+    "palavra": "Hoje",
+    "dur": 1.6
+   }
+  ]
+ }
+}

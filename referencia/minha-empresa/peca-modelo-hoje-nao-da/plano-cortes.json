@@ -1,0 +1,800 @@
+{
+ "familia": "igreja",
+ "receitas": [
+  "R-D"
+ ],
+ "chave": "2026-10-25-hoje-nao-da",
+ "cliente": "igreja",
+ "item": "fila/2026-10-26-igreja-hoje-nao-da.md",
+ "data": "2026-10-25",
+ "duracao": 16.5,
+ "voz_duracao": 15.7,
+ "final_preto": 0.8,
+ "cortes": [
+  {
+   "t": 3.2,
+   "de": "t5740",
+   "para": "t5740",
+   "tipo": "seco"
+  },
+  {
+   "t": 6.2,
+   "de": "t5740",
+   "para": "t5740",
+   "tipo": "seco"
+  },
+  {
+   "t": 9.5,
+   "de": "t5740",
+   "para": "t5740",
+   "tipo": "seco"
+  },
+  {
+   "t": 12.15,
+   "de": "t5740",
+   "para": "t5740",
+   "tipo": "seco"
+  },
+  {
+   "t": 14.4,
+   "de": "t5740",
+   "para": "t5740",
+   "tipo": "seco"
+  }
+ ],
+ "voz": [
+  {
+   "t": 0,
+   "fonte": "t5740",
+   "arquivo": "clientes/igreja/material-recebido/culto-2026-10-25/media/IMG_5740.MOV",
+   "in": 41.55,
+   "out": 44.75,
+   "perfil": "IMG_5740"
+  },
+  {
+   "t": 3.2,
+   "fonte": "t5740",
+   "arquivo": "clientes/igreja/material-recebido/culto-2026-10-25/media/IMG_5740.MOV",
+   "in": 30.9,
+   "out": 39.85,
+   "perfil": "IMG_5740"
+  },
+  {
+   "t": 12.15,
+   "fonte": "t5740",
+   "arquivo": "clientes/igreja/material-recebido/culto-2026-10-25/media/IMG_5740.MOV",
+   "in": 49.9,
+   "out": 52.15,
+   "perfil": "IMG_5740"
+  },
+  {
+   "t": 14.4,
+   "fonte": "t5740",
+   "arquivo": "clientes/igreja/material-recebido/culto-2026-10-25/media/IMG_5740.MOV",
+   "in": 52.25,
+   "out": 53.55,
+   "perfil": "IMG_5740"
+  }
+ ],
+ "tratamento": {
+  "arquivo": "clientes/igreja/material-recebido/culto-2026-10-25/catalogo/tratamento.json",
+  "versao": 1,
+  "alvo": {
+   "luma_media": 136.4,
+   "takes_de_base": 37,
+   "limiar_hqdn3d": 1,
+   "limiar_nlmeans": 2.4,
+   "limiar_tremor_px": 1,
+   "observacao": "neutro cinza (R−G e B−G ≈ 0), pele no eixo ~123°, luma média no alvo; mesmo look em todos os takes"
+  },
+  "voz_cadeia": [
+   {
+    "bloco": 0,
+    "perfil": "IMG_5740",
+    "ruido": "afftdn+anlmdn",
+    "nf_db": -30,
+    "nr_db": 8,
+    "anlmdn_s": 0.0004,
+    "corte_250_350_db": -4,
+    "presenca_db": 2.5,
+    "deesser_i": 0.3,
+    "gate_limiar_db": -18.6,
+    "gate_range": 0.13,
+    "comp_limiar_db": -13.6,
+    "fala_bloco_db": -15.4,
+    "fala_take_db": -11.1,
+    "suave": true,
+    "motivo_suave": "fala do bloco baixa",
+    "nivelamento": "dynaudnorm=f=200:g=5:p=0.9:m=10:s=4 (antes do gate)",
+    "gate": "agate=threshold=0.03:ratio=2:range=0.2:attack=5:release=300:knee=3"
+   },
+   {
+    "bloco": 1,
+    "perfil": "IMG_5740",
+    "ruido": "afftdn+anlmdn",
+    "nf_db": -30,
+    "nr_db": 15,
+    "anlmdn_s": 0.0004,
+    "corte_250_350_db": -4,
+    "presenca_db": 2.5,
+    "deesser_i": 0.3,
+    "gate_limiar_db": -18.6,
+    "gate_range": 0.13,
+    "comp_limiar_db": -13.6,
+    "fala_bloco_db": -9.2,
+    "fala_take_db": -11.1,
+    "suave": false,
+    "gate_desloc_db": 0,
+    "gate_limiar_usado_db": -18.6,
+    "dano_max_gate_db": 2.2,
+    "palavras_medidas": 21
+   },
+   {
+    "bloco": 2,
+    "perfil": "IMG_5740",
+    "ruido": "afftdn+anlmdn",
+    "nf_db": -30,
+    "nr_db": 15,
+    "anlmdn_s": 0.0004,
+    "corte_250_350_db": -4,
+    "presenca_db": 2.5,
+    "deesser_i": 0.3,
+    "gate_limiar_db": -18.6,
+    "gate_range": 0.13,
+    "comp_limiar_db": -13.6,
+    "fala_bloco_db": -10.4,
+    "fala_take_db": -11.1,
+    "suave": false,
+    "gate_desloc_db": 0,
+    "gate_limiar_usado_db": -18.6,
+    "dano_max_gate_db": 0.6,
+    "palavras_medidas": 5
+   },
+   {
+    "bloco": 3,
+    "perfil": "IMG_5740",
+    "ruido": "afftdn+anlmdn",
+    "nf_db": -30,
+    "nr_db": 15,
+    "anlmdn_s": 0.0004,
+    "corte_250_350_db": -4,
+    "presenca_db": 2.5,
+    "deesser_i": 0.3,
+    "gate_limiar_db": -18.6,
+    "gate_range": 0.13,
+    "comp_limiar_db": -13.6,
+    "fala_bloco_db": -13.5,
+    "fala_take_db": -11.1,
+    "suave": false,
+    "gate_desloc_db": 0,
+    "gate_limiar_usado_db": -18.6,
+    "dano_max_gate_db": 2,
+    "palavras_medidas": 3
+   }
+  ],
+  "video_limpo": "trabalho/video-limpo.mp4",
+  "voz_bruta": "trabalho/voz-bruta.wav"
+ },
+ "planos": [
+  {
+   "tipo": "voz_sync",
+   "t": 0,
+   "dur": 3.2,
+   "quadros": 96,
+   "fonte": "t5740",
+   "arquivo": "clientes/igreja/material-recebido/culto-2026-10-25/media/IMG_5740.MOV",
+   "in": 41.55,
+   "zoom": 1.3,
+   "fx": 0.5,
+   "fy": 0,
+   "velocidade": 1,
+   "nota": "",
+   "perfil": "IMG_5740",
+   "estabilizado": false,
+   "tremor_antes_px": 0.44,
+   "trf": null,
+   "tratamento": {
+    "ganhos": [
+     0.9826,
+     1.0028,
+     1.0235
+    ],
+    "pele_magenta": 0.17,
+    "gama": 1,
+    "realce": 0.53,
+    "janela_do_take": "plano (5 quadros)",
+    "denoise": 1
+   }
+  },
+  {
+   "tipo": "voz_sync",
+   "t": 3.2,
+   "dur": 3,
+   "quadros": 90,
+   "fonte": "t5740",
+   "arquivo": "clientes/igreja/material-recebido/culto-2026-10-25/media/IMG_5740.MOV",
+   "in": 30.9,
+   "zoom": 1.18,
+   "fx": 0.5,
+   "fy": 0,
+   "velocidade": 1,
+   "nota": "",
+   "perfil": "IMG_5740",
+   "estabilizado": false,
+   "tremor_antes_px": 0.2,
+   "trf": null,
+   "tratamento": {
+    "ganhos": [
+     0.9836,
+     1.0025,
+     1.023
+    ],
+    "pele_magenta": 0.17,
+    "gama": 0.943,
+    "realce": 0.88,
+    "janela_do_take": "plano (5 quadros)",
+    "denoise": 1
+   }
+  },
+  {
+   "tipo": "voz_sync",
+   "t": 6.2,
+   "dur": 3.3,
+   "quadros": 99,
+   "fonte": "t5740",
+   "arquivo": "clientes/igreja/material-recebido/culto-2026-10-25/media/IMG_5740.MOV",
+   "in": 33.9,
+   "zoom": 1.3,
+   "fx": 0.5,
+   "fy": 0,
+   "velocidade": 1,
+   "nota": "",
+   "perfil": "IMG_5740",
+   "estabilizado": false,
+   "tremor_antes_px": 0.18,
+   "trf": null,
+   "tratamento": {
+    "ganhos": [
+     0.9853,
+     1.0024,
+     1.0193
+    ],
+    "pele_magenta": 0.16,
+    "gama": 0.962,
+    "realce": 0.88,
+    "janela_do_take": "plano (5 quadros)",
+    "denoise": 1
+   }
+  },
+  {
+   "tipo": "voz_sync",
+   "t": 9.5,
+   "dur": 2.65,
+   "quadros": 80,
+   "fonte": "t5740",
+   "arquivo": "clientes/igreja/material-recebido/culto-2026-10-25/media/IMG_5740.MOV",
+   "in": 37.2,
+   "zoom": 1,
+   "velocidade": 1,
+   "nota": "",
+   "perfil": "IMG_5740",
+   "estabilizado": false,
+   "tremor_antes_px": 0.22,
+   "trf": null,
+   "tratamento": {
+    "ganhos": [
+     0.9854,
+     1.0024,
+     1.0191
+    ],
+    "pele_magenta": 0.16,
+    "gama": 0.934,
+    "realce": 0.86,
+    "janela_do_take": "plano (5 quadros)",
+    "denoise": 1
+   }
+  },
+  {
+   "tipo": "voz_sync",
+   "t": 12.15,
+   "dur": 2.25,
+   "quadros": 67,
+   "fonte": "t5740",
+   "arquivo": "clientes/igreja/material-recebido/culto-2026-10-25/media/IMG_5740.MOV",
+   "in": 49.9,
+   "zoom": 1.3,
+   "fx": 0.413,
+   "fy": 0,
+   "velocidade": 1,
+   "nota": "",
+   "perfil": "IMG_5740",
+   "estabilizado": false,
+   "tremor_antes_px": 0.35,
+   "trf": null,
+   "tratamento": {
+    "ganhos": [
+     0.9877,
+     1.0023,
+     1.0137
+    ],
+    "pele_magenta": 0.03,
+    "gama": 0.945,
+    "realce": 0.77,
+    "janela_do_take": "plano (5 quadros)",
+    "denoise": 1
+   }
+  },
+  {
+   "tipo": "voz_sync",
+   "t": 14.4,
+   "dur": 1.3,
+   "quadros": 39,
+   "fonte": "t5740",
+   "arquivo": "clientes/igreja/material-recebido/culto-2026-10-25/media/IMG_5740.MOV",
+   "in": 52.25,
+   "zoom": 1.18,
+   "fx": 0.5,
+   "fy": 0,
+   "velocidade": 1,
+   "nota": "",
+   "perfil": "IMG_5740",
+   "estabilizado": false,
+   "tremor_antes_px": 0.41,
+   "trf": null,
+   "tratamento": {
+    "ganhos": [
+     0.9859,
+     1.0026,
+     1.0161
+    ],
+    "pele_magenta": 0.04,
+    "gama": 0.925,
+    "realce": 0.84,
+    "janela_do_take": "plano (5 quadros)",
+    "denoise": 1
+   }
+  }
+ ],
+ "legenda": {
+  "estilo": "vermelho-gigante",
+  "y": 1180,
+  "corpo": 112,
+  "pedacos": 19,
+  "pedacos_brancos": 19,
+  "fonte_branca": "Archivo Black (OFL, fontes/)",
+  "fonte_vermelha": "Anton (OFL, fontes/)",
+  "cor_vermelha": "&H1A14D7&",
+  "recorte_pessoa": {
+   "quadros": 495,
+   "segmentados": 110,
+   "modelo": "deeplabv3_resnet101 (torchvision) + filtro guiado",
+   "reaproveitada": true
+  },
+  "posicao_vermelho": "acima da cabeça: base a 24 px do topo da pessoa medido na máscara (ocupacao.py, percentil 95), topo ≥ 120 px; plano fechado: altura mínima 200 px encostada no alto, cabelo por cima (máscara)"
+ },
+ "vermelhas": [
+  {
+   "texto": "HOJE",
+   "linhas": [
+    "HOJE"
+   ],
+   "de": 2.11,
+   "ate": 2.71,
+   "corpo": 232,
+   "fs_ass": 402,
+   "fscy": 100,
+   "x": 540,
+   "y": 220,
+   "x0": 324,
+   "x1": 756,
+   "y_topo": 120,
+   "y_base": 320,
+   "posicao": "acima",
+   "topo_pessoa": 300,
+   "encosta_na_cabeca": true,
+   "visivel": 1,
+   "atras_da_pessoa": true
+  },
+  {
+   "texto": "BANQUETE",
+   "linhas": [
+    "BANQUETE"
+   ],
+   "de": 4.2,
+   "ate": 6.22,
+   "corpo": 273,
+   "fs_ass": 473,
+   "fscy": 109,
+   "x": 540,
+   "y": 248,
+   "x0": 42,
+   "x1": 1038,
+   "y_topo": 120,
+   "y_base": 376,
+   "posicao": "acima",
+   "topo_pessoa": 400,
+   "encosta_na_cabeca": false,
+   "visivel": 1,
+   "atras_da_pessoa": true
+  },
+  {
+   "texto": "POSTO",
+   "linhas": [
+    "POSTO"
+   ],
+   "de": 6.7,
+   "ate": 7.3,
+   "corpo": 320,
+   "fs_ass": 555,
+   "fscy": 100,
+   "x": 540,
+   "y": 259,
+   "x0": 172,
+   "x1": 908,
+   "y_topo": 121,
+   "y_base": 396,
+   "posicao": "acima",
+   "topo_pessoa": 420,
+   "encosta_na_cabeca": false,
+   "visivel": 1,
+   "atras_da_pessoa": true
+  },
+  {
+   "texto": "DONO",
+   "linhas": [
+    "DONO"
+   ],
+   "de": 9.32,
+   "ate": 9.8,
+   "corpo": 232,
+   "fs_ass": 402,
+   "fscy": 100,
+   "x": 540,
+   "y": 220,
+   "x0": 313,
+   "x1": 768,
+   "y_topo": 120,
+   "y_base": 320,
+   "posicao": "acima",
+   "topo_pessoa": 320,
+   "encosta_na_cabeca": true,
+   "visivel": 1,
+   "atras_da_pessoa": true
+  },
+  {
+   "texto": "BANQUETE",
+   "linhas": [
+    "BANQUETE"
+   ],
+   "de": 9.82,
+   "ate": 10.46,
+   "corpo": 232,
+   "fs_ass": 402,
+   "fscy": 100,
+   "x": 540,
+   "y": 220,
+   "x0": 117,
+   "x1": 964,
+   "y_topo": 120,
+   "y_base": 320,
+   "posicao": "acima",
+   "topo_pessoa": 320,
+   "encosta_na_cabeca": true,
+   "visivel": 1,
+   "atras_da_pessoa": true
+  },
+  {
+   "texto": "CHAMANDO",
+   "linhas": [
+    "CHAMANDO"
+   ],
+   "de": 10.68,
+   "ate": 11.46,
+   "corpo": 232,
+   "fs_ass": 402,
+   "fscy": 100,
+   "x": 540,
+   "y": 220,
+   "x0": 57,
+   "x1": 1024,
+   "y_topo": 120,
+   "y_base": 320,
+   "posicao": "acima",
+   "topo_pessoa": 320,
+   "encosta_na_cabeca": true,
+   "visivel": 1,
+   "atras_da_pessoa": true
+  },
+  {
+   "texto": "HOJE",
+   "linhas": [
+    "HOJE"
+   ],
+   "de": 13.05,
+   "ate": 13.65,
+   "corpo": 390,
+   "fs_ass": 676,
+   "fscy": 100,
+   "x": 540,
+   "y": 289,
+   "x0": 177,
+   "x1": 904,
+   "y_topo": 121,
+   "y_base": 456,
+   "posicao": "acima",
+   "topo_pessoa": 480,
+   "encosta_na_cabeca": false,
+   "visivel": 1,
+   "atras_da_pessoa": true
+  },
+  {
+   "texto": "DESCULPA",
+   "linhas": [
+    "DESCULPA"
+   ],
+   "de": 14.47,
+   "ate": 15.07,
+   "corpo": 272,
+   "fs_ass": 471,
+   "fscy": 152,
+   "x": 540,
+   "y": 298,
+   "x0": 41,
+   "x1": 1039,
+   "y_topo": 120,
+   "y_base": 476,
+   "posicao": "acima",
+   "topo_pessoa": 500,
+   "encosta_na_cabeca": false,
+   "visivel": 1,
+   "atras_da_pessoa": true
+  }
+ ],
+ "transicoes": [],
+ "palavras_chave": [
+  "banquete",
+  "posto",
+  "dono",
+  "chamando",
+  "hoje",
+  "desculpa"
+ ],
+ "destaques": [],
+ "flashes": [
+  3.3
+ ],
+ "pb": [],
+ "trilha": {
+  "gerada": true,
+  "estilo": "adoracao",
+  "sintetizada": true,
+  "direitos_de_terceiros": "nenhum (sintetizada em código, sem amostra)",
+  "bpm": 68,
+  "tom": "A",
+  "seed": 7,
+  "lu_abaixo_da_voz": 12
+ },
+ "look_compensacao_neutro": [
+  1.0106,
+  1,
+  1.016
+ ],
+ "textos": [],
+ "texto_falado": "Mas sabe o que você fala? Hoje não dá não, pastor. Só que existe um banquete que já foi posto pra você e o dono do banquete está te chamando todo dia. Pastorzão, hoje não dá pra mim não, pastor. Desculpa aí, pastor.",
+ "legenda_refeita": {
+  "em": "2026-10-27T17:38:40.846Z",
+  "modo": "--so-voz"
+ },
+ "voz_refeita": {
+  "em": "2026-10-27T17:38:40.963Z",
+  "blocos_suaves": [
+   0
+  ]
+ },
+ "voz_palavras": [
+  {
+   "txt": "Mas",
+   "t": 0.09,
+   "dur": 0.22,
+   "db": -21.5
+  },
+  {
+   "txt": "você",
+   "t": 0.41,
+   "dur": 0.22,
+   "db": -15.4
+  },
+  {
+   "txt": "fala?",
+   "t": 0.63,
+   "dur": 0.5,
+   "db": -13.1
+  },
+  {
+   "txt": "Hoje",
+   "t": 2.11,
+   "dur": 0.14,
+   "db": -9
+  },
+  {
+   "txt": "não",
+   "t": 2.25,
+   "dur": 0.16,
+   "db": -11.5
+  },
+  {
+   "txt": "não,",
+   "t": 2.49,
+   "dur": 0.22,
+   "db": -13.5
+  },
+  {
+   "txt": "Só",
+   "t": 3.3,
+   "dur": 0.2,
+   "db": -12.7
+  },
+  {
+   "txt": "que",
+   "t": 3.5,
+   "dur": 0.22,
+   "db": -14.4
+  },
+  {
+   "txt": "existe",
+   "t": 3.72,
+   "dur": 0.2,
+   "db": -13.9
+  },
+  {
+   "txt": "um",
+   "t": 3.92,
+   "dur": 0.28,
+   "db": -13.8
+  },
+  {
+   "txt": "banquete",
+   "t": 4.2,
+   "dur": 1.04,
+   "db": -17.6
+  },
+  {
+   "txt": "que",
+   "t": 5.24,
+   "dur": 0.98,
+   "db": -25.2
+  },
+  {
+   "txt": "já",
+   "t": 6.22,
+   "dur": 0.26,
+   "db": -13.3
+  },
+  {
+   "txt": "foi",
+   "t": 6.48,
+   "dur": 0.22,
+   "db": -16.4
+  },
+  {
+   "txt": "posto",
+   "t": 6.7,
+   "dur": 0.48,
+   "db": -13.7
+  },
+  {
+   "txt": "pra",
+   "t": 7.18,
+   "dur": 0.28,
+   "db": -13.7
+  },
+  {
+   "txt": "você",
+   "t": 7.46,
+   "dur": 0.56,
+   "db": -13.7
+  },
+  {
+   "txt": "e",
+   "t": 8.6,
+   "dur": 0.44,
+   "db": -20.1
+  },
+  {
+   "txt": "o",
+   "t": 9.04,
+   "dur": 0.28,
+   "db": -15.1
+  },
+  {
+   "txt": "dono",
+   "t": 9.32,
+   "dur": 0.34,
+   "db": -15.2
+  },
+  {
+   "txt": "do",
+   "t": 9.66,
+   "dur": 0.16,
+   "db": -17.3
+  },
+  {
+   "txt": "banquete",
+   "t": 9.82,
+   "dur": 0.46,
+   "db": -14.9
+  },
+  {
+   "txt": "está",
+   "t": 10.28,
+   "dur": 0.18,
+   "db": -16
+  },
+  {
+   "txt": "te",
+   "t": 10.46,
+   "dur": 0.22,
+   "db": -15.1
+  },
+  {
+   "txt": "chamando",
+   "t": 10.68,
+   "dur": 0.42,
+   "db": -20.1
+  },
+  {
+   "txt": "todo",
+   "t": 11.1,
+   "dur": 0.36,
+   "db": -14.5
+  },
+  {
+   "txt": "dia.",
+   "t": 11.46,
+   "dur": 0.54,
+   "db": -18.1
+  },
+  {
+   "txt": "Pastorzão,",
+   "t": 12.23,
+   "dur": 0.44,
+   "db": -14.7
+  },
+  {
+   "txt": "pra",
+   "t": 13.35,
+   "dur": 0.14,
+   "db": -18.3
+  },
+  {
+   "txt": "não,",
+   "t": 13.59,
+   "dur": 0.12,
+   "db": -16.3
+  },
+  {
+   "txt": "pastor.",
+   "t": 13.79,
+   "dur": 0.48,
+   "db": -17.9
+  },
+  {
+   "txt": "Desculpa",
+   "t": 14.47,
+   "dur": 0.36,
+   "db": -17
+  },
+  {
+   "txt": "aí,",
+   "t": 14.83,
+   "dur": 0.2,
+   "db": -14.4
+  },
+  {
+   "txt": "pastor.",
+   "t": 15.37,
+   "dur": 0.16,
+   "db": -20
+  }
+ ]
+}

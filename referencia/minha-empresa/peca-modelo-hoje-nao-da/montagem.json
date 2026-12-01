@@ -1,0 +1,130 @@
+{
+ "chave": "2026-10-25-hoje-nao-da",
+ "cliente": "igreja",
+ "data": "2026-10-25",
+ "item": "fila/2026-10-26-igreja-hoje-nao-da.md",
+ "receitas": [
+  "R-D"
+ ],
+ "fontes": {
+  "t5740": {
+   "arquivo": "clientes/igreja/material-recebido/culto-2026-10-25/media/IMG_5740.MOV",
+   "nota": "pregação, púlpito"
+  }
+ },
+ "voz": [
+  {
+   "fonte": "t5740",
+   "in": 41.55,
+   "out": 44.75,
+   "words": "clientes/igreja/material-recebido/culto-2026-10-25/catalogo/janelas/IMG_5740_28-61.json",
+   "words_offset": 0
+  },
+  {
+   "fonte": "t5740",
+   "in": 30.9,
+   "out": 39.85,
+   "words": "clientes/igreja/material-recebido/culto-2026-10-25/catalogo/janelas/IMG_5740_28-61.json",
+   "words_offset": 0
+  },
+  {
+   "fonte": "t5740",
+   "in": 49.9,
+   "out": 52.15,
+   "words": "clientes/igreja/material-recebido/culto-2026-10-25/catalogo/janelas/IMG_5740_28-61.json",
+   "words_offset": 0
+  },
+  {
+   "fonte": "t5740",
+   "in": 52.25,
+   "out": 53.55,
+   "words": "clientes/igreja/material-recebido/culto-2026-10-25/catalogo/janelas/IMG_5740_28-61.json",
+   "words_offset": 0
+  }
+ ],
+ "planos": [
+  {
+   "voz_sync": true,
+   "dur": 3.2,
+   "zoom": 1.3,
+   "fx": 0.5,
+   "fy": 0
+  },
+  {
+   "voz_sync": true,
+   "dur": 3.0,
+   "zoom": 1.18,
+   "fx": 0.5,
+   "fy": 0
+  },
+  {
+   "voz_sync": true,
+   "dur": 3.3,
+   "zoom": 1.3,
+   "fx": 0.5,
+   "fy": 0
+  },
+  {
+   "voz_sync": true,
+   "dur": 2.65,
+   "zoom": 1.0
+  },
+  {
+   "voz_sync": true,
+   "dur": 2.25,
+   "zoom": 1.3,
+   "fx": 0.413,
+   "fy": 0
+  },
+  {
+   "voz_sync": true,
+   "dur": 1.3,
+   "zoom": 1.18,
+   "fx": 0.5,
+   "fy": 0
+  }
+ ],
+ "correcoes": [
+  {
+   "de": "pastor.",
+   "para": "pastor.",
+   "t": 44.46
+  }
+ ],
+ "palavras_chave": [
+  "banquete",
+  "posto",
+  "dono",
+  "chamando",
+  "hoje",
+  "desculpa"
+ ],
+ "destaques": [],
+ "flashes": [
+  3.3
+ ],
+ "pb": [],
+ "final_preto": 0.8,
+ "cor": {
+  "saturacao": 0.92,
+  "contraste": 1.05,
+  "quente": 0.02,
+  "grao": 2,
+  "vinheta": true
+ },
+ "destaque_y": 1040,
+ "legenda": {
+  "y": 1180,
+  "corpo": 96,
+  "acento": "&H0000C8FF"
+ },
+ "trilha": {
+  "gerar": {
+   "estilo": "adoracao",
+   "bpm": 68,
+   "tom": "A",
+   "seed": 7
+  },
+  "lu_abaixo_da_voz": 12
+ }
+}

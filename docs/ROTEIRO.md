@@ -29,6 +29,8 @@ Saída: um culto real indexado, com autorização marcada.
 
 ## Fase 3: Produção mínima de vídeo
 
+> Escopo detalhado em `MOTOR-VIDEO.md` (seção 6), a partir do motor de referência do `minha-empresa`. A tabela abaixo é o resumo original.
+
 | Item | Descrição |
 | --- | --- |
 | Transcrição | Whisper local com tempo por palavra |

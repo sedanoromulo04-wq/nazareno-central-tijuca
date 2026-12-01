@@ -81,3 +81,9 @@ Cuidado: as grades de referência trazem pregadores com rosto visível e a moldu
 Motivo: o dono pediu o Flow como fallback.
 Decisão: configurado em `capacidades.json` como **declarado e não conectado**. O fallback é por gatilho, explícito, com a mesma cotação e a mesma aprovação (`INTEGRACOES.md`, 2.0.1).
 Pendente: identificar e conectar o conector (P-27). Não foi encontrado no catálogo desta sessão.
+
+### D-017 · 2026-12-01 · Motor de vídeo de referência trazido do minha-empresa
+Motivo: o dono pediu o modelo oficial de edição de vídeo com as legendas validadas.
+Fato: o motor da igreja está na branch `claude/notebook-2026-10-31` do `minha-empresa`, não na `master`. O **estilo** de legenda (branca com palavra-chave em vermelho gigante, acima da cabeça) é decisão do dono de 27/10/2026. As 5 peças do lote 1 **não foram aprovadas por humano**: duas `travada`, duas reprovadas em um critério, uma `produzida`.
+Decisão: copiar como **referência de leitura** em `referencia/minha-empresa/`, documentar (`LEGENDAS.md`, `MOTOR-VIDEO.md`) e só então extrair para `nucleo/render/` em etapas validadas. O motor original não roda daqui.
+Descartado: copiar o motor inteiro para o núcleo e rodar, por causa do acoplamento a `lutas`, do estilo fixo no código, de dependências do Windows e do peso.
