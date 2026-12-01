@@ -15,6 +15,7 @@ Referência principal: o perfil **@nazareno_central** (ver `referencias.md`, REF
 | `artlist-kit.md` | O kit de estilo no Artlist e como sincronizar |
 | `referencias.md` | Índice das referências, incluindo a análise do perfil @nazareno_central |
 | `referencias-incc.md` | 16 referências do perfil e as variações nossas V-01 a V-16 |
+| `referencias-edicao.md` | Carrossel e Reel de referência: legenda, enquadramento, efeito, filtro e tratamento |
 | `grade-do-perfil.md` | Composição do perfil como conjunto |
 | `captacao.md` | Como fotografar e filmar o culto |
 
