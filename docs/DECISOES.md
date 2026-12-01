@@ -60,3 +60,9 @@ Motivo: o catálogo do Artlist inclui GPT Image 2.6 e outros modelos de imagem; 
 Descartado (por ora): API da OpenAI direta, que fica como adaptador de reserva.
 Consequência: o núcleo expõe uma interface de provedor de imagem; Artlist é o primeiro adaptador. Revisa D-010: o nome do modelo continua configuração, agora com provedor definido. Só imagem entra; vídeo, música, voz e 3D do mesmo serviço ficam fora da base.
 Pendente: teste do modelo em imagem real e conferência do custo (P-08).
+
+### D-013 · 2026-12-01 · Sistema de design: explorar com IA, congelar em template, texto por código
+Motivo: modelo de imagem pode errar texto pequeno (horário, endereço, versículo); informação factual não pode depender de sorte. O dono quer variações em volume, no estilo das 20 referências do pastor.
+Decisão: cinco famílias de layout (D, V, C, K, F) extraídas das referências; matriz família × paleta × formato × copy; o modelo gera placas de fundo e variações de exploração, o código compõe e confere o texto.
+Descartado: gerar a arte final inteira no modelo de imagem, com o texto dentro.
+Consequência: método no núcleo (`docs/ARTES.md`), identidade no projeto (`projeto/design/`). Tema "Quinta da Vitória" encerrado: as referências valem pelo estilo.

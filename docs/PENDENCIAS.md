@@ -26,3 +26,14 @@ Perguntas abertas. **B** = bloqueia uma fase; **O** = orienta, não bloqueia. Ao
 ## Pendência de outro repositório (registro)
 
 O `PAINEL.md` do `minha-empresa` continua sem commit (o comando de commit foi bloqueado). Não é desta central; fica anotado para o dono.
+
+## Pendências de design (2026-12-01)
+
+| Id | Pergunta | Tipo | Bloqueia | Recomendação atual |
+| --- | --- | --- | --- | --- |
+| P-19 | Logo vetorial (claro e escuro), fontes usadas nas referências e arquivos originais em alta resolução | B | Fase 5 (artes) | Enviar ao Drive; sem o logo oficial não se produz arte final |
+| P-20 | O endereço lido nas referências está correto e é o oficial para divulgação? | B | Fase 5 | Confirmar com o dono |
+| P-21 | Quem pode autorizar o uso de foto de pregadores (v3, c3, k2, k3)? | B | Fase 2 | Mesmo procedimento de P-13 |
+| P-22 | Texto escrito na camiseta de uma foto de mãos em oração (c2, c4, k1) é mensagem de terceiros? | O | Fase 5 | Conferir; se for, não reutilizar sem permissão |
+| P-23 | Itens das artes que se repetem toda semana (nome do culto, horário, endereço) estão fixos, ou o dono quer mudar por temporada? | O | Fase 5 | Fixos em `projeto/`; tema da semana é campo |
+| P-24 | Margens e áreas seguras reais do perfil no Instagram (grade do perfil, recortes) | O | Fase 5 | Verificar na documentação oficial; hoje é hipótese |

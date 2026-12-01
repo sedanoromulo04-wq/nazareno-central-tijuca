@@ -8,8 +8,75 @@
     "posicao": "acima_da_cabeca",
     "fallback_posicao": "terco_inferior_fora_do_rosto"
   },
-  "tratamento_imagem": { "perfil": "a_definir" },
-  "audio": { "normalizar": true, "reduzir_ruido": true },
-  "formato_video": { "proporcao": "9:16", "resolucao": "1080x1920" },
-  "referencias": []
+  "tratamento_imagem": {
+    "perfil": "a_definir"
+  },
+  "audio": {
+    "normalizar": true,
+    "reduzir_ruido": true
+  },
+  "formato_video": {
+    "proporcao": "9:16",
+    "resolucao": "1080x1920"
+  },
+  "referencias": [],
+  "artes": {
+    "_nota": "Detalhe em projeto/design/. Valores medidos nas referências de 2026-12-01; confirmar com originais (P-19).",
+    "formatos": {
+      "feed_4x5": "1080x1350",
+      "story_9x16": "1080x1920",
+      "paisagem_16x9": "1920x1080"
+    },
+    "familias": [
+      "D",
+      "V",
+      "C",
+      "K",
+      "F"
+    ],
+    "paletas": {
+      "petroleo": {
+        "fundo": "#05131B",
+        "texto": "#F0D39E"
+      },
+      "vinho": {
+        "fundo": "#1A080E",
+        "texto": "#F0D39E"
+      },
+      "noite": {
+        "fundo": "#070C1F",
+        "texto": "#F0D39E"
+      },
+      "anil": {
+        "fundo": "#09101A",
+        "base": "#A9B9DB"
+      },
+      "ouro": {
+        "fundo": "#212122",
+        "base": "#DDC793"
+      },
+      "marinho": {
+        "fundo": "#101C42",
+        "texto": "#FFFFFF"
+      },
+      "grafite": {
+        "fundo": "#2B2B2B",
+        "texto": "#FFFFFF"
+      },
+      "branco": {
+        "fundo": "#FEFEFE",
+        "texto": "#111111"
+      }
+    },
+    "tratamento_foto": {
+      "granulacao": true,
+      "vinheta": true,
+      "contraste": "medio_alto"
+    },
+    "regras": {
+      "texto_por_codigo": true,
+      "texto_em_imagem_gerada": "so_exploracao",
+      "rodizio_familia_paleta": true
+    }
+  }
 }
