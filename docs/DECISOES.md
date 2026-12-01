@@ -98,3 +98,9 @@ Pedido do dono: "o modelo é esse novo; o do vídeo e o do carrossel são templa
 Decisão: o modelo de legenda atual é o da nova referência (corrida pequena + no máximo 2 frases de impacto em branco e vermelho, sobre o corpo). O vermelho gigante acima da cabeça vira **modelo anterior**, mantido como alternativa. A estrutura do Reel e a do carrossel de 7 slides ficam salvas como templates em `nucleo/templates/` (estrutura, sem conteúdo de terceiros), com os valores da igreja em `projeto/templates/` e `projeto/estilo.json`.
 Resolve: P-33. Reduz o peso de P-32 (máscara de pessoa deixa de ser requisito).
 Cuidado: os valores vêm de **uma** referência, medidos e marcados com `fonte: "referencia"`; são ponto de partida, não regra.
+
+### D-020 · 2026-12-01 · Fontes de material bruto registradas; central só lê o Drive
+Motivo: o dono apontou três pastas do Drive como acervo e pediu o mapa de onde achar imagens e vídeos.
+Decisão: três fontes (`cultos-2026`, `videos-avulsos`, `fotos-avulsas`) registradas em `dados/indice/fontes.json`; o repositório guarda só o índice; a central só lê; identificação por id do Drive; normalização por mapa e não por renomeação.
+Limite: o conector devolve muito texto por arquivo, então só 4 de 29 pastas do acervo dos cultos foram medidas; o resto exige o indexador local da Fase 2 (P-38).
+Resolve: P-09 (acesso ao Drive).

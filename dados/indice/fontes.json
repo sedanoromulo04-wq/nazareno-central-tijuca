@@ -1,0 +1,381 @@
+{
+  "_nota": "Registro das fontes de material bruto. Só metadados; nenhum arquivo de mídia. Gerado em 2026-12-01 pelo conector do Drive, somente leitura. Sem e-mails.",
+  "fontes": [
+    {
+      "id": "1DjQD-dHt9K2Q_pbBDnZWWPvVg4DcXjj5",
+      "apelido": "fotos-avulsas",
+      "titulo": "FOTOS",
+      "tipo": "imagem",
+      "estrutura": "plana",
+      "contagem": {
+        "imagem": 67,
+        "jpg": 37,
+        "heic": 30,
+        "bytes": 53600000,
+        "situacao": "medido em 2026-12-01"
+      },
+      "enviado_em": "2026-11-28",
+      "dono": "projeto"
+    },
+    {
+      "id": "1SAMk-I6KMJKVKyDN_8XcXSHcHkm7ocCz",
+      "apelido": "videos-avulsos",
+      "titulo": "VÍDEOS",
+      "tipo": "video",
+      "estrutura": "plana",
+      "contagem": {
+        "video": 67,
+        "mov": 41,
+        "mp4": 26,
+        "bytes": 1450300000,
+        "situacao": "medido em 2026-12-01"
+      },
+      "enviado_em": "2026-11-28",
+      "dono": "projeto"
+    },
+    {
+      "id": "1Roy5jjo4ZnzYDksCqA4mUu_JIf1pXc0m",
+      "apelido": "cultos-2026",
+      "titulo": "FOTOS IGREJA 2026",
+      "tipo": "misto",
+      "estrutura": "subpastas por culto ou evento",
+      "subpastas_total": 28,
+      "dono": "igreja"
+    }
+  ],
+  "raiz_cultos_2026": {
+    "id": "1Roy5jjo4ZnzYDksCqA4mUu_JIf1pXc0m",
+    "arquivos_diretos": {
+      "video": 8,
+      "imagem": 15,
+      "audio": 1,
+      "documento": 1,
+      "bytes": 2634707949,
+      "situacao": "medido em 2026-12-01"
+    }
+  },
+  "subpastas": [
+    {
+      "id": "1iJIUlR4KN8miPTzCiEMeLwZ3hRDmDy4Y",
+      "titulo": "Culto quinta - 07/06",
+      "data": "2026-06-07",
+      "dia_da_semana": "domingo",
+      "data_nota": "o nome diz quinta, mas 07/06/2026 é domingo; os arquivos soltos de 04/06 (quinta) e a data de envio (07/06) sugerem que o culto foi 04/06. A confirmar",
+      "tipo_sugerido": "quinta (a confirmar)",
+      "contagem": {
+        "situacao": "nao_medido"
+      }
+    },
+    {
+      "id": "1WcD_qqY_8qEnrctTsyL1Qiq3v_4LgFHt",
+      "titulo": "Culto 21.06.26",
+      "data": "2026-06-21",
+      "dia_da_semana": "domingo",
+      "data_nota": "",
+      "tipo_sugerido": "domingo",
+      "contagem": {
+        "situacao": "nao_medido"
+      }
+    },
+    {
+      "id": "1uUM1raYQ93TTnOc9UHCZVksvcSHfTaBH",
+      "titulo": "Culto 28.06",
+      "data": "2026-06-28",
+      "dia_da_semana": "domingo",
+      "data_nota": "ano assumido 2026",
+      "tipo_sugerido": "domingo",
+      "contagem": {
+        "situacao": "nao_medido"
+      }
+    },
+    {
+      "id": "1dAkaQXzNh07q0Xun_o0KkmAJutn3PVkd",
+      "titulo": "EBD 28.06",
+      "data": "2026-06-28",
+      "dia_da_semana": "domingo",
+      "data_nota": "ano assumido 2026",
+      "tipo_sugerido": "domingo",
+      "contagem": {
+        "situacao": "nao_medido"
+      }
+    },
+    {
+      "id": "1eHEbPhYOpN_GWZ1xKLXZm5CrhTunP75o",
+      "titulo": "Culto 05.07",
+      "data": "2026-07-05",
+      "dia_da_semana": "domingo",
+      "data_nota": "ano assumido 2026",
+      "tipo_sugerido": "domingo",
+      "contagem": {
+        "situacao": "nao_medido"
+      }
+    },
+    {
+      "id": "15MlkAByVre2ze3ZuPIrCMdY-rEelcOKB",
+      "titulo": "Culto 12.07",
+      "data": "2026-07-12",
+      "dia_da_semana": "domingo",
+      "data_nota": "ano assumido 2026",
+      "tipo_sugerido": "domingo",
+      "contagem": {
+        "situacao": "nao_medido"
+      }
+    },
+    {
+      "id": "1Yu2ZY0W1cdBW-DI_DbA6eblrOV4BsILz",
+      "titulo": "Culto 16.07",
+      "data": "2026-07-16",
+      "dia_da_semana": "quinta",
+      "data_nota": "ano assumido 2026",
+      "tipo_sugerido": "quinta",
+      "contagem": {
+        "situacao": "nao_medido"
+      }
+    },
+    {
+      "id": "1eTClDqfqvlrNl57F8PJFl75v1hsA0Bkn",
+      "titulo": "Culto 19.07",
+      "data": "2026-07-19",
+      "dia_da_semana": "domingo",
+      "data_nota": "ano assumido 2026",
+      "tipo_sugerido": "domingo",
+      "contagem": {
+        "situacao": "nao_medido"
+      }
+    },
+    {
+      "id": "1yeq8ELYLYGhBZMjLObB2kN7U0NLg8QB-",
+      "titulo": "Culto jovem 27/7",
+      "data": "2026-07-27",
+      "dia_da_semana": "segunda",
+      "data_nota": "ano assumido 2026; 27/07 é segunda-feira: culto jovem, tratar como especial",
+      "tipo_sugerido": "especial",
+      "contagem": {
+        "situacao": "nao_medido"
+      }
+    },
+    {
+      "id": "1YwRaGTG46gwRCPDcOIXdlohbsrotDM5B",
+      "titulo": "Culto 02.08.2026",
+      "data": "2026-08-02",
+      "dia_da_semana": "domingo",
+      "data_nota": "",
+      "tipo_sugerido": "domingo",
+      "contagem": {
+        "situacao": "nao_medido"
+      }
+    },
+    {
+      "id": "1n-VUwaaBiVH7K_etOxwHu7e6ndbKOQ14",
+      "titulo": "Culto 09.08.2026",
+      "data": "2026-08-09",
+      "dia_da_semana": "domingo",
+      "data_nota": "",
+      "tipo_sugerido": "domingo",
+      "contagem": {
+        "situacao": "nao_medido"
+      }
+    },
+    {
+      "id": "1viEbatoyRXENhbuaYGEodM6SLHcQ-_Pc",
+      "titulo": "CULTO DOS PAIS 09.08.26",
+      "data": "2026-08-09",
+      "dia_da_semana": "domingo",
+      "data_nota": "",
+      "tipo_sugerido": "domingo",
+      "contagem": {
+        "situacao": "nao_medido"
+      }
+    },
+    {
+      "id": "1Z9dfohInmvhxDdQjYTZiEBU6yOfrcaaB",
+      "titulo": "CULTO 13.08 QUINTA",
+      "data": "2026-08-13",
+      "dia_da_semana": "quinta",
+      "data_nota": "ano assumido 2026",
+      "tipo_sugerido": "quinta",
+      "contagem": {
+        "situacao": "nao_medido"
+      }
+    },
+    {
+      "id": "1kb9muCqDJvIHK34dgsABqSwBLtYEmjLx",
+      "titulo": "Culto 16/8 Niver Pr Judson",
+      "data": "2026-08-16",
+      "dia_da_semana": "domingo",
+      "data_nota": "ano assumido 2026",
+      "tipo_sugerido": "domingo",
+      "contagem": {
+        "situacao": "nao_medido"
+      }
+    },
+    {
+      "id": "14vBebwQDUmcCAs-H0wCh7qHcq-hm2sYj",
+      "titulo": "CULTO 18/10",
+      "data": "2026-10-18",
+      "dia_da_semana": "domingo",
+      "data_nota": "ano assumido 2026",
+      "tipo_sugerido": "domingo",
+      "contagem": {
+        "situacao": "nao_medido"
+      }
+    },
+    {
+      "id": "1RwuZerIqcO4hSOpO_O0TQxHtudIvV5tY",
+      "titulo": "Culto 25.10.26",
+      "data": "2026-10-25",
+      "dia_da_semana": "domingo",
+      "data_nota": "",
+      "tipo_sugerido": "domingo",
+      "contagem": {
+        "situacao": "nao_medido"
+      }
+    },
+    {
+      "id": "12Up6hSvYIcoPaVTuW-jCDwbShIf-WIR4",
+      "titulo": "Culto 08.11.2026",
+      "data": "2026-11-08",
+      "dia_da_semana": "domingo",
+      "data_nota": "",
+      "tipo_sugerido": "domingo",
+      "contagem": {
+        "situacao": "nao_medido"
+      }
+    },
+    {
+      "id": "1UU6Shemr0UEmYACl4Rea_cJb6_OtcVza",
+      "titulo": "CULTO 08.11.26",
+      "data": "2026-11-08",
+      "dia_da_semana": "domingo",
+      "data_nota": "",
+      "tipo_sugerido": "domingo",
+      "contagem": {
+        "situacao": "nao_medido"
+      }
+    },
+    {
+      "id": "10zC2SN3LfoAleRtwovmJcctTOqdP7Osk",
+      "titulo": "Culto 12.11.2026",
+      "data": "2026-11-12",
+      "dia_da_semana": "quinta",
+      "data_nota": "",
+      "tipo_sugerido": "quinta",
+      "contagem": {
+        "situacao": "nao_medido"
+      }
+    },
+    {
+      "id": "1nWP3l1CKvK1kKJNvIOFGdOvq9rFGC9Sn",
+      "titulo": "CULTO 15.11.26",
+      "data": "2026-11-15",
+      "dia_da_semana": "domingo",
+      "data_nota": "",
+      "tipo_sugerido": "domingo",
+      "contagem": {
+        "situacao": "nao_medido"
+      }
+    },
+    {
+      "id": "1yPzTHY30MViuD_ot8orXrro11dMAqraG",
+      "titulo": "Culto 19.11.26",
+      "data": "2026-11-19",
+      "dia_da_semana": "quinta",
+      "data_nota": "",
+      "tipo_sugerido": "quinta",
+      "contagem": {
+        "video": 26,
+        "imagem": 5,
+        "audio": 0,
+        "documento": 0,
+        "bytes": 4847909124,
+        "situacao": "medido em 2026-12-01"
+      }
+    },
+    {
+      "id": "14Lxr_U8HBP7dfTXu8SZhhQYR8l1SJ3i5",
+      "titulo": "Culto 22.11.2026",
+      "data": "2026-11-22",
+      "dia_da_semana": "domingo",
+      "data_nota": "",
+      "tipo_sugerido": "domingo",
+      "contagem": {
+        "video": 20,
+        "imagem": 6,
+        "audio": 0,
+        "documento": 0,
+        "bytes": 1634290521,
+        "situacao": "medido em 2026-12-01"
+      }
+    },
+    {
+      "id": "1c8QiVO_4wgGd6B_9MIjWoqzLVEZrabB8",
+      "titulo": "Culto 29.11.2026",
+      "data": "2026-11-29",
+      "dia_da_semana": "domingo",
+      "data_nota": "",
+      "tipo_sugerido": "domingo",
+      "contagem": {
+        "video": 13,
+        "imagem": 17,
+        "audio": 0,
+        "documento": 0,
+        "bytes": 1519022504,
+        "situacao": "medido em 2026-12-01"
+      }
+    },
+    {
+      "id": "1BgJj-H4z0Yt0tilP78Ymmk4d9C5NzEyq",
+      "titulo": "EBF",
+      "data": null,
+      "dia_da_semana": null,
+      "data_nota": "sem data no nome",
+      "contagem": {
+        "situacao": "nao_medido"
+      },
+      "tipo_sugerido": "especial"
+    },
+    {
+      "id": "1nQE1tYYbOAsNIy-gu0mAhMJgbu9BJo83",
+      "titulo": "1- Alegria 2026",
+      "data": null,
+      "dia_da_semana": null,
+      "data_nota": "sem data no nome",
+      "contagem": {
+        "situacao": "nao_medido"
+      },
+      "tipo_sugerido": "especial"
+    },
+    {
+      "id": "1bEbrHmqFiLN6D97tdtAAra_OdtnyI7LM",
+      "titulo": "CONGRESSO DE MULHERES 2026",
+      "data": null,
+      "dia_da_semana": null,
+      "data_nota": "sem data no nome",
+      "contagem": {
+        "situacao": "nao_medido"
+      },
+      "tipo_sugerido": "especial"
+    },
+    {
+      "id": "1ORZcVwL0-75y5FAdwyU4z7_34o5PzhHV",
+      "titulo": "TATAME 13 ANOS",
+      "data": null,
+      "dia_da_semana": null,
+      "data_nota": "sem data no nome",
+      "contagem": {
+        "situacao": "nao_medido"
+      },
+      "tipo_sugerido": "especial"
+    },
+    {
+      "id": "1g6INcyT915juncnZ5V9itSMxzUVmBcLv",
+      "titulo": "Imago Dei",
+      "data": null,
+      "dia_da_semana": null,
+      "data_nota": "sem data; criada no mesmo dia que \"Culto 19.07\", pode ser o mesmo evento. A confirmar",
+      "contagem": {
+        "situacao": "nao_medido"
+      }
+    }
+  ]
+}
