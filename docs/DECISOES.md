@@ -104,3 +104,8 @@ Motivo: o dono apontou três pastas do Drive como acervo e pediu o mapa de onde 
 Decisão: três fontes (`cultos-2026`, `videos-avulsos`, `fotos-avulsas`) registradas em `dados/indice/fontes.json`; o repositório guarda só o índice; a central só lê; identificação por id do Drive; normalização por mapa e não por renomeação.
 Limite: o conector devolve muito texto por arquivo, então só 4 de 29 pastas do acervo dos cultos foram medidas; o resto exige o indexador local da Fase 2 (P-38).
 Resolve: P-09 (acesso ao Drive).
+
+### D-021 · 2026-12-01 · Índice completo do Drive por Apps Script na conta do dono
+Pedido do dono: seguir "pelo caminho mais fácil e econômico".
+Decisão: em vez de paginar 25 pastas pelo conector (caro) ou configurar `rclone` (instalação e OAuth), usar um script de Google Apps Script que roda na conta do dono, sem instalar nada, e entrega um resumo pequeno e uma lista completa. É somente leitura do acervo; cria só dois arquivos novos no Drive do dono.
+Consequência: o indexador da Fase 2 passa a ser o `rclone` ou este script, o que for mais simples na época; o formato de saída é o mesmo.

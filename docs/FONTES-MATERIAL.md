@@ -105,7 +105,11 @@ O conector do Drive devolve cerca de 700 caracteres por arquivo, sem filtro de c
 | B. Delegar a vários agentes pelo conector | Alto em contexto | Sem instalar nada |
 | C. Medir só as pastas que forem usadas | Baixo | Ritmo da produção; o índice cresce por demanda |
 
-Recomendação: **A** como caminho definitivo, **C** enquanto o script não existe. O próximo culto a medir é o de 25/10 (já trabalhado no `minha-empresa`) e o de 12/11.
+**Caminho escolhido (D-021): o mais barato.** Um script de Google Apps Script, que roda **na conta do próprio dono**, sem instalar nada: `projeto/ferramentas/drive-indexador.gs`. Ele percorre as três pastas e grava dois arquivos novos no Drive (resumo pequeno e lista completa), sem mover, renomear, apagar nem ler conteúdo, e sem registrar e-mails. O Claude lê só o resumo (poucos milhares de unidades de contexto, em vez de centenas de milhares). A lista completa vira o índice de arquivos.
+
+Passo a passo para o dono: abrir `script.google.com`, colar o arquivo, executar a função `indexar`, autorizar, e avisar.
+
+Antes do script: opção **C** (medir por demanda). O próximo culto a medir é o de 25/10 (já trabalhado no `minha-empresa`) e o de 12/11.
 
 ## 8. Triagem visual (próxima etapa)
 
