@@ -10,7 +10,8 @@ Pergunta do dono: **o que realmente integrar e o que seria sobrecarga?** Critér
 | **Whisper (local)** | Integrar | Fase 3 | Transcrição com tempo por palavra: base da legenda e da seleção de trechos |
 | **Spec JSON + validador** | Integrar | Fase 1 | Habilita edição e re-render; verificável por código |
 | **Servidor local + interface web** | Integrar | Fase 4 | Poder de edição do dono; elimina dependências frágeis |
-| **API de imagem (OpenAI)** | Integrar, com trava | Fase 5 | Geração e edição de imagem; chave em ambiente, custo registrado, aprovação por geração |
+| **Geração de imagem via Artlist (MCP)** | Integrar, com trava | Fase 5 (conexão já feita em 2026-12-01) | Geração e edição de imagem, com o modelo GPT Image 2.6 disponível no catálogo; custo em créditos, aprovação por geração |
+| **API da OpenAI direta** | Reserva | Só se o Artlist falhar | Provedor alternativo atrás da mesma interface |
 | **Índice do Drive** | Integrar | Fase 2 | Material pesado fica lá; a central só indexa |
 | **Recorte de pessoa por máscara** | Depois | Se necessário | Para legenda acima da cabeça; custo alto de engenharia |
 | **Remotion** | Depois, se necessário | Verificar licença | Licença gratuita só para pessoa física, até 3 pessoas ou sem fins lucrativos; alguns tipos de organização exigem permissão escrita |
@@ -24,7 +25,37 @@ Pergunta do dono: **o que realmente integrar e o que seria sobrecarga?** Critér
 | **Lentes de copy (F1 a F7)** | Não | n/a | Excessivo para o volume; voz e restrições bastam |
 | **Coordenação de frentes** | Não | n/a | Específica de múltiplas sessões paralelas |
 
-## 2. API de imagem
+## 2. Geração de imagem
+
+### 2.0 Provedor escolhido: Artlist (MCP)
+
+Conectado na sessão em 2026-12-01. Verificado: o catálogo de imagem lista, entre outros, **GPT Image 2**, **GPT Image 2.5** e **GPT Image 2.6** (além de Flux, Nano Banana, Seedream, Ideogram, Recraft e outros). Isso resolve a dúvida sobre o "gpt 2.6": ele existe **como modelo do catálogo do Artlist**. Continua **não confirmado** na API direta da OpenAI.
+
+| Item | Situação |
+| --- | --- |
+| Plano e saldo | Verificado na conexão: plano com créditos mensais e saldo disponível. Valores não são gravados no repositório |
+| Capacidades | Texto para imagem; edição, recolorir e retoque de imagem enviada ou já gerada; várias imagens por chamada; kits de estilo; referências salvas |
+| Custo | Cada geração tem cotação prévia (consulta de custo sem gerar). Gerações caras exigem confirmação explícita do usuário |
+| Modelo | Escolhido por nome no catálogo e lido de configuração. Candidato inicial: GPT Image 2.6; alternativas a testar: Nano Banana, Seedream, Ideogram (texto em imagem) |
+| Armazenamento | A saída fica no projeto do Artlist; baixa-se para o Drive/local quando aprovada. Nada de mídia no git |
+
+Como entra no fluxo:
+
+1. O Curador de mídia (agente) escreve o prompt a partir da pauta e de `projeto/estilo.json`.
+2. **Cotação** do custo antes de gerar. O valor aparece ao aprovador.
+3. **Aprovação humana** registrada na entidade Imagem gerada (`aprovada_por`).
+4. Geração; o resultado volta como candidata, nunca direto na peça.
+5. O humano escolhe a imagem; só então a spec ganha `origem: gerada`.
+6. Edições seguintes (trocar cor, retoque) usam **edição da imagem anterior**, com prompt mínimo, sem regerar do zero.
+7. Download da imagem aprovada para o armazenamento local e registro no ledger, com custo.
+
+Um **kit de estilo** do Artlist pode carregar paleta e diretrizes visuais do projeto (cores da legenda, tom). É configuração de projeto, criada só depois que as referências do pastor existirem (P-10).
+
+Limites por projeto (`restricoes.md`): sem pessoa real gerada por IA (RS-07); sem rosto de pastor ou membro; prompt sem dados pessoais.
+
+Escopo: **somente imagem**. As mesmas conexões oferecem vídeo, música, voz e 3D, mas isso **não entra** na base. Música gerada, em particular, não substitui os louvores da igreja e não é decisão desta fase.
+
+### 2.1 Fatos da pesquisa anterior (API direta da OpenAI)
 
 Fatos verificados e não verificados (pesquisa da mesa):
 
@@ -35,13 +66,13 @@ Fatos verificados e não verificados (pesquisa da mesa):
 | Aposentadoria do `gpt-image-2` em 10/02/2027 | Informação de agregador, **não confirmada** na fonte primária |
 | Preço por imagem | Fontes de terceiros divergem (US$ 0,008 a US$ 0,053); consultar preço oficial antes de orçar |
 
-Consequência de desenho: **o id do modelo é configuração** (`projeto/capacidades.json`), nunca valor fixo no código. Antes da Fase 5: confirmar o id real, o preço, e se há chave e crédito.
+Consequência de desenho: **provedor e modelo são configuração** (`projeto/capacidades.json`), nunca valor fixo no código. O núcleo fala com uma interface de "provedor de imagem" (cotar, gerar, editar, baixar); Artlist é a primeira implementação, a API da OpenAI seria outra. Antes da Fase 5: testar o modelo em uma imagem real, conferir o custo cotado e registrar o resultado.
 
 Usos previstos (a confirmar com o dono): capa de peça, fundo, ilustração de parábola. Fotografia de pessoa real por IA fica **proibida** pelas restrições do projeto.
 
-Travas:
+Travas (valem para qualquer provedor):
 
-1. Chave só em variável de ambiente.
+1. Credenciais só no ambiente do provedor ou em variável de ambiente; nunca no repositório.
 2. Aprovação humana antes de cada geração.
 3. Custo estimado e real registrados por peça.
 4. Prompt sem dados pessoais.

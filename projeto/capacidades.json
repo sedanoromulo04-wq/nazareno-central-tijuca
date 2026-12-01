@@ -1,11 +1,19 @@
 {
-  "_nota": "Motores ligados. O id do modelo de imagem NÃO está confirmado (D-010, P-08); por isso é nulo.",
+  "_nota": "Motores ligados. Provedor de imagem: Artlist via MCP (D-012). Modelo escolhido por nome do catálogo; imagem_ia segue desligada até o teste da Fase 5.",
   "corte_video": true,
   "transcricao": true,
   "legenda_queimada": true,
   "tratamento_audio": true,
   "tratamento_imagem": true,
-  "imagem_ia": { "ligado": false, "modelo": null, "exige_aprovacao_por_geracao": true },
+  "imagem_ia": {
+    "ligado": false,
+    "provedor": "artlist",
+    "modelo": "GPT Image 2.6",
+    "modelos_alternativos": ["Nano Banana 2", "Seedream 5.0", "Ideogram v4.6"],
+    "exige_cotacao_previa": true,
+    "exige_aprovacao_por_geracao": true,
+    "so_imagem": true
+  },
   "avatar_ia": false,
   "carrossel": false,
   "publicacao_automatica": false

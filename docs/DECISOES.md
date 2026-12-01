@@ -54,3 +54,9 @@ Consequência: `capacidades.json` guarda o id; confirmar antes da Fase 5.
 ### D-011 · 2026-11-26 · Fase 0 só com documentos
 Motivo: lema "organização antes de ação".
 Consequência: nenhum código antes de o dono validar os documentos (`ROTEIRO.md`).
+
+### D-012 · 2026-12-01 · Artlist (MCP) como provedor de geração de imagem
+Motivo: o catálogo do Artlist inclui GPT Image 2.6 e outros modelos de imagem; há cotação prévia de custo, confirmação para gerações caras, edição de imagem anterior e kits de estilo. A conexão foi feita na sessão.
+Descartado (por ora): API da OpenAI direta, que fica como adaptador de reserva.
+Consequência: o núcleo expõe uma interface de provedor de imagem; Artlist é o primeiro adaptador. Revisa D-010: o nome do modelo continua configuração, agora com provedor definido. Só imagem entra; vídeo, música, voz e 3D do mesmo serviço ficam fora da base.
+Pendente: teste do modelo em imagem real e conferência do custo (P-08).

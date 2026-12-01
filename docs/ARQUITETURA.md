@@ -13,7 +13,7 @@ Por que local: o usuário tem computador próprio; ffmpeg nativo é mais rápido
  (material pesado)        │  API  │ Estado/ledger │ Portões │ Fila de trabalho  │
                           └───┬──────────┬───────────┬──────────────┬───────────┘
                               │          │           │              │
-                    Interface web   Renderizador   Skills/agentes   Wrapper de imagem
+                    Interface web   Renderizador   Skills/agentes   Provedor de imagem
                     (revisão e      (ffmpeg,       (propor trecho,  (API de imagem,
                      edição)        Whisper)       legenda, texto)   custo registrado)
 ```
@@ -30,7 +30,7 @@ Por que local: o usuário tem computador próprio; ffmpeg nativo é mais rápido
 | **Transcrição** | `nucleo/render/` | Whisper local, tempo por palavra | 3 |
 | **Servidor local** | `nucleo/servidor/` | API HTTP local, fila, entrega de prévias | 4 |
 | **Interface de revisão** | `nucleo/servidor/web/` | Telas de fila, revisão, edição por campos, aprovação | 4 |
-| **Wrapper de imagem** | `nucleo/imagem/` | Chama a API de imagem; id do modelo por configuração; custo; aprovação por geração | 5 |
+| **Provedor de imagem** | `nucleo/imagem/` | Interface única (cotar, gerar, editar, baixar) com adaptadores por provedor; Artlist é o primeiro; modelo por configuração; custo; aprovação por geração | 5 |
 | **Pacote de publicação** | `nucleo/publicacao/` | Reúne arquivo, legenda, horário sugerido, hipótese | 5 |
 | **Skills do núcleo** | `nucleo/skills/` | Skills genéricas que leem `projeto/` | 3 em diante |
 
@@ -82,8 +82,8 @@ Acesso ao Drive: *(hipótese)* leitura via conector ou pasta sincronizada no com
 
 | Item | Onde |
 | --- | --- |
-| Chave da API de imagem | Variável de ambiente (`.env` local, ignorado pelo git) |
-| Id do modelo de imagem | `projeto/capacidades.json`; **não confirmado** como "gpt 2.6"; ver `INTEGRACOES.md` |
+| Credencial do provedor de imagem | Conexão MCP do Artlist (autenticada pelo usuário) ou variável de ambiente para provedor direto; nunca no git |
+| Provedor e modelo de imagem | `projeto/capacidades.json` (candidato: GPT Image 2.6 no Artlist); ver `INTEGRACOES.md` |
 | Caminho do Drive/proxy local | Configuração local, não versionada |
 
 ## 7. Segurança e privacidade

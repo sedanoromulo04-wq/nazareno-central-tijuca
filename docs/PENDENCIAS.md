@@ -11,7 +11,7 @@ Perguntas abertas. **B** = bloqueia uma fase; **O** = orienta, não bloqueia. Ao
 | P-05 | A prévia pode ser renderizada com espera de segundos ou precisa ser instantânea? | B | Fase 4 | Renderizada, em baixa resolução |
 | P-06 | Para que serve a imagem gerada: capa, fundo, ilustração de parábola? | B | Fase 5 | Capa e ilustração; sem pessoa real |
 | P-07 | O uso é só no computador ou também no celular? | B | Fase 4 | Computador. Celular só para aprovar, se necessário |
-| P-08 | Há chave da API de imagem e crédito? Qual o id real do modelo? ("gpt 2.6" não confirmado) | B | Fase 5 | Confirmar na documentação oficial da OpenAI |
+| P-08 | Testar o GPT Image 2.6 do Artlist em uma imagem real, conferir custo cotado e qualidade contra alternativas. O saldo de créditos é compartilhado com outros usos? | B | Fase 5 | Teste pequeno com cotação e aprovação; o "gpt 2.6" é do catálogo do Artlist, não confirmado na API direta da OpenAI |
 | P-09 | Como a central acessa o Drive? A conta do conector não enxergava a pasta (401 no repositório antigo) | B | Fase 2 | Pasta sincronizada no computador ou compartilhar com a conta |
 | P-10 | Onde estão as referências de design e de edição do pastor? | B | Fase 3 | Colocar em `projeto/referencias/` como índice e descrição, mídia no Drive |
 | P-11 | Quem é o aprovador editorial? | B | Fase 1 | Nomear; hoje o campo está vazio |
