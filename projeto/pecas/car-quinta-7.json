@@ -15,12 +15,19 @@
   ],
   "px": 180,
   "y": 520,
-  "rodape": "Igreja do Nazareno · Tijuca · RJ",
+  "rodape": "Rua General Roca, 340 · Tijuca",
   "escuro": 0.7,
   "cobertura": true,
   "apoio": "Traga alguém. Toda quinta-feira.",
   "cta": [
     "Quinta",
     "19h30"
-  ]
+  ],
+  "imagem": {
+    "uso": "fundo_ia",
+    "origem": "gerada (Artlist, GPT Image 2.6)",
+    "pessoas": false,
+    "autorizacao": "n/a",
+    "divulgacao_ia": true
+  }
 }

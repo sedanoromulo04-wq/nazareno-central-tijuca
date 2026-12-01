@@ -76,7 +76,15 @@ def grao(im, forca=10):
     ov = Image.new("RGBA", (W, H), (255, 255, 255, 0)); ov.putalpha(n.point(lambda v: int(v * forca / 40)))
     return Image.alpha_composite(im, ov)
 
-def selo(d, cx, y, cor):
+SELO = None
+def selo(d, cx, y, cor, tam=120):
+    """Selo oficial se houver arquivo (projeto/design/assets); senão, texto provisório."""
+    global SELO
+    sp = os.path.join(ROOT, "projeto/design/assets/selo-provisorio.png")
+    if os.path.exists(sp):
+        if SELO is None: SELO = Image.open(sp).convert("RGBA")
+        m = SELO.resize((tam, tam), Image.LANCZOS)
+        d._image.alpha_composite(m, (int(cx - tam / 2), int(y - 20))); return
     texto(d, (cx, y), "IGREJA DO NAZARENO", F("rotulo", 26), cor, esp=7, ancora="c")
     texto(d, (cx, y + 36), "T I J U C A", F("apoio", 22), cor, esp=6, ancora="c")
 
@@ -91,7 +99,7 @@ def render(spec, fundo_path, saida):
     if spec.get("formato") == "story": return render_story(spec, fundo_path, saida)
     if spec["familia"] == "S": return render_slide(spec, fundo_path, saida)
     fam = spec["familia"]; p = spec["paleta"]
-    cor_t, cor_d = hexc(p["texto"]), hexc(p["destaque"])
+    cor_t, cor_d = hexc(p["texto"]), hexc(p.get("destaque", p["texto"]))
     im = fundo(fundo_path, spec)
     cx = W // 2
 
@@ -114,20 +122,55 @@ def render(spec, fundo_path, saida):
         texto(d, (cx, 1275), spec["rodape"].upper(), F("rotulo", 22), cor_t, esp=6, ancora="c")
 
     elif fam == "V":
-        im = degrade_base(im, 0.28, 0.82, 0.92)
+        if spec.get("foto"):
+            ph = Image.open(os.path.join(ROOT, "projeto/design/assets", spec["foto"])).convert("RGB")
+            r = max(W / ph.width, H / ph.height)
+            ph = ph.resize((int(ph.width * r) + 1, int(ph.height * r) + 1), Image.LANCZOS)
+            x0 = (ph.width - W) // 2; y0 = int((ph.height - H) * spec.get("foto_y", 0.5))
+            im = ph.crop((x0, y0, x0 + W, y0 + H)).convert("RGBA")
+        im = degrade_base(im, 0.22, 0.80, 0.93)
         d = ImageDraw.Draw(im, "RGBA")
-        selo(d, cx, 70, cor_t)
-        texto(d, (70, 430), spec["kicker"].upper(), F("rotulo", 30), cor_d, esp=9)
-        y = 480
+        selo(d, cx, 70, cor_t, 130)
+        fts = [ajustar(d, ln.upper(), "pesada", 960, 170) for ln in spec["titulo"]]
+        fa = F("rotulo", 38); la = quebrar(d, spec["apoio"], fa, 900)
+        alt = 50 + sum(int(f.size * 1.12) for f in fts) + 20 + 54 * len(la)
+        y = 1075 - alt  # pílula termina ~1190, endereço em 1275
+        texto(d, (cx, y), spec["kicker"].upper(), F("rotulo", 32), cor_t, esp=12, ancora="c"); y += 50
+        for ln, f in zip(spec["titulo"], fts):
+            texto(d, (cx, y), ln.upper(), f, cor_t, ancora="c"); y += int(f.size * 1.12)
+        for ln in la:
+            texto(d, (cx, y + 20), ln, fa, cor_t, ancora="c"); y += 54
+        faixa_horario(d, cx, y + 50, spec["dia"], spec["hora"], cor_t)
+        texto(d, (cx, 1275), spec["rodape"].upper(), F("rotulo", 22), cor_t, esp=6, ancora="c")
+
+    elif fam == "C":
+        im = Image.new("RGBA", (W, H), hexc(p["fundo"]))
+        d = ImageDraw.Draw(im, "RGBA")
+        d.rectangle((14, 14, W - 15, H - 15), outline=hexc(p["texto"], 90), width=2)
+        def foto(nome, y):
+            ph = Image.open(os.path.join(ROOT, "projeto/design/assets", nome)).convert("RGBA")
+            ph = ph.resize((560, int(560 * ph.height / ph.width)), Image.LANCZOS)
+            im.alpha_composite(ph, (cx - 280, y)); return ph.height
+        h1 = foto(spec["foto_cima"], 100)
+        y = 100 + h1 + 50
         for ln in spec["titulo"]:
-            f = ajustar(d, ln.upper(), "titulo", 940, 190)
-            texto(d, (70, y), ln.upper(), f, cor_t); y += int(f.size * 1.08)
-        f = F("apoio", 38)
-        y += 26
-        for ln in quebrar(d, spec["apoio"], f, 940):
-            texto(d, (70, y + 14), ln, f, cor_t); y += 52
-        faixa_horario(d, 70 + 250, y + 40, spec["dia"], spec["hora"], cor_t)
-        texto(d, (70, 1275), spec["rodape"].upper(), F("rotulo", 22), cor_t, esp=6)
+            partes = ln if isinstance(ln, list) else [[ln, 1]]
+            fs = [(t, F("titulo", 112 if pesado else 92)) for t, pesado in partes]
+            tw = sum(largura(d, t.upper() + " ", f) for t, f in fs)
+            while tw > 960:
+                fs = [(t, F("titulo", int(f.size * 0.94))) for t, f in fs]
+                tw = sum(largura(d, t.upper() + " ", f) for t, f in fs)
+            x = cx - tw / 2
+            for (t, f), (_, pesado) in zip(fs, partes):
+                texto(d, (x, y), t.upper(), f, cor_t if pesado else hexc(p["leve"])); x += largura(d, t.upper() + " ", f)
+            y += int(max(f.size for _, f in fs) * 1.2)
+        texto(d, (cx, y + 8), spec["apoio"].upper(), F("rotulo", 34), hexc(p["leve"]), esp=4, ancora="c")
+        y2 = 790
+        h2 = foto(spec["foto_baixo"], y2)
+        d = ImageDraw.Draw(im, "RGBA")
+        selo(d, cx + 280 - 50, y2 + h2 - 100, cor_t, 84)
+        texto(d, (cx, y2 + h2 + 48), spec["linha"].upper(), F("rotulo", 34), cor_t, esp=6, ancora="c")
+        texto(d, (cx, y2 + h2 + 104), spec["rodape"].upper(), F("rotulo", 22), hexc(p["leve"]), esp=6, ancora="c")
 
     elif fam == "F":
         im = degrade_base(im, 0.55, 1.0, 0.6)

@@ -6,7 +6,7 @@
     "texto": "#F2EBDD",
     "destaque": "#D8B56A"
   },
-  "rodape": "Igreja do Nazareno · Tijuca · RJ",
+  "rodape": "Rua General Roca, 340 · Tijuca",
   "texto": [
     "Obrigado, Senhor, por mais um dia de graça.",
     "Faz de nós um só coração."
@@ -14,5 +14,12 @@
   "assinatura": "Oração da semana",
   "dia": "Domingo",
   "hora": "19h",
-  "corpo_px": 74
+  "corpo_px": 74,
+  "imagem": {
+    "uso": "fundo_ia",
+    "origem": "gerada (Artlist, GPT Image 2.6)",
+    "pessoas": false,
+    "autorizacao": "n/a",
+    "divulgacao_ia": true
+  }
 }

@@ -7,7 +7,7 @@
     "destaque": "#E58A8A",
     "sombra": "#7A1424"
   },
-  "rodape": "Igreja do Nazareno · Tijuca · RJ",
+  "rodape": "Rua General Roca, 340 · Tijuca",
   "kicker": "Todo domingo",
   "titulo": [
     "Culto",
@@ -17,5 +17,12 @@
   "hora": "19h",
   "referencia": "“Entrai por suas portas com ações de graças.” Sl 100:4",
   "espelhar": false,
-  "formato": "story"
+  "formato": "story",
+  "imagem": {
+    "uso": "fundo_ia",
+    "origem": "gerada (Artlist, GPT Image 2.6)",
+    "pessoas": false,
+    "autorizacao": "n/a",
+    "divulgacao_ia": true
+  }
 }

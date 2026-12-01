@@ -6,7 +6,7 @@
     "texto": "#F2EBDD",
     "destaque": "#8FB0E8"
   },
-  "rodape": "Igreja do Nazareno · Tijuca · RJ",
+  "rodape": "Rua General Roca, 340 · Tijuca",
   "texto": [
     "Senhor, que esta semana eu te encontre em cada passo.",
     "Que eu descanse em ti."
@@ -14,5 +14,12 @@
   "assinatura": "Oração da semana",
   "dia": "Quinta",
   "hora": "19h30",
-  "corpo_px": 74
+  "corpo_px": 74,
+  "imagem": {
+    "uso": "fundo_ia",
+    "origem": "gerada (Artlist, GPT Image 2.6)",
+    "pessoas": false,
+    "autorizacao": "n/a",
+    "divulgacao_ia": true
+  }
 }

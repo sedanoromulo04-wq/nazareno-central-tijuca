@@ -109,3 +109,11 @@ Resolve: P-09 (acesso ao Drive).
 Pedido do dono: seguir "pelo caminho mais fácil e econômico".
 Decisão: em vez de paginar 25 pastas pelo conector (caro) ou configurar `rclone` (instalação e OAuth), usar um script de Google Apps Script que roda na conta do dono, sem instalar nada, e entrega um resumo pequeno e uma lista completa. É somente leitura do acervo; cria só dois arquivos novos no Drive do dono.
 Consequência: o indexador da Fase 2 passa a ser o `rclone` ou este script, o que for mais simples na época; o formato de saída é o mesmo.
+
+### D-022 · 2026-12-01 · Nenhuma arte sai sem confronto com o modelo de referência e declaração de imagem
+Pedido do dono: os modelos devem ser confrontados com o nosso modelo de referência, e deve-se verificar se a arte usa imagens, sempre antes do output.
+Fato que motivou: o lote 1 foi entregue sem o confronto. Comparado com as referências, faltavam selo e endereço em todas as peças; a família V estava sem foto, alinhada à esquerda e em outra fonte; a família C não existia; o carrossel não usava foto.
+Decisão: (1) toda spec declara `imagem` (uso, origem, pessoas, autorização); (2) `nucleo/render/confrontar.py` lê `projeto/design/confronto.json` e reprova arte sem selo, endereço, slots da família ou declaração de imagem, e avisa quando há foto com autorização pendente; (3) antes de entregar, gera-se folha referência × saída e a divergência é registrada.
+Provisório: selo recortado da referência (P-19) e endereço lido nas referências (P-20); fotos próprias da referência C (mão, plateia de costas), sem rosto, só para uso interno até P-21/P-13.
+Divergências conhecidas e aceitas: fonte serifada (Playfair/Archivo Narrow bloqueadas), horário gigante da família F sólido em vez de vazado, carrossel sem fotos.
+Custo do Drive: o conector devolve o arquivo em base64 no contexto; foto do acervo só entra por indexador local (P-38).

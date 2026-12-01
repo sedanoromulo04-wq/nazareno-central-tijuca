@@ -14,8 +14,15 @@
   ],
   "px": 230,
   "y": 600,
-  "rodape": "Igreja do Nazareno · Tijuca · RJ",
+  "rodape": "Rua General Roca, 340 · Tijuca",
   "escuro": 0.7,
   "cobertura": true,
-  "apoio": "Um tempo para orar por você e pelos seus, e por quem pedir."
+  "apoio": "Um tempo para orar por você e pelos seus, e por quem pedir.",
+  "imagem": {
+    "uso": "fundo_ia",
+    "origem": "gerada (Artlist, GPT Image 2.6)",
+    "pessoas": false,
+    "autorizacao": "n/a",
+    "divulgacao_ia": true
+  }
 }

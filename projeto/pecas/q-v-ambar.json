@@ -6,7 +6,7 @@
     "texto": "#FFFFFF",
     "destaque": "#F2B35E"
   },
-  "rodape": "Igreja do Nazareno · Tijuca · RJ",
+  "rodape": "Rua General Roca, 340 · Tijuca",
   "kicker": "Quinta às 19h30",
   "titulo": [
     "Chegue",
@@ -15,5 +15,12 @@
   "apoio": "Uma noite para respirar, orar e recomeçar. Tem lugar para você.",
   "dia": "Quinta",
   "hora": "19h30",
-  "ancora_y": 1.0
+  "ancora_y": 1.0,
+  "imagem": {
+    "uso": "fundo_ia",
+    "origem": "gerada (Artlist, GPT Image 2.6)",
+    "pessoas": false,
+    "autorizacao": "n/a",
+    "divulgacao_ia": true
+  }
 }

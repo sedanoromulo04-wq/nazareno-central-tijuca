@@ -1,0 +1,29 @@
+{
+  "id": "d-v-mao",
+  "familia": "V",
+  "paleta": {
+    "texto": "#FFFFFF",
+    "destaque": "#F2B35E"
+  },
+  "rodape": "Rua General Roca, 340 · Tijuca",
+  "foto": "foto-mao.png",
+  "kicker": "Domingo às 19h",
+  "titulo": [
+    "Chame",
+    "alguém"
+  ],
+  "apoio": "Traga quem você ama",
+  "dia": "Domingo",
+  "hora": "19h",
+  "imagem": {
+    "uso": "foto",
+    "origem": "foto própria da igreja (REF-C, projeto/design/assets)",
+    "pessoas": "de costas/sem rosto",
+    "autorizacao": "pendente (P-21/P-13)",
+    "divulgacao_ia": false,
+    "arquivos": [
+      "foto-mao.png"
+    ]
+  },
+  "fundo": "rodada2/p5.png"
+}

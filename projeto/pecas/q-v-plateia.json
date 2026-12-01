@@ -1,0 +1,29 @@
+{
+  "id": "q-v-plateia",
+  "familia": "V",
+  "paleta": {
+    "texto": "#FFFFFF",
+    "destaque": "#F2B35E"
+  },
+  "rodape": "Rua General Roca, 340 · Tijuca",
+  "foto": "foto-plateia.png",
+  "foto_y": 0.5,
+  "kicker": "Quinta da",
+  "titulo": [
+    "Esperança"
+  ],
+  "apoio": "Vem ouvir a Palavra",
+  "dia": "Quinta",
+  "hora": "19h30",
+  "imagem": {
+    "uso": "foto",
+    "origem": "foto própria da igreja (REF-C, projeto/design/assets)",
+    "pessoas": "de costas/sem rosto",
+    "autorizacao": "pendente (P-21/P-13)",
+    "divulgacao_ia": false,
+    "arquivos": [
+      "foto-plateia.png"
+    ]
+  },
+  "fundo": "rodada2/p5.png"
+}

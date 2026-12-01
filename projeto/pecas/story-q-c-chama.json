@@ -1,0 +1,39 @@
+{
+  "id": "story-q-c-chama",
+  "familia": "C",
+  "paleta": {
+    "fundo": "#2B2B2B",
+    "texto": "#FFFFFF",
+    "leve": "#CFCFCF"
+  },
+  "rodape": "Rua General Roca, 340 · Tijuca",
+  "foto_cima": "foto-mao.png",
+  "foto_baixo": "foto-plateia.png",
+  "titulo": [
+    [
+      [
+        "chama",
+        1
+      ],
+      [
+        "alguém",
+        0
+      ]
+    ]
+  ],
+  "apoio": "E traz pra quinta-feira",
+  "linha": "Quinta · 19h30",
+  "imagem": {
+    "uso": "foto",
+    "origem": "foto própria da igreja (REF-C, projeto/design/assets)",
+    "pessoas": "de costas/sem rosto",
+    "autorizacao": "pendente (P-21/P-13)",
+    "divulgacao_ia": false,
+    "arquivos": [
+      "foto-mao.png",
+      "foto-plateia.png"
+    ]
+  },
+  "fundo": "rodada2/p5.png",
+  "formato": "story"
+}

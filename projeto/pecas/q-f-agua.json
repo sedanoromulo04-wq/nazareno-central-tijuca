@@ -6,12 +6,19 @@
     "texto": "#F0D39E",
     "destaque": "#F0D39E"
   },
-  "rodape": "Igreja do Nazareno · Tijuca · RJ",
+  "rodape": "Rua General Roca, 340 · Tijuca",
   "titulo": [
     "Culto",
     "de Quinta"
   ],
   "dia": "Quinta-feira",
   "faixa": "Toda semana às 19h30",
-  "gigante": "19H30"
+  "gigante": "19H30",
+  "imagem": {
+    "uso": "fundo_ia",
+    "origem": "gerada (Artlist, GPT Image 2.6)",
+    "pessoas": false,
+    "autorizacao": "n/a",
+    "divulgacao_ia": true
+  }
 }

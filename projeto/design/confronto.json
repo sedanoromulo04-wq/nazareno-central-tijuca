@@ -1,0 +1,17 @@
+{
+  "_nota": "Confronto com o modelo de referência (REF-A, REF-C). Regra: nenhuma arte sai sem passar por aqui (D-022). Valores lidos das referências em 2026-12-01.",
+  "global": {
+    "exige": ["selo", "endereco", "horario_legivel", "declaracao_de_imagem"],
+    "endereco_referencia": "Rua General Roca, 340 · Tijuca",
+    "endereco_status": "lido nas referências; oficial a confirmar (P-20)",
+    "selo_status": "provisório, recortado da referência (P-19: vetor oficial pendente)"
+  },
+  "familias": {
+    "D": {"ref": ["d1", "d2", "d3"], "imagem": "fundo_ia permitido", "slots": ["kicker", "titulo", "dia", "hora"], "fonte_titulo": "serifa itálica"},
+    "V": {"ref": ["v1", "v3", "v4"], "imagem": "foto de culto em tela cheia é o padrão; fundo_ia só como alternativa", "slots": ["kicker", "titulo", "apoio", "dia", "hora"], "fonte_titulo": "grotesca pesada larga, centrada"},
+    "C": {"ref": ["c1", "c4", "c6"], "imagem": "DUAS fotos em moldura (obrigatório)", "slots": ["foto_cima", "foto_baixo", "titulo", "apoio", "linha"], "fonte_titulo": "condensada, contraste de peso"},
+    "F": {"ref": ["f1", "f2", "f3"], "imagem": "fundo_ia permitido", "slots": ["titulo", "dia", "faixa", "gigante"], "fonte_titulo": "serifa romana caixa alta"},
+    "Q": {"ref": ["R03 (perfil)"], "imagem": "fundo_ia liso", "slots": ["texto", "assinatura", "dia", "hora"], "fonte_titulo": "texto corrido"},
+    "S": {"ref": ["REF-E"], "imagem": "REF-E usa foto em todos os slides; sem foto liberada o carrossel é só convite", "slots": ["linhas", "n", "total"], "fonte_titulo": "condensada caixa alta"}
+  }
+}

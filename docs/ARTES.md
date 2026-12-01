@@ -113,3 +113,6 @@ Foto de celular de evento é o material base. Regras do núcleo:
 - Edição de arte em editor livre (camadas arrastáveis). Edita-se por campos.
 - Geração de pessoas, rostos ou assinaturas.
 - Animação de arte (vira vídeo, outra fase).
+
+## Portão de confronto (D-022)
+Antes de qualquer entrega: (1) `confrontar.py` passa; (2) folha referência × saída conferida por olhos; (3) a spec declara o uso de imagem (fundo gerado, foto própria, ambos ou nenhuma), com pessoas e autorização. Divergência fica registrada em `DECISOES.md`, não escondida.

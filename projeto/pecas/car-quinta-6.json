@@ -14,8 +14,15 @@
   ],
   "px": 200,
   "y": 600,
-  "rodape": "Igreja do Nazareno · Tijuca · RJ",
+  "rodape": "Rua General Roca, 340 · Tijuca",
   "escuro": 0.7,
   "cobertura": true,
-  "apoio": "No fim, um abraço, uma conversa e o café, se der tempo."
+  "apoio": "No fim, um abraço, uma conversa e o café, se der tempo.",
+  "imagem": {
+    "uso": "fundo_ia",
+    "origem": "gerada (Artlist, GPT Image 2.6)",
+    "pessoas": false,
+    "autorizacao": "n/a",
+    "divulgacao_ia": true
+  }
 }

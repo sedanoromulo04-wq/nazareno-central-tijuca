@@ -7,7 +7,7 @@
     "destaque": "#8FB0E8",
     "sombra": "#1B3E8F"
   },
-  "rodape": "Igreja do Nazareno · Tijuca · RJ",
+  "rodape": "Rua General Roca, 340 · Tijuca",
   "kicker": "Toda quinta-feira",
   "titulo": [
     "Culto",
@@ -15,5 +15,12 @@
   ],
   "dia": "Quinta-feira",
   "hora": "19h30",
-  "referencia": "“Vinde a mim.” Mt 11:28"
+  "referencia": "“Vinde a mim.” Mt 11:28",
+  "imagem": {
+    "uso": "fundo_ia",
+    "origem": "gerada (Artlist, GPT Image 2.6)",
+    "pessoas": false,
+    "autorizacao": "n/a",
+    "divulgacao_ia": true
+  }
 }

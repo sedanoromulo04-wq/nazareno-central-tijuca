@@ -7,7 +7,7 @@
     "destaque": "#C9B8FF",
     "sombra": "#2B1B8A"
   },
-  "rodape": "Igreja do Nazareno · Tijuca · RJ",
+  "rodape": "Rua General Roca, 340 · Tijuca",
   "kicker": "Domingo · 19h",
   "titulo": [
     "Esperança",
@@ -15,5 +15,12 @@
   ],
   "dia": "Domingo",
   "hora": "19h",
-  "referencia": "“Em ti, Senhor, esperamos.” Sl 33:22"
+  "referencia": "“Em ti, Senhor, esperamos.” Sl 33:22",
+  "imagem": {
+    "uso": "fundo_ia",
+    "origem": "gerada (Artlist, GPT Image 2.6)",
+    "pessoas": false,
+    "autorizacao": "n/a",
+    "divulgacao_ia": true
+  }
 }

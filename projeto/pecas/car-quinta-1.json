@@ -16,8 +16,15 @@
   ],
   "px": 190,
   "y": 540,
-  "rodape": "Igreja do Nazareno · Tijuca · RJ",
+  "rodape": "Rua General Roca, 340 · Tijuca",
   "escuro": 0.7,
   "cobertura": true,
-  "apoio": "Toda semana, às 19h30. Um guia rápido para quem nunca veio."
+  "apoio": "Toda semana, às 19h30. Um guia rápido para quem nunca veio.",
+  "imagem": {
+    "uso": "fundo_ia",
+    "origem": "gerada (Artlist, GPT Image 2.6)",
+    "pessoas": false,
+    "autorizacao": "n/a",
+    "divulgacao_ia": true
+  }
 }

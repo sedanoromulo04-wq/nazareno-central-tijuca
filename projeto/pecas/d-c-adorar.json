@@ -1,0 +1,38 @@
+{
+  "id": "d-c-adorar",
+  "familia": "C",
+  "paleta": {
+    "fundo": "#FEFEFE",
+    "texto": "#222222",
+    "leve": "#555555"
+  },
+  "rodape": "Rua General Roca, 340 · Tijuca",
+  "foto_cima": "foto-plateia.png",
+  "foto_baixo": "foto-mao.png",
+  "titulo": [
+    [
+      [
+        "vem",
+        0
+      ],
+      [
+        "adorar",
+        1
+      ]
+    ]
+  ],
+  "apoio": "Culto todo domingo, às 19h",
+  "linha": "Domingo · 19h",
+  "imagem": {
+    "uso": "foto",
+    "origem": "foto própria da igreja (REF-C, projeto/design/assets)",
+    "pessoas": "de costas/sem rosto",
+    "autorizacao": "pendente (P-21/P-13)",
+    "divulgacao_ia": false,
+    "arquivos": [
+      "foto-plateia.png",
+      "foto-mao.png"
+    ]
+  },
+  "fundo": "rodada2/p5.png"
+}

@@ -6,7 +6,7 @@
     "texto": "#FFFFFF",
     "destaque": "#7FD0C6"
   },
-  "rodape": "Igreja do Nazareno · Tijuca · RJ",
+  "rodape": "Rua General Roca, 340 · Tijuca",
   "kicker": "Domingo às 19h",
   "titulo": [
     "Venha",
@@ -14,5 +14,12 @@
   ],
   "apoio": "Louvor, Palavra e comunhão. Traga quem você ama.",
   "dia": "Domingo",
-  "hora": "19h"
+  "hora": "19h",
+  "imagem": {
+    "uso": "fundo_ia",
+    "origem": "gerada (Artlist, GPT Image 2.6)",
+    "pessoas": false,
+    "autorizacao": "n/a",
+    "divulgacao_ia": true
+  }
 }
