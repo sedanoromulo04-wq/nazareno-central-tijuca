@@ -78,6 +78,10 @@ Regra de segurança: `.gitignore` bloqueia extensões de mídia e a pasta `dados
 
 Acesso ao Drive: *(hipótese)* leitura via conector ou pasta sincronizada no computador. O link anterior da igreja retornou 401 no repositório antigo; resolver acesso é pré-requisito da Fase 2.
 
+## 5.1 Provedores de imagem e fallback
+
+O provedor é escolhido por `projeto/capacidades.json` (`imagem_ia.provedor_primario` e `provedores_fallback`). A interface do núcleo expõe cotar, gerar, editar e baixar. A troca para o fallback ocorre nos gatilhos listados em `INTEGRACOES.md`, é registrada no ledger e **não é automática** enquanto `fallback_automatico` for falso: a central pede confirmação ao aprovador.
+
 ## 6. Segredos e configuração
 
 | Item | Onde |

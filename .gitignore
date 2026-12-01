@@ -14,6 +14,10 @@
 *.webp
 *.gif
 
+# Exceção: referências curadas de design (poucas, enviadas pelo dono)
+!projeto/design/referencias/
+!projeto/design/referencias/*
+
 # Local
 dados/local/
 .env

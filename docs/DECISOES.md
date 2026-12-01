@@ -71,3 +71,13 @@ Consequência: método no núcleo (`docs/ARTES.md`), identidade no projeto (`pro
 Motivo: o dono declarou o perfil como referência. A leitura pública (12 posts, sem login) confirmou que os layouts do pastor derivam dele e acrescentou dois padrões (campanha e oração em texto).
 Decisão: tratar como referência de **estilo**, nunca de conteúdo; acrescentar as famílias candidatas E e Q; adotar o ritmo da grade e a estrutura de perfil; criar guia de captação para reduzir a distância de qualidade de foto.
 Limite: nenhuma leitura em massa nem login; sem métricas, sem legendas, sem conclusões de desempenho.
+
+### D-015 · 2026-12-01 · Referências curadas do dono ficam no repositório; kit de estilo no Artlist
+Motivo: o dono pediu que os arquivos enviados fiquem salvos no workspace e virem sistema de design no Artlist.
+Decisão: as 4 imagens enviadas ficam em `projeto/design/referencias/`, com **exceção explícita** no `.gitignore` (poucas, curadas, repositório privado). Isso **não revoga** a regra de que mídia pesada fica no Drive: vale só para essa pasta. No Artlist foi criado o kit **Nazareno Tijuca** (paleta, três textos de diretriz, uma referência sem rostos e três fundos aprovados). O repositório é a fonte da verdade; o kit é espelho.
+Cuidado: as grades de referência trazem pregadores com rosto visível e a moldura magenta; por isso não foram enviadas ao kit, para não transmitir rostos nem texto de campanha ao gerador.
+
+### D-016 · 2026-12-01 · Flow como fallback do Artlist
+Motivo: o dono pediu o Flow como fallback.
+Decisão: configurado em `capacidades.json` como **declarado e não conectado**. O fallback é por gatilho, explícito, com a mesma cotação e a mesma aprovação (`INTEGRACOES.md`, 2.0.1).
+Pendente: identificar e conectar o conector (P-27). Não foi encontrado no catálogo desta sessão.

@@ -55,6 +55,22 @@ Limites por projeto (`restricoes.md`): sem pessoa real gerada por IA (RS-07); se
 
 Escopo: **somente imagem**. As mesmas conexões oferecem vídeo, música, voz e 3D, mas isso **não entra** na base. Música gerada, em particular, não substitui os louvores da igreja e não é decisão desta fase.
 
+### 2.0.1 Fallback de provedor
+
+| Ordem | Provedor | Situação |
+| --- | --- | --- |
+| 1 | Artlist (MCP) | Ativo; kit de estilo "Nazareno Tijuca" criado |
+| 2 | Flow (MCP) | **Declarado, não conectado**: não existe no catálogo de conectores desta sessão (P-27) |
+| 3 | API da OpenAI direta | Reserva futura, só se decidido |
+
+Regras do fallback, valendo para qualquer provedor:
+
+1. **Gatilhos:** erro do provedor, créditos insuficientes, serviço indisponível, modelo aposentado.
+2. **Troca explícita, nunca silenciosa:** a central avisa o aprovador e registra a troca no ledger (`dados/geracoes.jsonl`, campo `provedor`).
+3. **Mesmo portão:** cotação prévia e aprovação humana valem no fallback do mesmo jeito.
+4. **A fonte da verdade do estilo é o repositório**, não o kit do provedor: `projeto/design/` (paletas, famílias, `prompts.md`). O kit do Artlist é um **espelho**. Como outro provedor não terá o kit, o prompt precisa carregar as regras por texto. Por isso os prompts em `prompts.md` são autossuficientes e repetem as proibições.
+5. O fallback **não muda o resultado esperado**: fundo sem texto, sem rosto. Se o modelo do fallback não obedecer, o verificador reprova do mesmo jeito.
+
 ### 2.1 Fatos da pesquisa anterior (API direta da OpenAI)
 
 Fatos verificados e não verificados (pesquisa da mesa):
