@@ -71,3 +71,7 @@ Aviso: a saída de P-07 serve para **escolher estilo**. O texto que o modelo esc
 - Cotar antes. Para exploração, pedir um **lote** de variações (a cotação do lote é única).
 - Rodada ampla sugerida: **6 a 12 variações** por brief.
 - Escolher o modelo, o tamanho e a qualidade pela configuração do modelo no momento (`get_model_config`): não fixar valores aqui.
+
+## Cotação de referência (2026-12-01)
+
+Uma placa (P-01) com GPT Image 2.6, qualidade média, 2K, foi cotada em **90 créditos** pelo Artlist. É um valor de um dia, não uma regra: recotar sempre antes de gerar. Nada foi gerado nessa consulta.
