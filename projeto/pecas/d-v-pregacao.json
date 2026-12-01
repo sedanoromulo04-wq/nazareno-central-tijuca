@@ -1,0 +1,35 @@
+{
+  "id": "d-v-pregacao",
+  "rodape": "Rua General Roca, 340 · Tijuca",
+  "fundo": "rodada2/p5.png",
+  "familia": "V",
+  "paleta": {
+    "texto": "#FFFFFF"
+  },
+  "foto": "../../../drive/pregador-azul.jpg",
+  "foto_y": 0.3,
+  "kicker": "Domingo às 19h",
+  "titulo": [
+    "Vem ouvir",
+    "a Palavra"
+  ],
+  "apoio": "Uma mensagem para a sua semana",
+  "dia": "Domingo",
+  "hora": "19h",
+  "imagem": {
+    "uso": "foto",
+    "origem": "Drive fotos-avulsas (1P7yaMtQTWe3RUFJCDK15fGbAjPKiow_P)",
+    "pessoas": "rosto visível",
+    "autorizacao": "pendente (P-21/P-13)",
+    "divulgacao_ia": false,
+    "arquivos": [
+      "1P7yaMtQTWe3RUFJCDK15fGbAjPKiow_P"
+    ]
+  },
+  "prova_interna": true,
+  "foto_foco": [
+    0.5,
+    0.47
+  ],
+  "foto_zoom": 1.45
+}

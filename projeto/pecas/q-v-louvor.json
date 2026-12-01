@@ -1,0 +1,35 @@
+{
+  "id": "q-v-louvor",
+  "rodape": "Rua General Roca, 340 · Tijuca",
+  "fundo": "rodada2/p5.png",
+  "familia": "V",
+  "paleta": {
+    "texto": "#FFFFFF"
+  },
+  "foto": "../../../drive/louvor-mao-erguida.jpg",
+  "foto_y": 0.35,
+  "kicker": "Quinta às 19h30",
+  "titulo": [
+    "Levante",
+    "as mãos"
+  ],
+  "apoio": "Uma noite de louvor e Palavra",
+  "dia": "Quinta",
+  "hora": "19h30",
+  "imagem": {
+    "uso": "foto",
+    "origem": "Drive fotos-avulsas (1Ke6d-2T2DzwUoPw26Oex4oxJPqEuIrFL)",
+    "pessoas": "rosto visível",
+    "autorizacao": "pendente (P-21/P-13)",
+    "divulgacao_ia": false,
+    "arquivos": [
+      "1Ke6d-2T2DzwUoPw26Oex4oxJPqEuIrFL"
+    ]
+  },
+  "prova_interna": true,
+  "foto_foco": [
+    0.6,
+    0.5
+  ],
+  "foto_zoom": 1.25
+}

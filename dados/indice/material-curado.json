@@ -1,0 +1,17 @@
+{
+  "_nota": "Material do Drive (fotos-avulsas) olhado em 2026-12-01 para artes. Só metadado; arquivos ficam no Drive. Todas com rosto visível: uso público só com autorização (RS-02, P-21). Sem nomes de pessoas.",
+  "itens": [
+    {"drive_id": "1Ke6d-2T2DzwUoPw26Oex4oxJPqEuIrFL", "apelido": "louvor-mao-erguida", "cena": "ministra de louvor de perfil, braço erguido, luz quente", "uso": "V tela cheia, capa de reel de louvor", "qualidade": "boa", "rosto": "perfil", "nota": "a melhor da página: casa com o motivo da mão das referências"},
+    {"drive_id": "1g0NTVMXIvO6B7Yjgngu6GrlatFcLwvWj", "apelido": "banda-quente", "cena": "baixista e baterista, luz quente", "uso": "C (foto de baixo), carrossel slide louvor", "qualidade": "boa", "rosto": "sim", "nota": "baterista parece jovem: conferir idade (RS-03)"},
+    {"drive_id": "1ZhMJom5_ew6NFhq4PYRxbaBp5ImS5eo1", "apelido": "banda-roxa", "cena": "mesma cena, luz roxa/laranja", "uso": "alternativa", "qualidade": "boa", "rosto": "sim", "nota": "idem RS-03"},
+    {"drive_id": "1R13aDUqm6TWnw5DbZYblUXHk_6ZuZrYS", "apelido": "banda-verde", "cena": "mesma cena, luz verde", "uso": "descartar", "qualidade": "cor ruim", "rosto": "sim"},
+    {"drive_id": "1zKsY1vL55izxe4IR-Mx-XJ5K3nSR9sDe", "apelido": "ministra-quente", "cena": "ministra cantando, close, luz laranja, letra no telão", "uso": "V, slide adoração", "qualidade": "boa", "rosto": "sim", "nota": "letra de música no telão: recortar"},
+    {"drive_id": "1hvrlZ54oy9zn65A2nUdz4Upapd2gSvYl", "apelido": "ministra-rosa", "cena": "ministra, luz rosa, letra no telão", "uso": "alternativa", "qualidade": "média", "rosto": "sim"},
+    {"drive_id": "1VvvQ7zxwWf-4R8veMO-fZ9fHvwKXhLoV", "apelido": "ministra-pulpito", "cena": "ministra no púlpito, luz neutra", "uso": "C", "qualidade": "média", "rosto": "sim"},
+    {"drive_id": "1d9iFuJWnEZr1cXl3QHdLdLp1M-94NHSB", "apelido": "ministra-horizontal", "cena": "ministra e baterista, horizontal", "uso": "16:9, C", "qualidade": "média", "rosto": "sim"},
+    {"drive_id": "11XNXtRujqj7p9OygSDXx9LIaUMGgor-S", "apelido": "ministra-azul", "cena": "contra-plongée, luz azul, cartaz de evento no telão", "uso": "evitar", "qualidade": "média", "rosto": "parcial", "nota": "telão mostra cartaz com rostos de terceiros"},
+    {"drive_id": "1P7yaMtQTWe3RUFJCDK15fGbAjPKiow_P", "apelido": "pregador-azul", "cena": "pregador com microfone, luz azul", "uso": "V, capa de corte de pregação", "qualidade": "boa", "rosto": "sim", "nota": "camiseta com marca de terceiros (P-22)"},
+    {"drive_id": "1p5YLgm1SkfaIZJQ9A6AFUn9ltseX2Sa1", "apelido": "pregador-azul-2", "cena": "mesma cena", "uso": "alternativa", "qualidade": "boa", "rosto": "sim"},
+    {"drive_id": "1jD4XAbT4nxdMwhpWxikM2gQXKN-srWLN", "apelido": "pregador-aponta", "cena": "pregador apontando, telão com cartaz de evento", "uso": "evitar", "qualidade": "boa", "rosto": "sim", "nota": "cartaz de terceiros com rostos no fundo"}
+  ]
+}

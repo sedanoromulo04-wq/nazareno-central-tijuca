@@ -1,0 +1,40 @@
+{
+  "id": "q-c-louvor",
+  "rodape": "Rua General Roca, 340 · Tijuca",
+  "fundo": "rodada2/p5.png",
+  "familia": "C",
+  "paleta": {
+    "fundo": "#101C42",
+    "texto": "#FFFFFF",
+    "leve": "#C9D2EE"
+  },
+  "foto_cima": "../../../drive/ministra-quente.jpg",
+  "foto_baixo": "../../../drive/banda-quente.jpg",
+  "titulo": [
+    [
+      [
+        "vem",
+        0
+      ],
+      [
+        "louvar",
+        1
+      ]
+    ]
+  ],
+  "apoio": "Quinta-feira, com a gente",
+  "linha": "Quinta · 19h30",
+  "imagem": {
+    "uso": "foto",
+    "origem": "Drive fotos-avulsas (1zKsY1vL55izxe4IR-Mx-XJ5K3nSR9sDe, 1g0NTVMXIvO6B7Yjgngu6GrlatFcLwvWj)",
+    "pessoas": "rosto visível",
+    "autorizacao": "pendente (P-21/P-13)",
+    "divulgacao_ia": false,
+    "arquivos": [
+      "1zKsY1vL55izxe4IR-Mx-XJ5K3nSR9sDe, 1g0NTVMXIvO6B7Yjgngu6GrlatFcLwvWj"
+    ]
+  },
+  "prova_interna": true,
+  "foco_cima": 0.4,
+  "foco_baixo": 0.55
+}

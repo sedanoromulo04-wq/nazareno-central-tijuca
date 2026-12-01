@@ -124,9 +124,11 @@ def render(spec, fundo_path, saida):
     elif fam == "V":
         if spec.get("foto"):
             ph = Image.open(os.path.join(ROOT, "projeto/design/assets", spec["foto"])).convert("RGB")
-            r = max(W / ph.width, H / ph.height)
+            r = max(W / ph.width, H / ph.height) * spec.get("foto_zoom", 1.0)
             ph = ph.resize((int(ph.width * r) + 1, int(ph.height * r) + 1), Image.LANCZOS)
-            x0 = (ph.width - W) // 2; y0 = int((ph.height - H) * spec.get("foto_y", 0.5))
+            fx, fy = spec.get("foto_foco", [0.5, 0.5])  # ponto da foto (rosto) que vai para o terço de cima
+            x0 = int(min(max(fx * ph.width - W / 2, 0), ph.width - W))
+            y0 = int(min(max(fy * ph.height - 0.24 * H, 0), ph.height - H))
             im = ph.crop((x0, y0, x0 + W, y0 + H)).convert("RGBA")
         im = degrade_base(im, 0.22, 0.80, 0.93)
         d = ImageDraw.Draw(im, "RGBA")
@@ -149,6 +151,10 @@ def render(spec, fundo_path, saida):
         d.rectangle((14, 14, W - 15, H - 15), outline=hexc(p["texto"], 90), width=2)
         def foto(nome, y):
             ph = Image.open(os.path.join(ROOT, "projeto/design/assets", nome)).convert("RGBA")
+            alvo = 372 / 560
+            if ph.height / ph.width > alvo:  # vertical: recorta faixa 3:2 em torno do foco
+                hh = int(ph.width * alvo); fy = spec.get("foco_" + ("cima" if y < 500 else "baixo"), 0.4)
+                t = int(min(max(fy * ph.height - hh / 2, 0), ph.height - hh)); ph = ph.crop((0, t, ph.width, t + hh))
             ph = ph.resize((560, int(560 * ph.height / ph.width)), Image.LANCZOS)
             im.alpha_composite(ph, (cx - 280, y)); return ph.height
         h1 = foto(spec["foto_cima"], 100)
@@ -208,6 +214,10 @@ def render(spec, fundo_path, saida):
         texto(d, (cx, 1290), spec["rodape"].upper(), F("rotulo", 22), cor_t, esp=6, ancora="c")
 
     im = grao(im, 9)
+    if spec.get("prova_interna"):
+        d = ImageDraw.Draw(im, "RGBA")
+        d.rectangle((0, 0, W, 34), fill=(200, 20, 20, 220))
+        texto(d, (W // 2, 6), "PROVA INTERNA · AUTORIZAÇÃO DE IMAGEM PENDENTE", F("rotulo", 20), (255, 255, 255, 255), esp=3, ancora="c")
     im.convert("RGB").save(saida, quality=95)
 
 def render_story(spec, fundo_path, saida, SH=1920):
