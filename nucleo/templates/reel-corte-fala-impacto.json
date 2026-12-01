@@ -1,0 +1,75 @@
+{
+  "template": "reel-corte-fala-impacto",
+  "versao": "0.1.0",
+  "origem": "estrutura medida em uma referência de edição de pregação, 2026-12-01 (D-019); não é conteúdo de terceiros",
+  "formato": { "proporcao": "9:16", "resolucao": "1080x1920", "duracao_s": { "min": 45, "alvo": 75, "max": 90, "fonte": "hipotese" } },
+
+  "estrutura": [
+    { "id": "abertura_fria", "inicio_s": 0.0, "fim_s": 1.8, "descricao": "Orador já falando, plano médio, sem logo nem intro" },
+    { "id": "gancho", "inicio_s": 1.8, "fim_s": 5.4, "descricao": "A frase-tese da fala montada como frase de impacto", "legenda": "impacto", "flash_antes": true },
+    { "id": "corpo", "inicio_s": 5.4, "descricao": "A história ou o argumento", "legenda": "corrida", "flash_antes": true },
+    { "id": "climax", "descricao": "O ponto mais forte do corpo, em plano mais fechado", "legenda": "impacto", "flash_antes": true, "flash_depois": true },
+    { "id": "fecho", "descricao": "O orador repete a frase-tese do gancho", "legenda": "corrida" }
+  ],
+
+  "regras_de_estrutura": [
+    "A frase-tese abre e fecha o vídeo (a mesma ideia, dita duas vezes)",
+    "No máximo 2 frases de impacto por vídeo (gancho e clímax)",
+    "O gancho fecha em até 3,0 s e diz do que a peça trata",
+    "Flash de 2 a 3 quadros nas mudanças de seção"
+  ],
+
+  "legenda": {
+    "modo": "corrida_e_impacto",
+    "corrida": {
+      "cor": "texto_claro", "caixa": false, "contorno": false, "sombra": "suave",
+      "caixa_texto": "minuscula_com_pontuacao",
+      "posicao_y_pct": 47, "altura_pct": 3.0, "palavras_por_vez": [2, 4],
+      "fonte": "referencia"
+    },
+    "impacto": {
+      "ocorrencias_max": 2,
+      "tamanhos": { "ligacao": "pequeno", "apoio": "medio", "principal": "enorme" },
+      "cores": ["texto_claro", "acento"],
+      "posicao_y_pct": [48, 60], "sobre_o_corpo": true,
+      "animacao": { "montagem": "palavra_a_palavra", "entrada_do_acento": "desfoque", "climax": "letra_a_letra", "depois_de_completa": "parada_ate_o_corte" },
+      "fonte": "referencia"
+    }
+  },
+
+  "planos": {
+    "base": { "tipo": "medio", "enquadramento": "cintura_para_cima", "cabeca_topo_pct": 20, "camera": "fixa" },
+    "climax": { "tipo": "fechado", "enquadramento": "peito_para_cima" },
+    "variacoes": ["perfil_fechado", "segunda_camera_movel"],
+    "mudancas_de_plano_por_minuto": 13,
+    "fonte": "referencia"
+  },
+
+  "efeitos": {
+    "flash": { "cor": "branco", "quadros": [2, 3], "momentos": ["antes_do_gancho", "antes_do_corpo", "antes_do_climax", "depois_do_climax"] }
+  },
+
+  "cor": {
+    "perfil": "fundo_frio_pele_quente",
+    "luma_media_0_255": 68, "preto_minimo_0_255": 12, "saturacao_media": 21,
+    "fundo": "azul_petroleo", "pele": "quente",
+    "aviso": "Diverge das reguas IG12 e IG13 do motor de referencia (P-34). Fonte: referencia; nao e regra."
+  },
+
+  "audio": {
+    "loudness_lufs": -14.2, "faixa_dinamica_lu": 2.0,
+    "fundo_continuo_sob_a_voz": true,
+    "tratamento": "ver projeto/ e docs/MOTOR-VIDEO.md",
+    "fonte": "referencia"
+  },
+
+  "slots_do_projeto": ["acento (cor)", "fonte_claro", "fonte_impacto", "fonte_corrida", "palavras_chave", "frase_tese", "frase_climax", "perfil_de_cor"],
+  "verificadores": [
+    "duracao entre min e max",
+    "gancho fecha em ate 3,0 s",
+    "frase de impacto no maximo 2 vezes",
+    "legenda na zona segura do canal",
+    "loudness dentro de -14 LUFS +- 1,5 e pico real <= -1 dBTP",
+    "palavra da legenda esta dentro da fala (nada que nao foi dito)"
+  ]
+}

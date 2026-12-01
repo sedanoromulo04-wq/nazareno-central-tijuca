@@ -1,40 +1,39 @@
 {
   "_nota": "Rascunho. Valores a validar com as referências do pastor (P-10). O esquema definitivo nasce na Fase 1.",
   "legenda": {
-    "_nota": "Padrão validado pelo dono em 2026-10-27 (referência Dd_9u). Ver docs/LEGENDAS.md. Resultado final ainda sem aprovação humana (P-29).",
-    "estilo": "vermelho-gigante",
-    "modo": "palavra_a_palavra",
-    "frente": {
-      "fonte": "Archivo Black",
-      "corpo_px": 112,
-      "corpo_min_px": 72,
-      "largura_max_px": 980,
-      "y": 1180,
-      "cor": "#FFFFFF"
-    },
-    "fundo_palavra_chave": {
-      "fonte": "Anton",
-      "cor": "#D7141A",
-      "largura_max_px": 1000,
-      "altura_max_px": 620,
-      "altura_min_acima_px": 200,
-      "duracao_s": [
-        0.6,
-        2.4
+    "_nota": "Modelo atual decidido pelo dono em 2026-12-01 (D-019), a partir de uma referência de edição. Valores medidos na referência; fontes ainda não identificadas (P-19). O modelo anterior ficou em legenda_anterior.",
+    "estilo": "corrida-e-impacto",
+    "template": "nucleo/templates/reel-corte-fala-impacto.json",
+    "cor_texto": "#FFFFFF",
+    "cor_acento": "#F31708",
+    "corrida": {
+      "posicao_y_pct": 47,
+      "altura_pct": 3.0,
+      "palavras_por_vez": [
+        2,
+        4
       ],
-      "palavras_por_evento": [
-        1,
-        3
-      ]
+      "caixa": false,
+      "contorno": false,
+      "sombra": "suave"
     },
-    "posicao_vermelho": "acima_da_cabeca",
-    "folga_acima_da_cabeca_px": 24,
-    "topo_min_px": 120,
+    "impacto": {
+      "ocorrencias_max": 2,
+      "posicao_y_pct": [
+        48,
+        60
+      ],
+      "sobre_o_corpo": true,
+      "animacao": {
+        "montagem": "palavra_a_palavra",
+        "entrada_do_acento": "desfoque",
+        "climax": "letra_a_letra"
+      }
+    },
     "zona_segura_y": [
       270,
       1250
     ],
-    "max_palavras_por_pedaco_srt": 3,
     "destaques_gigantes": false
   },
   "tratamento_imagem": {
@@ -107,5 +106,42 @@
       "texto_em_imagem_gerada": "so_exploracao",
       "rodizio_familia_paleta": true
     }
+  },
+  "legenda_anterior": {
+    "_nota": "Padrão validado pelo dono em 2026-10-27 (referência Dd_9u). Ver docs/LEGENDAS.md. Resultado final ainda sem aprovação humana (P-29).",
+    "estilo": "vermelho-gigante",
+    "modo": "palavra_a_palavra",
+    "frente": {
+      "fonte": "Archivo Black",
+      "corpo_px": 112,
+      "corpo_min_px": 72,
+      "largura_max_px": 980,
+      "y": 1180,
+      "cor": "#FFFFFF"
+    },
+    "fundo_palavra_chave": {
+      "fonte": "Anton",
+      "cor": "#D7141A",
+      "largura_max_px": 1000,
+      "altura_max_px": 620,
+      "altura_min_acima_px": 200,
+      "duracao_s": [
+        0.6,
+        2.4
+      ],
+      "palavras_por_evento": [
+        1,
+        3
+      ]
+    },
+    "posicao_vermelho": "acima_da_cabeca",
+    "folga_acima_da_cabeca_px": 24,
+    "topo_min_px": 120,
+    "zona_segura_y": [
+      270,
+      1250
+    ],
+    "max_palavras_por_pedaco_srt": 3,
+    "destaques_gigantes": false
   }
 }

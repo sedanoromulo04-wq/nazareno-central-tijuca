@@ -1,0 +1,42 @@
+{
+  "template": "carrossel-recap-7",
+  "versao": "0.1.0",
+  "origem": "estrutura medida em uma referência de carrossel, 2026-12-01 (D-019); não é conteúdo de terceiros",
+  "formato": { "proporcao": "3:4", "resolucao": "1080x1440", "slides": 7, "fonte": "referencia", "confirmar": "formato aceito pelo canal (P-24)" },
+  "funcao": "recap de um evento contado como historia",
+
+  "slides": [
+    { "n": 1, "id": "capa", "funcao": "Pessoa principal em primeiro plano, segunda pessoa desvanecida atrás", "texto": ["rotulo_dia", "rotulo_tipo"],
+      "recursos": ["duotone", "meio_tom_no_fundo", "barra_de_rotulo", "marca_pequena"] },
+    { "n": 2, "id": "momento", "funcao": "Gesto ou detalhe humano em cor quente, com uma foto em P&B encaixada", "texto": [],
+      "recursos": ["foto_encaixada_pb", "camadas"] },
+    { "n": 3, "id": "tese", "funcao": "Duas frases que se contrapõem, uma no alto e outra embaixo", "texto": ["frase_alta", "frase_baixa"],
+      "recursos": ["texto_largo_caixa_alta", "cor_de_texto_quente"] },
+    { "n": 4, "id": "mensagem", "funcao": "Frase distribuída por 5 faixas panorâmicas empilhadas sobre papel", "texto": ["frase_em_2_a_3_partes"],
+      "recursos": ["fundo_papel_creme", "tiras_de_filme", "muito_espaco"] },
+    { "n": 5, "id": "chamado", "funcao": "Foto dividida: banda em cor em cima e foto P&B embaixo; título espaçado", "texto": ["titulo_espacado"],
+      "recursos": ["corte_cor_e_pb", "caixa_alta_espacada"] },
+    { "n": 6, "id": "adoracao", "funcao": "Três recortes em caixas de cantos arredondados sobre grande foto P&B", "texto": [],
+      "recursos": ["caixas_arredondadas", "cor_de_acento", "foto_pb_de_fundo"] },
+    { "n": 7, "id": "convite", "funcao": "Foto de multidão e chamada para o próximo evento no canto", "texto": ["nome_proximo_evento", "horario"],
+      "recursos": ["texto_no_canto", "cor_de_texto_quente"] }
+  ],
+
+  "regras": [
+    "Alternar foto em cor e foto P&B ao longo dos slides",
+    "No máximo uma cor de acento por slide",
+    "O último slide sempre traz o convite com data e horário",
+    "Foto com rosto identificável só com autorização confirmada",
+    "Texto composto por código; o modelo de imagem gera só fundos e tratamentos"
+  ],
+
+  "cores_de_referencia": { "texto_quente": "#F3E188", "papel": "#E8E2D4", "acento": "#8273C4", "barra": "#1D62A5", "fonte": "medido na referencia; cada projeto troca pela propria paleta" },
+  "slots_do_projeto": ["paleta", "fonte_titulo", "fonte_apoio", "marca", "fotos", "frase_alta", "frase_baixa", "mensagem", "titulo", "proximo_evento"],
+  "verificadores": [
+    "7 slides, todos 1080x1440",
+    "slide 7 contem data e horario conferidos com o evento",
+    "contraste de texto sobre foto >= 4,5:1 (texto pequeno)",
+    "toda foto com pessoa identificavel tem autorizacao confirmada",
+    "nenhum texto de terceiros"
+  ]
+}

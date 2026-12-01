@@ -132,5 +132,5 @@ Sistema visual do carrossel: **alternância cor e P&B**, meio-tom, amarelo como 
 
 ## Pendências
 
-- **P-33:** a legenda passa a ser "corrida pequena + 2 frases de impacto sobre o corpo" (REF-F), ou continua o vermelho gigante acima da cabeça em várias palavras? Também é possível ter os dois como estilos e testar.
+- **P-33:** resolvida em D-019.
 - **P-34:** recalibrar o IG13 (luma) e o IG12 (neutro) se o alvo for a imagem escura e fria da REF-F.
