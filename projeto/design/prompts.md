@@ -75,3 +75,10 @@ Aviso: a saída de P-07 serve para **escolher estilo**. O texto que o modelo esc
 ## Cotação de referência (2026-12-01)
 
 Uma placa (P-01) com GPT Image 2.6, qualidade média, 2K, foi cotada em **90 créditos** pelo Artlist. É um valor de um dia, não uma regra: recotar sempre antes de gerar. Nada foi gerado nessa consulta.
+
+## Lições da rodada 2 (2026-12-01)
+
+1. **Com o kit de estilo o custo sobe**: a geração deixa de ser texto-para-imagem e vira imagem-para-imagem com as referências do kit. Cada imagem custou **70 créditos**, contra 50 sem kit (qualidade baixa, 1K, 4:5). Cinco imagens: 350 créditos.
+2. **O kit contamina fundos lisos**: as referências do kit têm mão em sombra, e o pedido "sem mão" foi ignorado no fundo grafite. Regra: **fundos que não devem ter mão (família C e Q) são gerados sem o kit**, só com prompt. O kit serve para fundos que seguem o estilo da casa (D, V, F).
+3. Para corrigir cor, o prompt precisa nomear o que **não** pode aparecer ("sem laranja", "sem roxo"). Isso corrigiu vinho e anil.
+4. Papel escuro vazio funciona bem para a família Q.
