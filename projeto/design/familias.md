@@ -1,6 +1,6 @@
 # Famílias de layout
 
-Cinco famílias extraídas das referências. Cada uma é um **template** com slots; a variação vem de paleta, foto, formato e copy.
+Cinco famílias extraídas das referências do pastor e confirmadas no perfil de referência (@nazareno_central); duas candidatas (E e Q) vieram do perfil. Cada uma é um **template** com slots; a variação vem de paleta, foto, formato e copy.
 
 Slots comuns: `kicker` (linha pequena espaçada), `titulo`, `apoio`, `horario`, `local`, `referencia` (versículo), `chamada` (convite curto). Limites de caracteres são **propostos** e viram verificador na Fase 1; calibrar com texto real.
 
@@ -65,6 +65,29 @@ Slots comuns: `kicker` (linha pequena espaçada), `titulo`, `apoio`, `horario`, 
 | Cuidado | O horário gigante é decorativo: o horário **legível** é a faixa menor. Verificador de texto exato confere os dois |
 | Slots | titulo ≤ 20, apoio ≤ 30, chamada ≤ 28 |
 
+## E · Campanha (candidata, vinda do perfil de referência)
+
+| Aspecto | Definição |
+| --- | --- |
+| Sensação | Evento grande, energia |
+| Fundo | Foto escurecida com degradê e raios de luz diagonais, tons petróleo e ciano |
+| Título | Grotesca extra pesada, enorme, com brilho de contorno e profundidade; linha secundária fina espaçada |
+| Hierarquia | Nome da campanha, quando, onde, selo; fotos opcionais de quem participa (exigem autorização) |
+| Quando usar | Série, conferência, data especial |
+| Status | **Candidata.** Só entra em produção depois de uma peça de teste aprovada |
+
+## Q · Oração em texto (candidata, vinda do perfil de referência)
+
+| Aspecto | Definição |
+| --- | --- |
+| Sensação | Íntima, pessoal, contemplativa |
+| Fundo | Textura escura de papel ou parede, sem foto de pessoa |
+| Texto | Fonte de máquina de escrever; 3 a 5 linhas; **uma ou duas palavras circuladas ou sublinhadas à mão** |
+| Quando usar | Conteúdo motivacional diário; custo baixíssimo; feito por código com placa de fundo gerada |
+| Cuidado | O texto da oração é do projeto e vai pela voz e restrições (`voz.md`); versículo exige conferência na Bíblia |
+| Slots | corpo ≤ 180, destaque_1, destaque_2, referencia ≤ 30 |
+| Status | **Candidata e prioridade**, por servir à linha "motivacional" já definida |
+
 ## Eixos de variação por família
 
 | Eixo | Opções |
@@ -89,4 +112,4 @@ Sugestão inicial a **testar**, não regra. Registrar o resultado de cada peça 
 
 ## Rodízio
 
-Regra de `docs/ARTES.md`: nunca a mesma combinação família+paleta em peças seguidas. Com 5 famílias e 6 paletas há 30 combinações, mais que o suficiente para meses de rodízio.
+Regra de `docs/ARTES.md`: nunca a mesma combinação família+paleta em peças seguidas. Com 5 famílias e 6 paletas há 30 combinações (mais as candidatas E e Q depois de testadas), mais que o suficiente para meses de rodízio.

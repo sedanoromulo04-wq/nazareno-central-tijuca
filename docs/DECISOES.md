@@ -66,3 +66,8 @@ Motivo: modelo de imagem pode errar texto pequeno (horário, endereço, versícu
 Decisão: cinco famílias de layout (D, V, C, K, F) extraídas das referências; matriz família × paleta × formato × copy; o modelo gera placas de fundo e variações de exploração, o código compõe e confere o texto.
 Descartado: gerar a arte final inteira no modelo de imagem, com o texto dentro.
 Consequência: método no núcleo (`docs/ARTES.md`), identidade no projeto (`projeto/design/`). Tema "Quinta da Vitória" encerrado: as referências valem pelo estilo.
+
+### D-014 · 2026-12-01 · Perfil @nazareno_central como referência principal de estilo
+Motivo: o dono declarou o perfil como referência. A leitura pública (12 posts, sem login) confirmou que os layouts do pastor derivam dele e acrescentou dois padrões (campanha e oração em texto).
+Decisão: tratar como referência de **estilo**, nunca de conteúdo; acrescentar as famílias candidatas E e Q; adotar o ritmo da grade e a estrutura de perfil; criar guia de captação para reduzir a distância de qualidade de foto.
+Limite: nenhuma leitura em massa nem login; sem métricas, sem legendas, sem conclusões de desempenho.

@@ -1,5 +1,7 @@
 # Referências
 
+> **Referência principal declarada pelo dono (2026-12-01): o perfil `@nazareno_central` no Instagram.** A análise está na seção "REF-D" abaixo. Os 20 layouts do pastor (REF-A a REF-C) são lidos como derivados desse mesmo estilo.
+
 Três arquivos enviados em 2026-12-01. **Original em alta resolução: no Drive, caminho a definir (P-10).** O repositório guarda só este índice.
 
 | Ref | Conteúdo | Formato |
@@ -39,3 +41,54 @@ Três arquivos enviados em 2026-12-01. **Original em alta resolução: no Drive,
 - Há fotos de **congregação de costas** e **silhuetas de mão**: base segura para a maioria das artes.
 - Há texto de camiseta legível numa foto de mãos em oração (ver c2, c4, k1). Conferir se é marca ou mensagem de terceiros antes de reusar.
 - O logo e o endereço presentes nas referências foram lidos nas imagens; **confirmar o endereço oficial** antes de produzir (P-12).
+
+## REF-D · Perfil @nazareno_central (INCC)
+
+Leitura feita em 2026-12-01 na página pública, **sem login**. Vi só os **12 posts mais recentes da grade**: sem legendas, sem curtidas, sem alcance, sem stories e sem reels abertos. Nenhuma conclusão de desempenho sai daqui, só de estilo.
+
+### Quem é
+Conta verificada, nome **INCC**, "Igreja do Nazareno Central de Campinas", cerca de 103 mil seguidores, 57 seguidos e mais de 3.900 posts. É uma igreja grande de outra cidade, da mesma denominação. **Não é a conta da congregação da Tijuca.** Ver P-25.
+
+### Estrutura do perfil (o que copiar como método)
+| Elemento | Observação |
+| --- | --- |
+| Foto de perfil | Selo circular escuro com a sigla, igual ao selo usado nas artes |
+| Bio | Nome, descrição curta, hashtag de identidade, **dias e horários dos cultos**, link único |
+| Destaques | Apenas três e funcionais: **Agenda**, **Boletim**, **Contribuição** |
+| Link | Página única de links (tipo "linktree") |
+
+### Ritmo da grade (12 posts)
+| Tipo | Quantidade | Exemplo |
+| --- | --- | --- |
+| Cartaz de campanha | 2 | "Profetizando 2027", cartaz e capa de reel |
+| Oração ou frase em texto | 1 | Oração em fundo textura azul-escuro, palavras circuladas à mão |
+| Foto de pregador | 1 | Close cinematográfico, fundo escuro |
+| Foto de congregação | 3 | Luz laranja quente, ou palco com luz azul-magenta |
+| Carrossel de convite | 1 | Mosaico "Domingo, vem pra INCC" com os horários |
+| Cartaz com chamada | 1 | "Nada é impossível para Deus!" |
+| Cartaz de culto | 1 | "Culto de Ação de Graças", com data, horário e salmo |
+| Vídeo | 2 | Capa de reel de campanha, adoração de joelhos |
+
+Leitura: a grade **alterna cartaz, foto de alta qualidade e texto**. Nunca três cartazes seguidos.
+
+### Padrões de design observados
+| Padrão | Descrição | Família nossa |
+| --- | --- | --- |
+| Cartaz de culto | Selo circular no topo, título ornamental dourado com raios de luz diagonais sobre azul-petróleo escuro, data, horário e versículo | **D** |
+| Cartaz com chamada | Fundo grafite, uma foto acima e outra abaixo do título, grotesca condensada branca em caixa alta | **C** |
+| Mosaico de convite | Grade de fotos misturada com blocos de **azul vivo** e blocos com texto manuscrito e horários | **K** |
+| Cartaz de campanha | Título gigante em grotesca com brilho ciano-turquesa e profundidade, fotos dos pregadores, linha fina de data e local | nova: **E** |
+| Oração em texto | Textura escura de papel, fonte de máquina de escrever, **palavras-chave circuladas ou sublinhadas à mão** | nova: **Q** |
+| Foto | Fotografia profissional, pouca profundidade de campo, contraste de luz de palco | tratamento de foto |
+
+### O que diferencia o perfil
+1. **Qualidade de foto**: a maior distância em relação ao nosso material (fotos de celular com pouca luz). Plano em `captacao.md`.
+2. **Sistema coerente, não coleção**: cores recorrentes (petróleo, azul-noite, dourado, azul vivo), selo sempre presente, um estilo por tipo de post.
+3. **Informação útil no próprio design**: horários, data, endereço e versículo nos cartazes.
+4. **Texto como conteúdo**: a oração em fundo escuro é um tipo de post por si só, de baixo custo de produção.
+
+### Cuidados
+- É **referência de estilo**, não de conteúdo. Não copiar foto, texto, nome de campanha, nome de pregador, nem o selo.
+- O selo da INCC é a marca daquela igreja. O nosso selo precisa ser **o da Tijuca**, com autorização de uso da identidade denominacional (P-25).
+- A plataforma penaliza conteúdo não original. Imitar o estilo é válido; reaproveitar o material não é (`canais/instagram/README.md`).
+- Não entrar logado nem fazer leitura em massa da conta. Para analisar desempenho, o dono envia capturas ou dados.

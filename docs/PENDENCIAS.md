@@ -37,3 +37,5 @@ O `PAINEL.md` do `minha-empresa` continua sem commit (o comando de commit foi bl
 | P-22 | Texto escrito na camiseta de uma foto de mãos em oração (c2, c4, k1) é mensagem de terceiros? | O | Fase 5 | Conferir; se for, não reutilizar sem permissão |
 | P-23 | Itens das artes que se repetem toda semana (nome do culto, horário, endereço) estão fixos, ou o dono quer mudar por temporada? | O | Fase 5 | Fixos em `projeto/`; tema da semana é campo |
 | P-24 | Margens e áreas seguras reais do perfil no Instagram (grade do perfil, recortes) | O | Fase 5 | Verificar na documentação oficial; hoje é hipótese |
+| P-25 | O perfil de referência @nazareno_central é a INCC (Campinas), não a Tijuca. A Tijuca tem conta própria? Qual o handle? Há autorização para usar o selo e a identidade da denominação? | B | Fase 5 | Informar o handle da Tijuca e confirmar o direito de uso do selo |
+| P-26 | Desempenho real: o dono pode enviar capturas de insights da própria conta (alcance, envios, tempo de exibição) e dos posts da referência que mais lhe interessam? | O | Fase 5 | Enviar capturas; sem login nem leitura em massa |
