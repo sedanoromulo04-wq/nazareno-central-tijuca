@@ -1,0 +1,18 @@
+{
+  "id": "resgate-congresso-jovem",
+  "familia": "E",
+  "formato": "feed_4x5",
+  "tema": "Congresso Jovem RESGATE (Colossenses 1:13-14)",
+  "texto": {
+    "marca": "JNI Tijuca · Jovens Inspirados por Propósitos",
+    "titulo": ["CONGRESSO JOVEM", "RESGATE"],
+    "versiculo": "Colossenses 1:13-14",
+    "oradores": [["PR. DEMETRIO", "MARTINS"], ["LEVITA", "MIKAELLA REIS"], ["PRESBÍTERO", "EUDIS MIRANDA"], ["LEVITA", "MARCOS"], ["AILSON", "LÍDER DOS JOVENS"]],
+    "pastores": ["PRA. CAROLINE", "E PR. JUDSON", "PASTORES"],
+    "atracoes": ["APRESENTAÇÃO MINISTÉRIO KADOSH", "APRESENTAÇÃO DE PEÇA"],
+    "data": "EM BREVE",
+    "local": ["IGREJA DO NAZARENO", "CENTRAL DA TIJUCA", "Rua General Roca, 340 · Tijuca – RJ"],
+    "instagram": "@JNTIJUCA"
+  },
+  "imagem": {"uso": "ambos", "origem": "fundo gerado (Artlist, GPT Image 2.6) + fotos de oradores e logos recortados da arte original enviada pelo dono", "pessoas": "rosto visível (oradores)", "autorizacao": "a confirmar: fotos vêm da arte original do dono", "divulgacao_ia": true, "arquivos": ["fundo-resgate-1.png", "orador1-5.png", "pastores.png", "logo-jni.png", "logo-igreja.png"]}
+}
