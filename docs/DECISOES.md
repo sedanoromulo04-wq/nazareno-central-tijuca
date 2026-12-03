@@ -168,3 +168,9 @@ Pedido do dono: "use essas imagens" (menina ajoelhada de costas, mulher de vinho
 Mudança em relação ao D-029: a 01 entra (a criança está de costas, sem rosto visível; termo dos responsáveis ainda a anexar, RS-03) e a 02 entra. A 02 e a 03 têm cartaz com texto atrás da pessoa: retoque por código (`abafar` em `tratar_foto.py`) borra e escurece só a região do cartaz. O tratamento de cor passou a baixar também vermelho berrante (cadeiras, luz), mantendo pele e roupa.
 Entrega: `uw01` a `uw10` em `saidas/amostragem-10b/`, cada uma com pelo menos uma das três fotos (01 e 03 também em capa). Script `arte_amostragem_unido.py` (lista `VARS_B`). As `uv01` a `uv10` ficam como primeira amostragem. Descartadas continuam: 06 e 08 (menores com rosto), 12 (tom de dor), 11 (cartaz atrás do rosto).
 Pendências iguais às de D-027 e D-029; todas as 10 levam faixa de prova interna.
+
+### D-031 · 2026-12-03 · Fotos podem usar a cor original; amostragem uc01 a uc10
+Pedido do dono: "as imagens, você pode utilizar a cor original".
+Decisão: o tratamento de foto ganha o modo `original=True` em `tratar_foto.py` (padrão do script de amostragem): mantém a cor da foto e só aplica níveis, sombras abertas, contraste leve, vinheta e nitidez, sem tom azul e sem corte de saturação. Na capa o duotone cai a zero (foto em cor, escurecida só o bastante para o título ler: teto de luminância 0,27 e sombra suave atrás do texto). Fundo do card, feixe e cunha de luz, texto, pílula e tipografia seguem na paleta azul (D-026 vale para o design, não para a foto). Recorte, retoque do cartaz e escolha das fotos iguais a D-030.
+Entrega: `uc01` a `uc10` em `saidas/amostragem-10c/` (`COR=marca` no ambiente regenera a versão azul `uw`). A `uw01` a `uw10` e a `uv01` a `uv10` ficam como versões anteriores.
+Pendências iguais às de D-030 (P-21/P-13, RS-03 inclusive da menina de costas, dia e hora do Kids).

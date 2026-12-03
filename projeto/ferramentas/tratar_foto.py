@@ -30,12 +30,15 @@ def recortar(im, caixa):
     w, h = im.size
     return im.crop((int(caixa[0] * w), int(caixa[1] * h), int(caixa[2] * w), int(caixa[3] * h)))
 
-def tratar(im, mistura=0.5, sat=0.74, gama=1.0, contraste=0.35, vinheta=0.28, sombras=0.18, nitidez=0.5):
-    """mistura: quanto do tom azul da marca entra (forte nas sombras, leve nas altas luzes, para a pele não azular)."""
+def tratar(im, mistura=0.5, sat=0.74, gama=1.0, contraste=0.35, vinheta=0.28, sombras=0.18, nitidez=0.5, original=False):
+    """original=True: mantém a COR da foto (só níveis, sombras, contraste leve, vinheta e nitidez), sem tom azul nem corte de saturação.
+    mistura: quanto do tom azul da marca entra (forte nas sombras, leve nas altas luzes, para a pele não azular)."""
     im = im.convert("RGB")
     if max(im.size) > 1800: im.thumbnail((1800, 1800), Image.LANCZOS)
     a = np.asarray(im).astype(np.float32) / 255
-    im = _azul_da_marca(Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))); a = np.asarray(im).astype(np.float32) / 255
+    if original: mistura, sat, contraste, vinheta, sombras = 0.0, 1.0, 0.22, 0.18, 0.12
+    if not original:
+        im = _azul_da_marca(Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))); a = np.asarray(im).astype(np.float32) / 255
     lum = a @ np.array([0.299, 0.587, 0.114], dtype=np.float32)
     lo, hi = np.percentile(lum, (0.8, 99.6)); a = np.clip((a - lo) / max(hi - lo, 1e-3), 0, 1)           # níveis
     a = a ** (1 / gama)

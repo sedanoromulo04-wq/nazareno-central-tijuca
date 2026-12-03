@@ -8,7 +8,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image, ImageOps
 from tratar_foto import tratar, recortar, abafar
 R = os.environ.get("CENTRAL_RAIZ", ".")
-OUT = os.path.join(R, "saidas/amostragem-10b")
+COR_ORIGINAL = os.environ.get("COR", "original") == "original"   # D-031: o dono liberou a cor original das fotos
+OUT = os.path.join(R, "saidas/amostragem-10c" if COR_ORIGINAL else "saidas/amostragem-10b")
 os.makedirs(OUT, exist_ok=True)
 sp = importlib.util.spec_from_file_location("kk", os.path.join(R, "projeto/ferramentas/arte_carrossel_kids.py"))
 kk = importlib.util.module_from_spec(sp); sys.argv = [sys.argv[0], OUT]; sp.loader.exec_module(kk)
@@ -27,13 +28,13 @@ def adulto(n):
     if n not in _c:
         o = ImageOps.exif_transpose(Image.open(cv.foto(n))).convert("RGB")
         for r in RET.get(n, []): o = abafar(o, r)
-        _c[n] = tratar(recortar(o, CAIXA[n]))
+        _c[n] = tratar(recortar(o, CAIXA[n]), original=COR_ORIGINAL)
     return _c[n]
 def crianca(n):
     k = ("k", n)
     if k not in _c:
         f = os.path.join(R, "saidas/culto-kids-referencia/" + ("REF-I-culto-kids-01-turma-na-cozinha.jpg" if n == 17 else "REF-I-culto-kids-02-menino-hang-loose-sala.jpg"))
-        _c[k] = tratar(recortar(ImageOps.exif_transpose(Image.open(f)).convert("RGB"), KIDS[n]), mistura=0.28, sat=0.9, vinheta=0.15)
+        _c[k] = tratar(recortar(ImageOps.exif_transpose(Image.open(f)).convert("RGB"), KIDS[n]), mistura=0.28, sat=0.9, vinheta=0.15, original=COR_ORIGINAL)
     return _c[k]
 
 # paleta: base sempre o azul de referência; acento muda (D-026)
@@ -64,7 +65,7 @@ VARS_B = [
 ]
 def principal(lista=None, pref="uv"):
     for i, v in enumerate(lista or VARS, 1):
-        v.update(id=f"{pref}{i:02d}", paleta=AC[(i - 1) % 6], **kk.COPY, sem_banner=False, duo=0.7, cap=0.34, feixe=120, cunha=170, deslocar=30, faixa=150)
+        v.update(id=f"{pref}{i:02d}", paleta=AC[(i - 1) % 6], **kk.COPY, sem_banner=False, duo=(0.0 if COR_ORIGINAL else 0.7), cap=(0.27 if COR_ORIGINAL else 0.34), feixe=120, cunha=170, deslocar=30, faixa=(175 if COR_ORIGINAL else 150))
         v.update(foco=v["cf"], adulto=v["a"], adulto2=v.get("b"), img_capa=adulto(v["capa"]), img_a=adulto(v["a"]), img_k=crianca(v["k"]))
         if v.get("b"): v["img_b"] = adulto(v["b"])
         kk.capa_ref(v).save(os.path.join(OUT, v["id"] + "-1-capa.png"))
@@ -80,4 +81,4 @@ def principal(lista=None, pref="uv"):
                 "prova_interna": True}
         json.dump(spec, open(os.path.join(R, "projeto/pecas", v["id"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
         print("ok", v["id"], fotos, v["k"])
-if __name__ == "__main__": principal(VARS_B, "uw")
+if __name__ == "__main__": principal(VARS_B, "uc" if COR_ORIGINAL else "uw")
