@@ -45,3 +45,6 @@ Estas **não existem nas referências**; entram só depois de um teste aprovado:
 - Verde-floresta profundo (familiaridade com natureza, calma).
 - Terracota (acolhimento).
 Não adotar nenhuma sem teste: a regra do esqueleto é só configurar o que já foi usado.
+
+### Tons medidos da capa de referência (D-028)
+Base #02040F, meio #223949, feixe #5A808B, cunha clara #AEBFB4, texto #EDECE1, horário gigante #2A434F translúcido. Acento só em pílula e detalhes.

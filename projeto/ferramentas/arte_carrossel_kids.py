@@ -4,28 +4,29 @@ Regra de paleta (D-026): base sempre AZUL; as outras cores entram só como acent
 Fotos das crianças: fora do git (saidas/culto-kids-referencia/). Dia e horário do Kids: ASSUNÇÃO a confirmar.
 Uso: CENTRAL_RAIZ=. python3 projeto/ferramentas/arte_carrossel_kids.py [saida_dir]"""
 import os, sys, json, importlib.util
-from PIL import Image, ImageDraw, ImageFilter, ImageChops
+from PIL import Image, ImageDraw, ImageFilter, ImageChops, ImageOps
 R = os.environ.get("CENTRAL_RAIZ", ".")
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(R, "saidas/quinta-vitoria-unido")
 os.makedirs(OUT, exist_ok=True)
 sp = importlib.util.spec_from_file_location("cv", os.path.join(R, "projeto/ferramentas/arte_carrossel_vitoria.py"))
 cv = importlib.util.module_from_spec(sp); sp.loader.exec_module(cv)
 cv.foto = lambda n: n if isinstance(n, str) else __import__("glob").glob(os.path.join(R, f"projeto/design/referencias/REF-G-culto-quinta-{n:02d}-*.jpg"))[0]
+FD = os.path.join(R, "referencia/minha-empresa/motor-igreja/fontes/")
+from PIL import ImageFont
+cv.serif = lambda px: ImageFont.truetype(FD + "Prata-Regular.ttf", px)                     # título: igual ao da referência (serifa larga de alto contraste)
+_PESO = {300: "Light", 400: "Regular", 500: "Medium", 600: "SemiBold", 700: "SemiBold"}
+cv.sans = lambda px, peso=400: ImageFont.truetype(FD + f"Poppins-{_PESO[min(_PESO, key=lambda k: abs(k - peso))]}.ttf", px)
 W, H = cv.W, cv.H; hexc = cv.hexc; CREME = cv.CREME
 K1 = os.path.join(R, "saidas/culto-kids-referencia/REF-I-culto-kids-01-turma-na-cozinha.jpg")
 K2 = os.path.join(R, "saidas/culto-kids-referencia/REF-I-culto-kids-02-menino-hang-loose-sala.jpg")
 for n in (K1, K2):
     if not os.path.exists(n): sys.exit("fotos do Culto Kids ausentes em saidas/culto-kids-referencia/")
 
-# paletas AZUIS (medidas no print do perfil de referência) + acento
-BASE_PETROLEO = dict(sombra="#02040E", meio="#0F4A63", alto="#AABDB4", topo="#6FA3A8", base="#050A14", brilho="#9FD6D2")
-BASE_INDIGO = dict(sombra="#05061A", meio="#2D3969", alto="#A9B9DB", topo="#6F86C4", base="#060A1E", brilho="#9DB4F0")
-BASE_ROYAL = dict(sombra="#030A24", meio="#1E4FD8", alto="#9DB8FF", topo="#3F6FE0", base="#030A24", brilho="#7FA0FF")
-cv.PALETAS.update({
-    "azul-ciano": dict(BASE_PETROLEO, acento="#7FE0D8"), "azul-lima": dict(BASE_PETROLEO, acento="#D6F56A"),
-    "azul-ouro": dict(BASE_INDIGO, acento="#F0D39E"), "azul-coral": dict(BASE_INDIGO, acento="#FF8A6B"),
-    "azul-amarelo": dict(BASE_ROYAL, acento="#FFD84A"), "azul-royal": dict(BASE_ROYAL, acento="#F2EEE3")})
-for k in ("azul-ciano", "azul-lima", "azul-ouro", "azul-coral", "azul-amarelo", "azul-royal"): cv.FORCA[k] = 0.62
+# paletas: a base é a MESMA da capa de referência (medida no print); só o acento varia
+REF = dict(sombra="#02040F", meio="#223949", alto="#9DB5B0", topo="#6E9AA2", base="#030B1C", brilho="#AEBFB4")
+for nome, ac in {"azul-ciano": "#7FE0D8", "azul-ouro": "#F0D39E", "azul-amarelo": "#FFD84A", "azul-lima": "#D6F56A", "azul-coral": "#FF8A6B", "azul-royal": "#F2EEE3"}.items():
+    cv.PALETAS[nome] = dict(REF, acento=ac)
+CREME = hexc("#EDECE1"); cv.CREME = CREME
 
 def fundo_grad(p):
     g = Image.new("RGB", (1, H)); ct, cb = hexc(p["topo"])[:3], hexc(p["base"])[:3]
@@ -120,9 +121,53 @@ def card_unido(v):
     cv.banner(im, any(n not in cv.SEM_ROSTO for n in (v["adulto"], v.get("adulto2")) if n))
     return im.convert("RGB")
 
-def capa_unida(v):
-    im = cv.capa(v).convert("RGBA"); p = cv.PALETAS[v["paleta"]]; d = ImageDraw.Draw(im, "RGBA")
-    chip(d, W // 2, 262, "E TAMBÉM CULTO KIDS", hexc(p["acento"]), cv.sans(30, 600), ancora="c")
+def capa_ref(v):
+    """Capa no desenho da referência: foto azul escura, feixe de luz à esquerda, cunha verde-água embaixo à direita,
+    título em serifa larga com 'da' miúdo entre as linhas, subtítulo em sans e horário gigante escuro e translúcido."""
+    p = cv.PALETAS[v["paleta"]]; ac = hexc(p["acento"])
+    ph = cv.cobrir(Image.open(cv.foto(v["capa"])).convert("RGB"), W, H, v.get("foco", (0.5, 0.45)))
+    im = cv.duotone(ph, p, 1.0).convert("RGBA")
+    lum = sum(ImageOps.grayscale(im.convert("RGB")).resize((64, 80)).getdata()) / (64 * 80 * 255)
+    if lum > 0.15: im = Image.blend(Image.new("RGBA", (W, H), hexc(p["sombra"])), im, 0.15 / lum)
+    L = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(L)
+    ld.polygon([(0, 330), (250, 300), (470, 1130), (0, 1240)], fill=hexc("#6FA9BC", 235))          # feixe à esquerda
+    L = L.filter(ImageFilter.GaussianBlur(85)); im = Image.alpha_composite(im, L)
+    W2 = Image.new("RGBA", (W, H), (0, 0, 0, 0)); wd = ImageDraw.Draw(W2)
+    wd.polygon([(330, 1450), (1160, 590), (1160, 1450)], fill=hexc(p["brilho"], 235))               # cunha de luz
+    W2 = W2.filter(ImageFilter.GaussianBlur(120)); im = Image.alpha_composite(im, W2)
+    # horário gigante: escuro e translúcido, cortado na base
+    big = Image.new("RGBA", (W, H), (0, 0, 0, 0)); bd = ImageDraw.Draw(big); px = 300
+    while ImageFont.truetype(FD + "Poppins-Light.ttf", px).getlength("19H30") < 1215: px += 10
+    fb = ImageFont.truetype(FD + "Poppins-Light.ttf", px); bb = bd.textbbox((0, 0), "19H30", font=fb)
+    bd.text((-bb[0] - 62, 1115 - bb[1]), "19H30", font=fb, fill=hexc("#2A434F", 205))
+    im = Image.alpha_composite(im, big); d = ImageDraw.Draw(im, "RGBA")
+    im.alpha_composite(cv.SELO.resize((150, 150), Image.LANCZOS), (58, 60))
+    for i, ln in enumerate(["RUA GENERAL ROCA, 340.", "TIJUCA – RJ"]): cv.texto(d, (W - 58, 62 + i * 34), ln, cv.sans(25, 500), CREME, ancora="r")
+    # título
+    def ajusta(t, alvo, esp):
+        px = 420
+        while (cv.serif(px).getlength(t) + esp * (len(t) - 1)) > alvo: px -= 4
+        return cv.serif(px)
+    def tt(xy, t, f, cor, esp, st=2):   # texto com contorno fino na mesma cor: engrossa a serifa como na referência
+        x, y = xy; w = sum(d.textlength(ch, font=f) for ch in t) + esp * (len(t) - 1); x -= w / 2
+        for ch in t:
+            d.text((x, y), ch, font=f, fill=cor, stroke_width=st, stroke_fill=cor); x += d.textlength(ch, font=f) + esp
+    cx = W // 2; e1, e2 = -4, 18
+    f1 = ajusta("QUINTA", 810, e1); f2 = ajusta("VITÓRIA", 930, e2)
+    b1 = d.textbbox((0, 0), "QUINTA", font=f1); b2 = d.textbbox((0, 0), "VITÓRIA", font=f2)
+    top = v.get("topo", 470); gap = 20
+    tt((cx, top - b1[1]), "QUINTA", f1, CREME, e1)
+    y2 = top + (b1[3] - b1[1]) + gap
+    tt((cx, y2 - b2[1]), "VITÓRIA", f2, CREME, e2)
+    fl = cv.serif(58); bl = d.textbbox((0, 0), "da", font=fl); yc = top + (b1[3] - b1[1]) + gap / 2 - (bl[1] + bl[3]) / 2
+    for dx in range(-5, 6, 5):
+        for dy in range(-5, 6, 5): cv.texto(d, (cx + dx, yc + dy), "da", fl, hexc(p["sombra"], 255), ancora="c")   # halo escuro, como na referência
+    cv.texto(d, (cx, yc), "da", fl, CREME, ancora="c")
+    ysub = y2 + (b2[3] - b2[1]) + 34
+    cv.texto(d, (cx, ysub), "quinta-feira", cv.sans(76, 600), CREME, ancora="c")
+    chip(d, W // 2, 322, "E TAMBÉM CULTO KIDS", ac, cv.sans(26, 500), ancora="c")
+    im = cv.grao(im, 7)
+    cv.banner(im, v["capa"] not in cv.SEM_ROSTO)
     return im.convert("RGB")
 
 COPY = dict(linha1="QUINTA", ligacao="da", linha2="VITÓRIA", sub="toda quinta-feira", gigante="19H30")
@@ -136,7 +181,7 @@ VARS = [
 ]
 for v in VARS:
     v.update(COPY); v["sem_banner"] = False
-    capa_unida(v).save(os.path.join(OUT, v["id"] + "-1-capa.png"))
+    capa_ref(v).save(os.path.join(OUT, v["id"] + "-1-capa.png"))
     card_unido(v).save(os.path.join(OUT, v["id"] + "-2-culto-e-kids.png"))
     rosto = v["capa"] not in cv.SEM_ROSTO
     spec = {"id": v["id"], "formato": "carrossel_4x5", "slides": ["capa Quinta da Vitória + aviso do Culto Kids", "card único: culto normal + Culto Kids com fotos"], "paleta": v["paleta"],

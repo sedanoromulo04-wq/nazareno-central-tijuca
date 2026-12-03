@@ -18,3 +18,6 @@ Papéis, não fontes. As fontes das referências **não foram identificadas** (P
 3. Acentos nunca cortados: conferir "VITÓRIA", "GRAÇAS", "ÀS" e similares. **A acentuação em caixa alta é um verificador**: o render precisa preservar o acento.
 4. Corpo mínimo do endereço: legível a 25% do tamanho (referência: 18 px em arte de 1080 px de largura, a validar).
 5. Fonte entra no repositório só se licença permitir; do contrário, referência por nome e instalação local.
+
+## Carrossel Quinta da Vitória + Kids (D-028)
+Título: Prata (serifa de alto contraste), creme #EDECE1, "da" miúdo entre as linhas. Apoio, endereço e horário gigante: Poppins (Light no gigante, Medium/SemiBold no "quinta-feira"). Ambas OFL, em `referencia/minha-empresa/motor-igreja/fontes/`.
