@@ -76,6 +76,7 @@ def enq(n, lay, slot):
     return _e[k]
 
 # ------------------------------------------------ escolha autônoma das fotos por moldura
+CAPA_FIXA = 15   # D-034: o dono escolheu a foto de capa da opção 1 para todas as opções (enquadramento do motor)
 LAYOUTS = ["U1", "U3", "U2", "U1", "U3", "U2", "U1", "U3", "U2", "U1"]
 AC = ["azul-ciano", "azul-ouro", "azul-amarelo", "azul-lima", "azul-coral", "azul-royal"]
 def montar():
@@ -91,8 +92,11 @@ def montar():
                 cand.append((e["nota"] + peso_uso * usos.get(n, 0) - (1.5 if n in bonus else 0), n))
             return min(cand)[1] if cand else None
         # capa: foto do culto, sem repetir capa
-        cands = [(enq(n, lay, "capa")["nota"] + 4.0 * usos_capa.get(n, 0) + 0.8 * usos.get(n, 0), n) for n in ADULTOS if enq(n, lay, "capa")["viavel"]]
-        v["capa"] = min(cands)[1]; usos_capa[v["capa"]] = usos_capa.get(v["capa"], 0) + 1; usadas.add(v["capa"])
+        if CAPA_FIXA:
+            v["capa"] = CAPA_FIXA; usadas.add(v["capa"])
+        else:
+            cands = [(enq(n, lay, "capa")["nota"] + 4.0 * usos_capa.get(n, 0) + 0.8 * usos.get(n, 0), n) for n in ADULTOS if enq(n, lay, "capa")["viavel"]]
+            v["capa"] = min(cands)[1]; usos_capa[v["capa"]] = usos_capa.get(v["capa"], 0) + 1; usadas.add(v["capa"])
         v["k"] = melhor(KIDS, "k", 1.0, bonus={1}); usadas.add(v["k"])
         tem_destaque = v["k"] in DESTAQUE
         v["a"] = melhor(ADULTOS, "a", bonus=(set() if tem_destaque else {2, 3})); usadas.add(v["a"])
@@ -103,8 +107,22 @@ def montar():
     print('não cabe em nenhuma moldura sem cortar rosto:', nao_coube)
     return plano
 
-def principal():
-    plano = montar(); relatorio = []
+PLANO_APRESENTADO = [  # D-034: cards como foram apresentados ao dono em D-033 (o motor escolheu; aqui ficam travados)
+ {"lay": "U1", "a": 10, "b": 5, "k": 1},
+ {"lay": "U3", "a": 4, "k": 1},
+ {"lay": "U2", "a": 7, "k": 1},
+ {"lay": "U1", "a": 3, "b": 9, "k": 18},
+ {"lay": "U3", "a": 2, "k": 1},
+ {"lay": "U2", "a": 7, "k": 18},
+ {"lay": "U1", "a": 4, "b": 5, "k": 1},
+ {"lay": "U3", "a": 3, "k": 18},
+ {"lay": "U2", "a": 7, "k": 1},
+ {"lay": "U1", "a": 9, "b": 2, "k": 18},
+]
+
+def principal(travar=True):
+    plano = [dict(v, capa=CAPA_FIXA) for v in PLANO_APRESENTADO] if travar else montar()
+    relatorio = []
     for i, v in enumerate(plano, 1):
         vid = f"ue{i:02d}"; lay = v["lay"]
         r = dict(id=vid, paleta=AC[(i - 1) % 6], **kk.COPY, sem_banner=False, layout=lay,

@@ -6,16 +6,16 @@
   "enquadramento": "automático (enquadrar.py, D-033): foto, ângulo, zoom e posição escolhidos por código; portão de enquadramento",
   "molduras": {
     "capa": {
-      "foto": 10,
+      "foto": 15,
       "janela": [
-        0.069,
-        0.369,
-        0.931,
-        0.975
+        0.175,
+        0.342,
+        0.85,
+        0.976
       ],
-      "zoom": 1.16,
+      "zoom": 1.48,
       "angulo": 0.0,
-      "nota": 4.407
+      "nota": 0.011
     },
     "a": {
       "foto": 2,
