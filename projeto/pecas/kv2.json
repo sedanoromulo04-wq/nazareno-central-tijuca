@@ -1,0 +1,21 @@
+{
+  "id": "kv2",
+  "formato": "carrossel_4x5",
+  "slides": [
+    "capa Quinta da Vitória",
+    "card Culto Kids com foto"
+  ],
+  "paleta": "azul-ouro",
+  "regra_paleta": "base azul, outras cores só como acento (D-026)",
+  "layout_card": "B",
+  "rodape": "Rua General Roca, 340 · Tijuca",
+  "assuncao_a_confirmar": "Culto Kids na quinta, 19h30",
+  "imagem": {
+    "uso": "foto",
+    "origem": "capa: REF-G; card: REF-I (crianças, fora do git)",
+    "pessoas": "capa com rosto; card: crianças identificáveis",
+    "autorizacao": "capa: pendente (P-21/P-13)",
+    "divulgacao_ia": false
+  },
+  "prova_interna": true
+}

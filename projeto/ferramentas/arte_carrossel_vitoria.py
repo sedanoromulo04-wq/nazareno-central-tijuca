@@ -109,9 +109,9 @@ def capa(v):
     y2 = topo + (b1[3] - b1[1]) + gap
     texto(d, (cx, y2 - b2[1]), v["linha2"], f2, CREME, ancora="c")
     fl = serif(64); bl = d.textbbox((0, 0), v["ligacao"], font=fl)
-    texto(d, (cx, topo + (b1[3] - b1[1]) + gap / 2 - (bl[1] + bl[3]) / 2), v["ligacao"], fl, CREME, ancora="c")
+    texto(d, (cx, topo + (b1[3] - b1[1]) + gap / 2 - (bl[1] + bl[3]) / 2), v["ligacao"], fl, hexc(p["acento"]) if "acento" in p else CREME, ancora="c")
     ysub = y2 + (b2[3] - b2[1]) + 36
-    texto(d, (cx, ysub), v["sub"], sans(78, 480), CREME, ancora="c")
+    texto(d, (cx, ysub), v["sub"], sans(78, 480), hexc(p["acento"]) if "acento" in p else CREME, ancora="c")
     im = grao(im)
     banner(im, v["capa"] not in SEM_ROSTO and not v.get("sem_banner"))
     return im.convert("RGB")

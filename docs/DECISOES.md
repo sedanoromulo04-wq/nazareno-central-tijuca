@@ -137,3 +137,9 @@ Decisão: 4 artes de feed (KK1 e KK2 em V, KK3 e KK4 em C), 2 carrosséis no pad
 Autorização: declarada pelo social media; as specs registram "termo dos responsáveis a anexar" (RS-03). Sem faixa de prova interna por esse motivo, mas o termo ainda precisa existir antes de publicar.
 Assunção a confirmar: Culto Kids na **quinta, 19h30**, junto do culto (`DIA`/`HORA` em `arte_kids.py`). Nome "Culto Kids" também a confirmar.
 Capa de carrossel com rosto: título desce (topo 650, escala 0,8) e o "19H30" gigante é dispensado, para não cobrir o rosto.
+
+### D-026 · 2026-12-03 · Culto Kids vira o slide 2 do carrossel oficial; paleta sempre azul
+Pedido do dono: (1) o Culto Kids deve ser um card com foto na **segunda imagem do carrossel oficial** (o da Quinta da Vitória); (2) a paleta de referência, medida no print do perfil, vale como **regra**: sempre esse tom de azul, com variação de outras cores.
+Decisão: 6 carrosséis `kv1` a `kv6`. Slide 1 = capa Quinta da Vitória (foto sem rosto sob o título, duotone azul, "da" e subtítulo na cor de acento). Slide 2 = card Culto Kids com as fotos das crianças, em 3 layouts (A colagem, B foto grande, C título no topo). Regra de paleta gravada em `projeto/design/paletas.md`. Gerador: `projeto/ferramentas/arte_carrossel_kids.py`; fotos das crianças continuam fora do git.
+Consequência: a colagem de louvor deixa de ser o slide 2; as artes avulsas KK1 a KK4 e os carrosséis em vinho, violeta, ouro, vermelho e amarelo ficam superados.
+Assunção a confirmar: Culto Kids na quinta, 19h30, junto do culto. Termo dos responsáveis a anexar (RS-03). Autorização de imagem das fotos de culto na capa segue pendente (P-21/P-13): capas com rosto levam a faixa de prova interna.

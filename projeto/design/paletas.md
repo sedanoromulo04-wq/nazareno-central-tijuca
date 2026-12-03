@@ -1,5 +1,21 @@
 # Paletas
 
+## REGRA DE MARCA (D-026, 2026-12-03): sempre o tom de azul
+
+**Toda arte nova parte de uma base azul; as outras cores entram só como acento** (uma cor de acento por arte: título secundário, palavra-chave, pílula ou linha de destaque). Nada de fundo vermelho, amarelo ou vinho inteiro. A referência é o perfil de referência (print enviado pelo dono em 2026-12-03). Valores **medidos** nesse print:
+
+| Papel | Valor medido | Onde aparece |
+| --- | --- | --- |
+| Base escura | `#02040E`, `#050C10`, `#0A101D` | Fundos de capa, cartaz de campanha |
+| Azul-petróleo médio | `#142534`, `#5C7C84` | Degradê e sombras |
+| Índigo | `#2D3969`, `#24334E` | Vídeos e cartaz de oração |
+| Claros acinzentados | `#AABDB4`, `#99C7C1`, `#DAE0D6` | Vazamento de luz, texto creme |
+| Azul vivo | painel do mosaico de convite | Bloco de cor da colagem |
+
+Famílias de azul do projeto (`arte_carrossel_kids.py`): **petróleo** (acento ciano `#7FE0D8` ou lima `#D6F56A`), **índigo** (acento ouro `#F0D39E` ou coral `#FF8A6B`) e **royal** (acento amarelo `#FFD84A` ou creme `#F2EEE3`). As paletas vinho, violeta, ouro e kids usadas nos primeiros carrosséis e artes do Culto Kids (D-023 a D-025) ficam **superadas por esta regra**.
+
+## Paletas anteriores
+
 Valores **medidos por amostragem** de pixels nas referências (REF-A); são aproximações por causa da granulação e do degradê. Confirmar com o arquivo original ou com quem produziu as referências (P-10).
 
 | Nome | Fundo (topo) | Fundo (base) | Texto principal | Destaque | Observação |
