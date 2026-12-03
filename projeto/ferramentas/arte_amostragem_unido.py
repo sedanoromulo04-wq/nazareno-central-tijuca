@@ -9,7 +9,7 @@ from PIL import Image, ImageOps
 from tratar_foto import tratar, recortar, abafar
 R = os.environ.get("CENTRAL_RAIZ", ".")
 COR_ORIGINAL = os.environ.get("COR", "original") == "original"   # D-031: o dono liberou a cor original das fotos
-OUT = os.path.join(R, "saidas/amostragem-10c" if COR_ORIGINAL else "saidas/amostragem-10b")
+OUT = os.path.join(R, "saidas/amostragem-10d" if COR_ORIGINAL else "saidas/amostragem-10b")
 os.makedirs(OUT, exist_ok=True)
 sp = importlib.util.spec_from_file_location("kk", os.path.join(R, "projeto/ferramentas/arte_carrossel_kids.py"))
 kk = importlib.util.module_from_spec(sp); sys.argv = [sys.argv[0], OUT]; sp.loader.exec_module(kk)
@@ -33,6 +33,7 @@ def adulto(n):
 def crianca(n):
     k = ("k", n)
     if k not in _c:
+        if n == 1: _c[k] = adulto(1); return _c[k]    # a menina ajoelhada (REF-G 01) é do Kids
         f = os.path.join(R, "saidas/culto-kids-referencia/" + ("REF-I-culto-kids-01-turma-na-cozinha.jpg" if n == 17 else "REF-I-culto-kids-02-menino-hang-loose-sala.jpg"))
         _c[k] = tratar(recortar(ImageOps.exif_transpose(Image.open(f)).convert("RGB"), KIDS[n]), mistura=0.28, sat=0.9, vinheta=0.15, original=COR_ORIGINAL)
     return _c[k]
@@ -51,21 +52,21 @@ VARS = [
  dict(capa=7, cf=(0.8, 0.5), layout="U3", a=13, k=17, foco_a=(0.55, 0.45, 1.1), foco_k=(0.5, 0.55, 1.4)),
  dict(capa=5, cf=(0.5, 0.0), layout="U1", a=14, b=13, k=18, foco_a=(0.5, 0.5), foco_b=(0.55, 0.5, 1.3), foco_k=(0.45, 0.55, 1.4)),
 ]
-VARS_B = [
- dict(capa=1, cf=(0.5, 0.5), layout="U1", a=3, b=16, k=17, foco_a=(0.5, 0.4), foco_b=(0.55, 0.45, 1.4), foco_k=(0.5, 0.55, 1.5)),
- dict(capa=15, cf=(0.5, 0.5), layout="U3", a=2, k=18, foco_a=(0.5, 0.3, 1.0), foco_k=(0.5, 0.5, 1.15)),
- dict(capa=7, cf=(0.35, 0.5), layout="U1", a=1, b=4, k=17, foco_a=(0.5, 0.45), foco_b=(0.5, 0.4, 1.3), foco_k=(0.3, 0.6, 1.6)),
- dict(capa=1, cf=(0.5, 0.15), layout="U2", a=3, k=18, foco_a=(0.44, 0.5, 1.6), foco_k=(0.45, 0.5, 1.2)),
- dict(capa=3, cf=(0.5, 0.0), layout="U3", a=1, k=18, foco_a=(0.5, 0.45, 1.0), foco_k=(0.5, 0.5, 1.15)),
- dict(capa=13, cf=(0.5, 0.4), layout="U1", a=2, b=3, k=17, foco_a=(0.5, 0.3), foco_b=(0.5, 0.45, 1.5), foco_k=(0.5, 0.55, 1.5)),
+VARS_B = [   # D-032: a menina ajoelhada (01) é do Kids: só aparece no quadro do Kids; capa na linha da referência oficial
+ dict(capa=15, cf=(0.5, 0.5), layout="U1", a=3, b=16, k=17, foco_a=(0.5, 0.4), foco_b=(0.55, 0.45, 1.4), foco_k=(0.5, 0.55, 1.5)),
+ dict(capa=13, cf=(0.5, 0.4), layout="U3", a=2, k=1, foco_a=(0.5, 0.3, 1.0), foco_k=(0.5, 0.5, 1.0)),
+ dict(capa=7, cf=(0.35, 0.5), layout="U1", a=9, b=4, k=1, foco_a=(0.45, 0.4), foco_b=(0.5, 0.4, 1.3), foco_k=(0.55, 0.3, 1.6)),
+ dict(capa=16, cf=(0.85, 0.4), layout="U2", a=3, k=18, foco_a=(0.44, 0.5, 1.6), foco_k=(0.45, 0.5, 1.2)),
+ dict(capa=10, cf=(0.5, 0.5), layout="U3", a=15, k=17, foco_a=(0.5, 0.45, 1.0), foco_k=(0.5, 0.55, 1.4)),
+ dict(capa=13, cf=(0.5, 0.7), layout="U1", a=2, b=3, k=1, foco_a=(0.5, 0.3), foco_b=(0.5, 0.45, 1.5), foco_k=(0.55, 0.3, 1.6)),
  dict(capa=16, cf=(0.1, 0.35), layout="U3", a=3, k=17, foco_a=(0.5, 0.4, 1.05), foco_k=(0.5, 0.55, 1.4)),
- dict(capa=16, cf=(0.85, 0.4), layout="U1", a=9, b=1, k=18, foco_a=(0.45, 0.4), foco_b=(0.5, 0.5, 1.2), foco_k=(0.45, 0.55, 1.4)),
- dict(capa=10, cf=(0.5, 0.5), layout="U2", a=16, k=17, foco_a=(0.5, 0.42), foco_k=(0.5, 0.55, 1.2)),
- dict(capa=4, cf=(0.5, 0.45), layout="U1", a=2, b=1, k=18, foco_a=(0.5, 0.3), foco_b=(0.5, 0.5, 1.2), foco_k=(0.45, 0.55, 1.4)),
+ dict(capa=4, cf=(0.5, 0.45), layout="U2", a=5, k=1, foco_a=(0.4, 0.3, 1.2), foco_k=(0.5, 0.35, 1.2)),
+ dict(capa=7, cf=(0.8, 0.5), layout="U2", a=16, k=18, foco_a=(0.5, 0.42), foco_k=(0.45, 0.5, 1.2)),
+ dict(capa=15, cf=(0.5, 0.15), layout="U1", a=2, b=9, k=18, foco_a=(0.5, 0.3), foco_b=(0.45, 0.4, 1.3), foco_k=(0.45, 0.55, 1.4)),
 ]
 def principal(lista=None, pref="uv"):
     for i, v in enumerate(lista or VARS, 1):
-        v.update(id=f"{pref}{i:02d}", paleta=AC[(i - 1) % 6], **kk.COPY, sem_banner=False, duo=(0.0 if COR_ORIGINAL else 0.7), cap=(0.27 if COR_ORIGINAL else 0.34), feixe=120, cunha=170, deslocar=30, faixa=(175 if COR_ORIGINAL else 150))
+        v.update(id=f"{pref}{i:02d}", paleta=AC[(i - 1) % 6], **kk.COPY, sem_banner=False, duo=(0.9 if COR_ORIGINAL else 0.7), cap=(0.26 if COR_ORIGINAL else 0.34), feixe=(170 if COR_ORIGINAL else 120), cunha=(200 if COR_ORIGINAL else 170), deslocar=30, faixa=(120 if COR_ORIGINAL else 150))
         v.update(foco=v["cf"], adulto=v["a"], adulto2=v.get("b"), img_capa=adulto(v["capa"]), img_a=adulto(v["a"]), img_k=crianca(v["k"]))
         if v.get("b"): v["img_b"] = adulto(v["b"])
         kk.capa_ref(v).save(os.path.join(OUT, v["id"] + "-1-capa.png"))
@@ -81,4 +82,4 @@ def principal(lista=None, pref="uv"):
                 "prova_interna": True}
         json.dump(spec, open(os.path.join(R, "projeto/pecas", v["id"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
         print("ok", v["id"], fotos, v["k"])
-if __name__ == "__main__": principal(VARS_B, "uc" if COR_ORIGINAL else "uw")
+if __name__ == "__main__": principal(VARS_B, "ud" if COR_ORIGINAL else "uw")
