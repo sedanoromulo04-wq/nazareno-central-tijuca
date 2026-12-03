@@ -162,3 +162,9 @@ Enquadramento: recorte por foto (`CAIXA`) que tira cartaz cortado, teto, parede 
 Capa: foto aparece (duotone 0,7, sombra suave atrás do título) em vez de ficar escura demais; "19H30" mostra parte do "1".
 Entrega: `projeto/ferramentas/arte_amostragem_unido.py` gera `uv01` a `uv10` (capa + card único) em `saidas/amostragem-10/`; specs em `projeto/pecas/uv*.json`; fotos de pessoas e imagens geradas ficam fora do git. Os `ku1` a `ku6` ficam superados.
 Pendências iguais às de D-027 (P-21/P-13, RS-03, dia e hora do Kids). Todas as 10 levam faixa de prova interna.
+
+### D-030 · 2026-12-03 · Fotos 01, 02 e 03 enviadas pelo dono entram; segunda amostragem de 10 carrosséis (uw01 a uw10)
+Pedido do dono: "use essas imagens" (menina ajoelhada de costas, mulher de vinho em adoração, mulher de punho erguido).
+Mudança em relação ao D-029: a 01 entra (a criança está de costas, sem rosto visível; termo dos responsáveis ainda a anexar, RS-03) e a 02 entra. A 02 e a 03 têm cartaz com texto atrás da pessoa: retoque por código (`abafar` em `tratar_foto.py`) borra e escurece só a região do cartaz. O tratamento de cor passou a baixar também vermelho berrante (cadeiras, luz), mantendo pele e roupa.
+Entrega: `uw01` a `uw10` em `saidas/amostragem-10b/`, cada uma com pelo menos uma das três fotos (01 e 03 também em capa). Script `arte_amostragem_unido.py` (lista `VARS_B`). As `uv01` a `uv10` ficam como primeira amostragem. Descartadas continuam: 06 e 08 (menores com rosto), 12 (tom de dor), 11 (cartaz atrás do rosto).
+Pendências iguais às de D-027 e D-029; todas as 10 levam faixa de prova interna.

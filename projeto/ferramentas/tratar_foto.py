@@ -18,9 +18,10 @@ def _azul_da_marca(im, alvo=208.0):
     h, s_, v = [np.asarray(c).astype(np.float32) for c in im.convert("HSV").split()]
     ang = h * 360 / 255
     w = np.clip((ang - 195) / 25, 0, 1) * np.clip((345 - ang) / 25, 0, 1) * np.clip(s_ / 255 / 0.25, 0, 1)
+    vm = np.clip((s_ / 255 - 0.55) / 0.3, 0, 1) * (((ang < 18) | (ang > 340)).astype(np.float32))   # vermelho berrante (cadeira, luz): baixa; pele fica
     ang = ang + w * (alvo - ang) * 0.85
     h2 = Image.fromarray(np.clip(ang * 255 / 360, 0, 255).astype(np.uint8))
-    s2 = Image.fromarray(np.clip(s_ * (1 - 0.25 * w), 0, 255).astype(np.uint8))
+    s2 = Image.fromarray(np.clip(s_ * (1 - 0.25 * w) * (1 - 0.5 * vm), 0, 255).astype(np.uint8))
     return Image.merge("HSV", (h2, s2, Image.fromarray(v.astype(np.uint8)))).convert("RGB")
 
 def recortar(im, caixa):
@@ -52,3 +53,14 @@ def tratar(im, mistura=0.5, sat=0.74, gama=1.0, contraste=0.35, vinheta=0.28, so
     out = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
     if nitidez: out = out.filter(ImageFilter.UnsharpMask(radius=max(out.width // 600, 1.5), percent=int(110 * nitidez), threshold=2))
     return out
+
+def abafar(im, caixa, raio=28, escurecer=0.55, cor=(8, 20, 40)):
+    """Retoque: borra e escurece uma região (cartaz com texto atrás da pessoa) sem tocar no resto. caixa em fração da foto."""
+    from PIL import ImageDraw
+    w, h = im.size
+    m = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(m).rectangle((int(caixa[0] * w), int(caixa[1] * h), int(caixa[2] * w), int(caixa[3] * h)), fill=255)
+    m = m.filter(ImageFilter.GaussianBlur(max(w // 40, 6)))
+    b = im.filter(ImageFilter.GaussianBlur(raio * w / 1200))
+    b = Image.blend(b, Image.new("RGB", im.size, cor), escurecer)
+    return Image.composite(b, im, m)
