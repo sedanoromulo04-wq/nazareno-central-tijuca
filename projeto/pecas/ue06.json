@@ -1,0 +1,56 @@
+{
+  "id": "ue06",
+  "formato": "carrossel_4x5",
+  "layout_card": "U2",
+  "paleta": "azul-royal",
+  "enquadramento": "automático (enquadrar.py, D-033): foto, ângulo, zoom e posição escolhidos por código; portão de enquadramento",
+  "molduras": {
+    "capa": {
+      "foto": 14,
+      "janela": [
+        0.105,
+        0.074,
+        0.869,
+        1.0
+      ],
+      "zoom": 1.08,
+      "angulo": 0.0,
+      "nota": 1.036
+    },
+    "a": {
+      "foto": 7,
+      "janela": [
+        0.093,
+        0.025,
+        1.0,
+        0.951
+      ],
+      "zoom": 1.08,
+      "angulo": 0.0,
+      "nota": 0.108,
+      "papel": "grande"
+    },
+    "k": {
+      "foto": 18,
+      "janela": [
+        0.0,
+        0.075,
+        0.572,
+        0.751
+      ],
+      "zoom": 1.48,
+      "angulo": 0.0,
+      "nota": 0.749,
+      "papel": "kids"
+    }
+  },
+  "portao_enquadramento": "aprovado",
+  "capa": "linha da referência oficial (D-032)",
+  "fotos_card": "cor original (D-031)",
+  "assuncao_a_confirmar": "Culto Kids na quinta, 19h30",
+  "imagem": {
+    "autorizacao": "adultos: pendente (P-21/P-13); crianças: declarada pelo social media, termo a anexar (RS-03)",
+    "divulgacao_ia": false
+  },
+  "prova_interna": true
+}
