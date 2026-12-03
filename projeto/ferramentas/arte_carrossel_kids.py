@@ -83,13 +83,13 @@ def chip(d, x, y, t, cor, f, ancora="l"):
 def card_unido(v):
     """Slide 2: culto normal + Culto Kids no MESMO card (padrão do slide 2 de referência)."""
     p = cv.PALETAS[v["paleta"]]; ac = hexc(p["acento"]); im = fundo_grad(p)
-    A = Image.open(cv.foto(v["adulto"])).convert("RGB"); B = Image.open(cv.foto(v["adulto2"])).convert("RGB") if v.get("adulto2") else None
-    k1, k2 = Image.open(K1).convert("RGB"), Image.open(K2).convert("RGB")
+    A = v.get("img_a") or Image.open(cv.foto(v["adulto"])).convert("RGB"); B = v.get("img_b") or (Image.open(cv.foto(v["adulto2"])).convert("RGB") if v.get("adulto2") else None)
+    k1 = k2 = v.get("img_k"); k1 = k1 or Image.open(K1).convert("RGB"); k2 = k2 or Image.open(K2).convert("RGB")
     lay = v["layout"]
     if lay == "U1":    # grande (adulto) + média (adulto) + pequena (criança) sobreposta
         cv.colar(im, A, 102, 136, 663, 855, 46, v.get("foco_a", (0.5, 0.5)))
         cv.colar(im, B, 790, 433, 240, 362, 40, v.get("foco_b", (0.5, 0.45, 1.3)))
-        cv.colar(im, k1, 650, 816, 392, 434, 40, (0.35, 0.72, 2.0))
+        cv.colar(im, k1, 650, 816, 392, 434, 40, v.get("foco_k", (0.35, 0.72, 2.0)))
         d = ImageDraw.Draw(im, "RGBA")
         cv.texto(d, (140, 186), "LOUVOR · PALAVRA · COMUNHÃO", cv.sans(23, 400), CREME, esp=2)
         cv.texto(d, (150, 1030), "E TAMBÉM", cv.sans(38, 300), CREME)
@@ -99,7 +99,7 @@ def card_unido(v):
         sel = (W - 58 - 150, 52, 150)
     elif lay == "U2":  # culto em cima, Kids embaixo, título à direita
         cv.colar(im, A, 70, 150, 940, 540, 50, v.get("foco_a", (0.5, 0.5)))
-        cv.colar(im, k2, 70, 640, 520, 590, 46, (0.45, 0.42, 1.25))
+        cv.colar(im, k2, 70, 640, 520, 590, 46, v.get("foco_k", (0.45, 0.42, 1.25)))
         d = ImageDraw.Draw(im, "RGBA")
         cv.texto(d, (630, 760), "E TAMBÉM", cv.sans(34, 300), CREME)
         cv.texto(d, (630, 800), "Culto", cv.serif(124), CREME); cv.texto(d, (630, 925), "Kids", cv.serif(124), ac)
@@ -109,7 +109,7 @@ def card_unido(v):
     else:              # U3: duas altas lado a lado, cada uma com sua etiqueta
         cv.texto(ImageDraw.Draw(im, "RGBA"), (70, 60), "Culto + Kids", cv.serif(150), CREME)
         cv.colar(im, A, 60, 300, 470, 840, 46, v.get("foco_a", (0.5, 0.5, 1.2)))
-        cv.colar(im, k2, 550, 380, 470, 840, 46, (0.42, 0.45, 1.3))
+        cv.colar(im, k2, 550, 380, 470, 840, 46, v.get("foco_k", (0.42, 0.45, 1.3)))
         d = ImageDraw.Draw(im, "RGBA")
         chip(d, 90, 1050, "CULTO", CREME, cv.sans(28, 600)); chip(d, 580, 1130, "CULTO KIDS", ac, cv.sans(28, 600))
         cv.texto(d, (70, 232), "ESTA QUINTA, 19H30", cv.sans(32, 500), ac)
@@ -125,21 +125,29 @@ def capa_ref(v):
     """Capa no desenho da referência: foto azul escura, feixe de luz à esquerda, cunha verde-água embaixo à direita,
     título em serifa larga com 'da' miúdo entre as linhas, subtítulo em sans e horário gigante escuro e translúcido."""
     p = cv.PALETAS[v["paleta"]]; ac = hexc(p["acento"])
-    ph = cv.cobrir(Image.open(cv.foto(v["capa"])).convert("RGB"), W, H, v.get("foco", (0.5, 0.45)))
-    im = cv.duotone(ph, p, 1.0).convert("RGBA")
+    ph = cv.cobrir(v.get("img_capa") or Image.open(cv.foto(v["capa"])).convert("RGB"), W, H, v.get("foco", (0.5, 0.45)))
+    im = cv.duotone(ph, p, v.get("duo", 1.0)).convert("RGBA")
     lum = sum(ImageOps.grayscale(im.convert("RGB")).resize((64, 80)).getdata()) / (64 * 80 * 255)
-    if lum > 0.15: im = Image.blend(Image.new("RGBA", (W, H), hexc(p["sombra"])), im, 0.15 / lum)
+    cap = v.get("cap", 0.15)
+    if lum > cap: im = Image.blend(Image.new("RGBA", (W, H), hexc(p["sombra"])), im, cap / lum)
+    if v.get("faixa"):   # sombra suave atrás do título: a foto aparece, o texto não briga com ela
+        import math
+        g = Image.new("L", (1, H), 0)
+        for y in range(H):
+            t = (y - 400) / 820
+            if 0 < t < 1: g.putpixel((0, y), int(v["faixa"] * math.sin(math.pi * t) ** 0.8))
+        sh = Image.new("RGBA", (W, H), hexc(p["sombra"])); sh.putalpha(g.resize((W, H))); im = Image.alpha_composite(im, sh)
     L = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(L)
-    ld.polygon([(0, 330), (250, 300), (470, 1130), (0, 1240)], fill=hexc("#6FA9BC", 235))          # feixe à esquerda
+    ld.polygon([(0, 330), (250, 300), (470, 1130), (0, 1240)], fill=hexc("#6FA9BC", v.get("feixe", 235)))          # feixe à esquerda
     L = L.filter(ImageFilter.GaussianBlur(85)); im = Image.alpha_composite(im, L)
     W2 = Image.new("RGBA", (W, H), (0, 0, 0, 0)); wd = ImageDraw.Draw(W2)
-    wd.polygon([(330, 1450), (1160, 590), (1160, 1450)], fill=hexc(p["brilho"], 235))               # cunha de luz
+    wd.polygon([(330, 1450), (1160, 590), (1160, 1450)], fill=hexc(p["brilho"], v.get("cunha", 235)))               # cunha de luz
     W2 = W2.filter(ImageFilter.GaussianBlur(120)); im = Image.alpha_composite(im, W2)
     # horário gigante: escuro e translúcido, cortado na base
     big = Image.new("RGBA", (W, H), (0, 0, 0, 0)); bd = ImageDraw.Draw(big); px = 300
     while ImageFont.truetype(FD + "Poppins-Light.ttf", px).getlength("19H30") < 1215: px += 10
     fb = ImageFont.truetype(FD + "Poppins-Light.ttf", px); bb = bd.textbbox((0, 0), "19H30", font=fb)
-    bd.text((-bb[0] - 62, 1115 - bb[1]), "19H30", font=fb, fill=hexc("#2A434F", 205))
+    bd.text((-bb[0] - v.get("deslocar", 62), 1115 - bb[1]), "19H30", font=fb, fill=hexc("#2A434F", 205))
     im = Image.alpha_composite(im, big); d = ImageDraw.Draw(im, "RGBA")
     im.alpha_composite(cv.SELO.resize((150, 150), Image.LANCZOS), (58, 60))
     for i, ln in enumerate(["RUA GENERAL ROCA, 340.", "TIJUCA – RJ"]): cv.texto(d, (W - 58, 62 + i * 34), ln, cv.sans(25, 500), CREME, ancora="r")
@@ -179,18 +187,21 @@ VARS = [
  dict(id="ku5", paleta="azul-coral", capa=15, foco=(0.4, 0.5), layout="U2", adulto=7, foco_a=(0.3, 0.5)),
  dict(id="ku6", paleta="azul-royal", capa=13, foco=(0.5, 0.5), layout="U3", adulto=14, foco_a=(0.5, 0.5, 1.2)),
 ]
-for v in VARS:
-    v.update(COPY); v["sem_banner"] = False
-    capa_ref(v).save(os.path.join(OUT, v["id"] + "-1-capa.png"))
-    card_unido(v).save(os.path.join(OUT, v["id"] + "-2-culto-e-kids.png"))
-    rosto = v["capa"] not in cv.SEM_ROSTO
-    spec = {"id": v["id"], "formato": "carrossel_4x5", "slides": ["capa Quinta da Vitória + aviso do Culto Kids", "card único: culto normal + Culto Kids com fotos"], "paleta": v["paleta"],
-            "regra_paleta": "base azul, outras cores só como acento (D-026)", "layout_card": v["layout"], "rodape": "Rua General Roca, 340 · Tijuca",
-            "assuncao_a_confirmar": "Culto Kids na quinta, 19h30",
-            "imagem": {"uso": "foto", "origem": "capa: REF-G; card: REF-I (crianças, fora do git)",
-                       "pessoas": "adultos com rosto no card; crianças identificáveis",
-                       "autorizacao": "fotos de adultos: pendente (P-21/P-13); crianças: declarada pelo social media em 2026-12-03, termo a anexar (RS-03)",
-                       "divulgacao_ia": False},
-            "prova_interna": True}
-    json.dump(spec, open(os.path.join(R, "projeto/pecas", v["id"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    print("ok", v["id"])
+def principal():
+  for v in VARS:
+      v.update(COPY); v["sem_banner"] = False
+      capa_ref(v).save(os.path.join(OUT, v["id"] + "-1-capa.png"))
+      card_unido(v).save(os.path.join(OUT, v["id"] + "-2-culto-e-kids.png"))
+      rosto = v["capa"] not in cv.SEM_ROSTO
+      spec = {"id": v["id"], "formato": "carrossel_4x5", "slides": ["capa Quinta da Vitória + aviso do Culto Kids", "card único: culto normal + Culto Kids com fotos"], "paleta": v["paleta"],
+              "regra_paleta": "base azul, outras cores só como acento (D-026)", "layout_card": v["layout"], "rodape": "Rua General Roca, 340 · Tijuca",
+              "assuncao_a_confirmar": "Culto Kids na quinta, 19h30",
+              "imagem": {"uso": "foto", "origem": "capa: REF-G; card: REF-I (crianças, fora do git)",
+                         "pessoas": "adultos com rosto no card; crianças identificáveis",
+                         "autorizacao": "fotos de adultos: pendente (P-21/P-13); crianças: declarada pelo social media em 2026-12-03, termo a anexar (RS-03)",
+                         "divulgacao_ia": False},
+              "prova_interna": True}
+      json.dump(spec, open(os.path.join(R, "projeto/pecas", v["id"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+      print("ok", v["id"])
+
+if __name__ == "__main__": principal()

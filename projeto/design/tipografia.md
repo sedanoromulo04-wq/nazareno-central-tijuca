@@ -21,3 +21,6 @@ Papéis, não fontes. As fontes das referências **não foram identificadas** (P
 
 ## Carrossel Quinta da Vitória + Kids (D-028)
 Título: Prata (serifa de alto contraste), creme #EDECE1, "da" miúdo entre as linhas. Apoio, endereço e horário gigante: Poppins (Light no gigante, Medium/SemiBold no "quinta-feira"). Ambas OFL, em `referencia/minha-empresa/motor-igreja/fontes/`.
+
+## Tratamento de foto (D-029)
+Foto de celular com luz de palco sai roxa, vermelha e laranja. `tratar_foto.py` leva o roxo e o azul-royal para o azul petróleo da marca e deixa pele e vermelho de roupa como estão. Recorte primeiro, tratamento depois.
