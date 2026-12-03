@@ -1,0 +1,33 @@
+{
+  "id": "qv-v5",
+  "familia": "V",
+  "rodape": "Rua General Roca, 340 · Tijuca",
+  "imagem": {
+    "uso": "foto",
+    "origem": "fotos de culto enviadas pelo dono em 2026-12-03 (REF-G, projeto/design/referencias)",
+    "pessoas": "rosto visível",
+    "autorizacao": "pendente (P-21/P-13)",
+    "divulgacao_ia": false,
+    "arquivos": [
+      "REF-G-culto-quinta-09-mulher-colete-oracao-azul.jpg"
+    ]
+  },
+  "hipotese": "Quinta da Vitória: foto real do culto convida mais que placa gerada",
+  "prova_interna": true,
+  "paleta": {
+    "texto": "#FFFFFF",
+    "destaque": "#F2B35E"
+  },
+  "foto": "../referencias/REF-G-culto-quinta-09-mulher-colete-oracao-azul.jpg",
+  "foto_foco": [
+    0.35,
+    0.43
+  ],
+  "kicker": "Quinta da",
+  "titulo": [
+    "Vitória"
+  ],
+  "apoio": "Uma noite de louvor e Palavra",
+  "dia": "Quinta",
+  "hora": "19h30"
+}

@@ -93,6 +93,6 @@ Leitura: a grade **alterna cartaz, foto de alta qualidade e texto**. Nunca três
 - A plataforma penaliza conteúdo não original. Imitar o estilo é válido; reaproveitar o material não é (`canais/instagram/README.md`).
 - Não entrar logado nem fazer leitura em massa da conta. Para analisar desempenho, o dono envia capturas ou dados.
 
-## REF-E · 16 fotos de culto de quinta (2026-12-03)
+## REF-G · 16 fotos de culto de quinta (2026-12-03)
 
-Enviadas pelo dono para servir de referência nas próximas artes do culto de quinta. Salvas em `referencias/REF-E-culto-quinta-NN-*.jpg`; índice e sinalizações de rosto e menor em `referencias/README.md`. Sem rosto: 01 (menina de costas, menor), 13 e 15. Menores ou prováveis menores: 01, 06 e 08. Data e culto de origem das fotos: **a confirmar com o dono**.
+Enviadas pelo dono para servir de referência nas próximas artes do culto de quinta. Salvas em `referencias/REF-G-culto-quinta-NN-*.jpg`; índice e sinalizações de rosto e menor em `referencias/README.md`. Sem rosto: 01 (menina de costas, menor), 13 e 15. Menores ou prováveis menores: 01, 06 e 08. Data e culto de origem das fotos: **a confirmar com o dono**.

@@ -117,3 +117,10 @@ Decisão: (1) toda spec declara `imagem` (uso, origem, pessoas, autorização); 
 Provisório: selo recortado da referência (P-19) e endereço lido nas referências (P-20); fotos próprias da referência C (mão, plateia de costas), sem rosto, só para uso interno até P-21/P-13.
 Divergências conhecidas e aceitas: fonte serifada (Playfair/Archivo Narrow bloqueadas), horário gigante da família F sólido em vez de vazado, carrossel sem fotos.
 Custo do Drive: o conector devolve o arquivo em base64 no contexto; foto do acervo só entra por indexador local (P-38).
+
+### D-023 · 2026-12-03 · Quinta da Vitória: 17 variações com fotos reais, como prova interna para os pastores
+Pedido do dono: usar as 16 fotos do culto de quinta (REF-G) para criar diversas variações da arte de quinta, para enviar à aprovação dos pastores.
+Decisão: famílias V (8), C (4), D (2) e F (3), em feed 4:5; stories 9:16 de V1, V3, D1 e F1. Texto por código, sem imagem gerada por IA, custo zero. Gerador: `projeto/ferramentas/arte_quinta_vitoria.py`; specs em `projeto/pecas/qv-*.json`; saída em `saidas/quinta-vitoria/` (fora do git).
+Fotos de menor ficam de fora (RS-03): 01, 06 e 08. Fundo das famílias D e F escurecido e desfocado para o título não brigar com rosto e mão.
+Divergência aceita: `confrontar.py` reprova 13 das 17 artes por "pessoa identificável"; a marca `prova_interna` (faixa vermelha) vale para a aprovação pelos pastores, **não para publicar**. Só V3, D1 e F1 (foto de costas, sem rosto) passam no confronto.
+Pendente: autorização de imagem (P-21/P-13) antes de publicar qualquer arte com rosto; versículo da arte não incluído (exige conferência na Bíblia).

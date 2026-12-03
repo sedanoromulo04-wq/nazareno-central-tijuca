@@ -1,0 +1,41 @@
+{
+  "id": "qv-c1",
+  "familia": "C",
+  "rodape": "Rua General Roca, 340 · Tijuca",
+  "imagem": {
+    "uso": "foto",
+    "origem": "fotos de culto enviadas pelo dono em 2026-12-03 (REF-G, projeto/design/referencias)",
+    "pessoas": "rosto visível",
+    "autorizacao": "pendente (P-21/P-13)",
+    "divulgacao_ia": false,
+    "arquivos": [
+      "REF-G-culto-quinta-04-violonista.jpg",
+      "REF-G-culto-quinta-10-tecladista.jpg"
+    ]
+  },
+  "hipotese": "Quinta da Vitória: foto real do culto convida mais que placa gerada",
+  "prova_interna": true,
+  "paleta": {
+    "fundo": "#101C42",
+    "texto": "#FFFFFF",
+    "leve": "#C9D2EE"
+  },
+  "foto_cima": "../referencias/REF-G-culto-quinta-04-violonista.jpg",
+  "foto_baixo": "../referencias/REF-G-culto-quinta-10-tecladista.jpg",
+  "titulo": [
+    [
+      [
+        "Quinta da",
+        0
+      ],
+      [
+        "Vitória",
+        1
+      ]
+    ]
+  ],
+  "apoio": "Vem adorar com a gente",
+  "linha": "Quinta · 19h30",
+  "foco_cima": 0.4,
+  "foco_baixo": 0.42
+}

@@ -1,0 +1,29 @@
+{
+  "id": "qv-f3",
+  "familia": "F",
+  "rodape": "Rua General Roca, 340 · Tijuca",
+  "imagem": {
+    "uso": "foto",
+    "origem": "fotos de culto enviadas pelo dono em 2026-12-03 (REF-G, projeto/design/referencias)",
+    "pessoas": "rosto visível",
+    "autorizacao": "pendente (P-21/P-13)",
+    "divulgacao_ia": false,
+    "arquivos": [
+      "REF-G-culto-quinta-13-homem-mao-erguida-roxo.jpg"
+    ]
+  },
+  "hipotese": "Quinta da Vitória: foto real do culto convida mais que placa gerada",
+  "prova_interna": true,
+  "paleta": {
+    "texto": "#F0D39E",
+    "destaque": "#F0D39E"
+  },
+  "titulo": [
+    "Quinta",
+    "da Vitória"
+  ],
+  "dia": "Quinta-feira",
+  "faixa": "Toda semana às 19h30",
+  "gigante": "19H30",
+  "ancora_y": 0.4
+}

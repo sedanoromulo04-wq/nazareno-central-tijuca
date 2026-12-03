@@ -1,0 +1,32 @@
+{
+  "id": "qv-v3",
+  "familia": "V",
+  "rodape": "Rua General Roca, 340 · Tijuca",
+  "imagem": {
+    "uso": "foto",
+    "origem": "fotos de culto enviadas pelo dono em 2026-12-03 (REF-G, projeto/design/referencias)",
+    "pessoas": "de costas/sem rosto",
+    "autorizacao": "n/a",
+    "divulgacao_ia": false,
+    "arquivos": [
+      "REF-G-culto-quinta-15-mulher-de-costas-apontando.jpg"
+    ]
+  },
+  "hipotese": "Quinta da Vitória: foto real do culto convida mais que placa gerada",
+  "paleta": {
+    "texto": "#FFFFFF",
+    "destaque": "#F2B35E"
+  },
+  "foto": "../referencias/REF-G-culto-quinta-15-mulher-de-costas-apontando.jpg",
+  "foto_foco": [
+    0.5,
+    0.5
+  ],
+  "kicker": "Quinta da",
+  "titulo": [
+    "Vitória"
+  ],
+  "apoio": "Traga alguém com você",
+  "dia": "Quinta",
+  "hora": "19h30"
+}

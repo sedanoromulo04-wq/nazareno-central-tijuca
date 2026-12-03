@@ -1,0 +1,41 @@
+{
+  "id": "qv-c4",
+  "familia": "C",
+  "rodape": "Rua General Roca, 340 · Tijuca",
+  "imagem": {
+    "uso": "foto",
+    "origem": "fotos de culto enviadas pelo dono em 2026-12-03 (REF-G, projeto/design/referencias)",
+    "pessoas": "rosto visível",
+    "autorizacao": "pendente (P-21/P-13)",
+    "divulgacao_ia": false,
+    "arquivos": [
+      "REF-G-culto-quinta-13-homem-mao-erguida-roxo.jpg",
+      "REF-G-culto-quinta-14-mulheres-maos-erguidas-parede.jpg"
+    ]
+  },
+  "hipotese": "Quinta da Vitória: foto real do culto convida mais que placa gerada",
+  "prova_interna": true,
+  "paleta": {
+    "fundo": "#FEFEFE",
+    "texto": "#111111",
+    "leve": "#555555"
+  },
+  "foto_cima": "../referencias/REF-G-culto-quinta-13-homem-mao-erguida-roxo.jpg",
+  "foto_baixo": "../referencias/REF-G-culto-quinta-14-mulheres-maos-erguidas-parede.jpg",
+  "titulo": [
+    [
+      [
+        "Quinta da",
+        0
+      ],
+      [
+        "Vitória",
+        1
+      ]
+    ]
+  ],
+  "apoio": "Vem adorar com a gente",
+  "linha": "Quinta · 19h30",
+  "foco_cima": 0.45,
+  "foco_baixo": 0.5
+}
