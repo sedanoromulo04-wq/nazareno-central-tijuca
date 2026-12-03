@@ -1,0 +1,35 @@
+{
+  "id": "qvc3",
+  "familia": "F+K (carrossel de 2 slides)",
+  "formato": "carrossel_4x5",
+  "paleta": "vinho",
+  "rodape": "Rua General Roca, 340 · Tijuca",
+  "textos": {
+    "linha1": "QUINTA",
+    "ligacao": "da",
+    "linha2": "VITÓRIA",
+    "sub": "toda quinta-feira",
+    "legenda": "LOUVOR · PALAVRA · COMUNHÃO",
+    "t1": "ESTA QUINTA,",
+    "t2": [
+      "VEM ADORAR",
+      "COM A GENTE"
+    ],
+    "t3": "19H30"
+  },
+  "imagem": {
+    "uso": "foto",
+    "origem": "fotos de culto enviadas pelo dono em 2026-12-03 (REF-G)",
+    "pessoas": "rosto visível",
+    "autorizacao": "pendente (P-21/P-13)",
+    "divulgacao_ia": false,
+    "arquivos": [
+      "REF-G-culto-quinta-07-louvor-palco-paisagem.jpg",
+      "REF-G-culto-quinta-02-mulher-vinho-adoracao-1.jpg",
+      "REF-G-culto-quinta-04-violonista.jpg",
+      "REF-G-culto-quinta-12-mulher-maos-juntas-dor.jpg"
+    ]
+  },
+  "referencia_de_padrao": "carrossel de 2 slides do perfil de referência (post enviado pelo dono em 2026-12-03); só o padrão, nada do conteúdo",
+  "prova_interna": true
+}

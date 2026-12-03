@@ -96,3 +96,11 @@ Leitura: a grade **alterna cartaz, foto de alta qualidade e texto**. Nunca três
 ## REF-G · 16 fotos de culto de quinta (2026-12-03)
 
 Enviadas pelo dono para servir de referência nas próximas artes do culto de quinta. Salvas em `referencias/REF-G-culto-quinta-NN-*.jpg`; índice e sinalizações de rosto e menor em `referencias/README.md`. Sem rosto: 01 (menina de costas, menor), 13 e 15. Menores ou prováveis menores: 01, 06 e 08. Data e culto de origem das fotos: **a confirmar com o dono**.
+
+## REF-H · Carrossel de 2 slides de convite de quinta (post do perfil de referência, 2026-12-03)
+
+Post enviado pelo dono como ponto de partida das variações de "Quinta da Vitória". **Só índice; a imagem, o texto, o selo e o endereço são de terceiros e não ficam no repositório.** Padrão a aproveitar:
+- **Slide 1 (capa):** foto de plateia em duotone azul, título em serifa de alto contraste em duas linhas com a ligação ("da") miúda entre elas, subtítulo "quinta-feira" em sans, **horário gigante cortado na base** em baixa opacidade, vazamento de luz diagonal, selo no canto esquerdo e endereço em duas linhas no direito.
+- **Slide 2:** degradê de verde-água para azul-marinho, colagem de **três fotos em molduras arredondadas** (uma grande, duas menores, uma delas sobreposta ao canto), legenda curta em itálico sobre a foto grande, bloco de texto com contraste de peso (leve e negrito), selo no canto.
+- Fonte da legenda do post: convite de quinta com chamada à família; **o conteúdo e o público dele não se aplicam a nós**.
+Variações nossas: `projeto/pecas/qvc1.json` a `qvc6.json`, geradas por `projeto/ferramentas/arte_carrossel_vitoria.py`.

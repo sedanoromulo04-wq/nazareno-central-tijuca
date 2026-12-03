@@ -124,3 +124,9 @@ Decisão: famílias V (8), C (4), D (2) e F (3), em feed 4:5; stories 9:16 de V1
 Fotos de menor ficam de fora (RS-03): 01, 06 e 08. Fundo das famílias D e F escurecido e desfocado para o título não brigar com rosto e mão.
 Divergência aceita: `confrontar.py` reprova 13 das 17 artes por "pessoa identificável"; a marca `prova_interna` (faixa vermelha) vale para a aprovação pelos pastores, **não para publicar**. Só V3, D1 e F1 (foto de costas, sem rosto) passam no confronto.
 Pendente: autorização de imagem (P-21/P-13) antes de publicar qualquer arte com rosto; versículo da arte não incluído (exige conferência na Bíblia).
+
+### D-024 · 2026-12-03 · Quinta da Vitória em carrossel de 2 slides, a partir do padrão de um post de referência
+Pedido do dono: as variações precisam partir dos dois posts sequenciais do link enviado (carrossel de 2 slides do perfil de referência).
+Decisão: 6 carrosséis (capa + colagem), 4:5, paletas petróleo, vinho, violeta e ouro, com fotos REF-G. Parte-se do **padrão** (REF-H em `projeto/design/referencias.md`), nunca do conteúdo: texto, selo, endereço e fotos são nossos. Fontes novas, ambas OFL e guardadas em `referencia/minha-empresa/motor-igreja/fontes/`: Gloock (título) e Outfit (apoio e horário). Texto por código, sem imagem gerada por IA, custo zero.
+Regra de capa: só foto **sem rosto sob o título** (costas ou palco); os rostos ficam na colagem do slide 2. Fotos de menores (01, 06, 08) fora (RS-03).
+Provisório: o `confrontar.py` não conhece a família "F+K" de carrossel; a conferência foi visual. Autorização de imagem (P-21/P-13) segue pendente: 5 dos 6 carrosséis levam a faixa de prova interna.
