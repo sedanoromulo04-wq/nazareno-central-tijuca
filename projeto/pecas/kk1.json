@@ -1,0 +1,32 @@
+{
+  "id": "kk1",
+  "familia": "V",
+  "paleta": {
+    "texto": "#FFFFFF",
+    "destaque": "#F6D54A"
+  },
+  "foto": "../../../saidas/culto-kids-referencia/REF-I-culto-kids-01-turma-na-cozinha.jpg",
+  "foto_foco": [
+    0.5,
+    0.2
+  ],
+  "kicker": "Para as crianças",
+  "titulo": [
+    "Culto Kids"
+  ],
+  "apoio": "Criança também adora",
+  "dia": "Quinta",
+  "hora": "19h30",
+  "imagem": {
+    "uso": "foto",
+    "origem": "fotos do Culto Kids enviadas pelo dono em 2026-12-03 (REF-I, fora do git)",
+    "pessoas": "crianças identificáveis",
+    "autorizacao": "declarada pelo social media em 2026-12-03; termo dos responsáveis a anexar (RS-03)",
+    "divulgacao_ia": false,
+    "arquivos": [
+      "REF-I-culto-kids-01-turma-na-cozinha.jpg"
+    ]
+  },
+  "rodape": "Rua General Roca, 340 · Tijuca",
+  "hipotese": "Foto real da criançada convida mais as famílias que ilustração"
+}

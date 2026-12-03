@@ -1,0 +1,32 @@
+{
+  "id": "kk2",
+  "familia": "V",
+  "paleta": {
+    "texto": "#F6D54A",
+    "destaque": "#F6D54A"
+  },
+  "foto": "../../../saidas/culto-kids-referencia/REF-I-culto-kids-02-menino-hang-loose-sala.jpg",
+  "foto_foco": [
+    0.42,
+    0.22
+  ],
+  "kicker": "Traga a criançada",
+  "titulo": [
+    "Culto Kids"
+  ],
+  "apoio": "Um lugar feito para elas",
+  "dia": "Quinta",
+  "hora": "19h30",
+  "imagem": {
+    "uso": "foto",
+    "origem": "fotos do Culto Kids enviadas pelo dono em 2026-12-03 (REF-I, fora do git)",
+    "pessoas": "crianças identificáveis",
+    "autorizacao": "declarada pelo social media em 2026-12-03; termo dos responsáveis a anexar (RS-03)",
+    "divulgacao_ia": false,
+    "arquivos": [
+      "REF-I-culto-kids-02-menino-hang-loose-sala.jpg"
+    ]
+  },
+  "rodape": "Rua General Roca, 340 · Tijuca",
+  "hipotese": "Foto real da criançada convida mais as famílias que ilustração"
+}

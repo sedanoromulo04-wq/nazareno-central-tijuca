@@ -1,0 +1,40 @@
+{
+  "id": "kk4",
+  "familia": "C",
+  "paleta": {
+    "fundo": "#C8202A",
+    "texto": "#FFFFFF",
+    "leve": "#FBE3A0"
+  },
+  "foto_cima": "../../../saidas/culto-kids-referencia/REF-I-culto-kids-02-menino-hang-loose-sala.jpg",
+  "foto_baixo": "../../../saidas/culto-kids-referencia/REF-I-culto-kids-01-turma-na-cozinha.jpg",
+  "titulo": [
+    [
+      [
+        "Culto",
+        0
+      ],
+      [
+        "Kids",
+        1
+      ]
+    ]
+  ],
+  "apoio": "Traga a criançada",
+  "linha": "Quinta · 19h30",
+  "foco_cima": 0.3,
+  "foco_baixo": 0.5,
+  "imagem": {
+    "uso": "foto",
+    "origem": "fotos do Culto Kids enviadas pelo dono em 2026-12-03 (REF-I, fora do git)",
+    "pessoas": "crianças identificáveis",
+    "autorizacao": "declarada pelo social media em 2026-12-03; termo dos responsáveis a anexar (RS-03)",
+    "divulgacao_ia": false,
+    "arquivos": [
+      "REF-I-culto-kids-02-menino-hang-loose-sala.jpg",
+      "REF-I-culto-kids-01-turma-na-cozinha.jpg"
+    ]
+  },
+  "rodape": "Rua General Roca, 340 · Tijuca",
+  "hipotese": "Foto real da criançada convida mais as famílias que ilustração"
+}

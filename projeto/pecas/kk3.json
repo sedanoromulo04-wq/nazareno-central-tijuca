@@ -1,0 +1,40 @@
+{
+  "id": "kk3",
+  "familia": "C",
+  "paleta": {
+    "fundo": "#F6D54A",
+    "texto": "#C8202A",
+    "leve": "#1B2A5C"
+  },
+  "foto_cima": "../../../saidas/culto-kids-referencia/REF-I-culto-kids-01-turma-na-cozinha.jpg",
+  "foto_baixo": "../../../saidas/culto-kids-referencia/REF-I-culto-kids-02-menino-hang-loose-sala.jpg",
+  "titulo": [
+    [
+      [
+        "Culto",
+        0
+      ],
+      [
+        "Kids",
+        1
+      ]
+    ]
+  ],
+  "apoio": "Criança também adora",
+  "linha": "Quinta · 19h30",
+  "foco_cima": 0.45,
+  "foco_baixo": 0.3,
+  "imagem": {
+    "uso": "foto",
+    "origem": "fotos do Culto Kids enviadas pelo dono em 2026-12-03 (REF-I, fora do git)",
+    "pessoas": "crianças identificáveis",
+    "autorizacao": "declarada pelo social media em 2026-12-03; termo dos responsáveis a anexar (RS-03)",
+    "divulgacao_ia": false,
+    "arquivos": [
+      "REF-I-culto-kids-01-turma-na-cozinha.jpg",
+      "REF-I-culto-kids-02-menino-hang-loose-sala.jpg"
+    ]
+  },
+  "rodape": "Rua General Roca, 340 · Tijuca",
+  "hipotese": "Foto real da criançada convida mais as famílias que ilustração"
+}

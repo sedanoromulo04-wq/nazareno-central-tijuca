@@ -130,3 +130,10 @@ Pedido do dono: as variações precisam partir dos dois posts sequenciais do lin
 Decisão: 6 carrosséis (capa + colagem), 4:5, paletas petróleo, vinho, violeta e ouro, com fotos REF-G. Parte-se do **padrão** (REF-H em `projeto/design/referencias.md`), nunca do conteúdo: texto, selo, endereço e fotos são nossos. Fontes novas, ambas OFL e guardadas em `referencia/minha-empresa/motor-igreja/fontes/`: Gloock (título) e Outfit (apoio e horário). Texto por código, sem imagem gerada por IA, custo zero.
 Regra de capa: só foto **sem rosto sob o título** (costas ou palco); os rostos ficam na colagem do slide 2. Fotos de menores (01, 06, 08) fora (RS-03).
 Provisório: o `confrontar.py` não conhece a família "F+K" de carrossel; a conferência foi visual. Autorização de imagem (P-21/P-13) segue pendente: 5 dos 6 carrosséis levam a faixa de prova interna.
+
+### D-025 · 2026-12-03 · Culto Kids com as crianças, a pedido do social media
+Pedido do dono (social media): fazer a arte do Culto Kids com as 2 fotos enviadas, com crianças, por ele ter a autorização.
+Decisão: 4 artes de feed (KK1 e KK2 em V, KK3 e KK4 em C), 2 carrosséis no padrão da REF-H (KC1 e KC2) e 1 story do KK1. Texto por código, sem IA. As fotos das crianças ficam **só em `saidas/culto-kids-referencia/` (fora do git)**; o repositório guarda código e specs. O gerador corrige a rotação do iPhone (EXIF) uma vez, ao salvar as fotos.
+Autorização: declarada pelo social media; as specs registram "termo dos responsáveis a anexar" (RS-03). Sem faixa de prova interna por esse motivo, mas o termo ainda precisa existir antes de publicar.
+Assunção a confirmar: Culto Kids na **quinta, 19h30**, junto do culto (`DIA`/`HORA` em `arte_kids.py`). Nome "Culto Kids" também a confirmar.
+Capa de carrossel com rosto: título desce (topo 650, escala 0,8) e o "19H30" gigante é dispensado, para não cobrir o rosto.

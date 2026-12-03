@@ -1,0 +1,31 @@
+{
+  "id": "kc1",
+  "familia": "F+K (carrossel de 2 slides)",
+  "formato": "carrossel_4x5",
+  "paleta": "kids",
+  "rodape": "Rua General Roca, 340 · Tijuca",
+  "textos": {
+    "linha1": "CULTO",
+    "linha2": "KIDS",
+    "sub": "toda quinta-feira",
+    "legenda": "CRIANÇAS DE TODAS AS IDADES",
+    "t1": "ESTA QUINTA,",
+    "t2": [
+      "TRAGA A",
+      "CRIANÇADA"
+    ],
+    "t3": "19H30"
+  },
+  "imagem": {
+    "uso": "foto",
+    "origem": "fotos do Culto Kids enviadas pelo dono em 2026-12-03 (REF-I, fora do git)",
+    "pessoas": "crianças identificáveis",
+    "autorizacao": "declarada pelo social media em 2026-12-03; termo dos responsáveis a anexar (RS-03)",
+    "divulgacao_ia": false,
+    "arquivos": [
+      "REF-I-culto-kids-01-turma-na-cozinha.jpg",
+      "REF-I-culto-kids-02-menino-hang-loose-sala.jpg"
+    ]
+  },
+  "referencia_de_padrao": "REF-H (padrão do carrossel do perfil de referência)"
+}

@@ -15,7 +15,9 @@ def serif(px): return ImageFont.truetype(FD + "Gloock-Regular.ttf", px)
 def sans(px, peso=400):
     f = ImageFont.truetype(FD + "Outfit[wght].ttf", px); f.set_variation_by_axes([peso]); return f
 def inter(px): return ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-SemiBold.otf", px)
-def foto(n): return glob.glob(os.path.join(R, f"projeto/design/referencias/REF-G-culto-quinta-{n:02d}-*.jpg"))[0]
+def foto(n):
+    if isinstance(n, str): return n
+    return glob.glob(os.path.join(R, f"projeto/design/referencias/REF-G-culto-quinta-{n:02d}-*.jpg"))[0]
 def hexc(h, a=255): h = h.lstrip("#"); return (int(h[:2], 16), int(h[2:4], 16), int(h[4:], 16), a)
 CREME = hexc("#F2EEE3")
 SELO = Image.open(os.path.join(R, "projeto/design/assets/selo-provisorio.png")).convert("RGBA")
@@ -26,6 +28,8 @@ PALETAS = {
  "petroleo": dict(sombra="#030A1C", meio="#0E4F6B", alto="#A9D4D0", topo="#6FA9AE", base="#040A1C", brilho="#9FD6D2"),
  "vinho":    dict(sombra="#14040A", meio="#6B1424", alto="#EBBBA3", topo="#BC5C60", base="#12040A", brilho="#F0A890"),
  "violeta":  dict(sombra="#060818", meio="#2B2A8C", alto="#B9B7F2", topo="#7276D6", base="#05061A", brilho="#A6A8F5"),
+ "kids":     dict(sombra="#1F0A06", meio="#B3262B", alto="#F6D54A", topo="#F2C94C", base="#7A1218", brilho="#FFE27A"),
+ "kidsazul": dict(sombra="#071433", meio="#1D4FB0", alto="#F6D54A", topo="#F6D54A", base="#0B1B4A", brilho="#FFE27A"),
  "ouro":     dict(sombra="#120C04", meio="#7A5418", alto="#F0D39E", topo="#D9AE62", base="#120C04", brilho="#F5D690"),
 }
 
@@ -35,7 +39,7 @@ def cobrir(im, w, h, foco=(0.5, 0.5)):
     x = int(min(max(foco[0] * im.width - w / 2, 0), im.width - w)); y = int(min(max(foco[1] * im.height - h / 2, 0), im.height - h))
     return im.crop((x, y, x + w, y + h))
 
-FORCA = {'petroleo': 0.62, 'vinho': 0.8, 'violeta': 0.7, 'ouro': 0.9}
+FORCA = {'kids': 0.85, 'kidsazul': 0.85, 'petroleo': 0.62, 'vinho': 0.8, 'violeta': 0.7, 'ouro': 0.9}
 def duotone(im, p, forca=0.62):
     g = ImageOps.autocontrast(im.convert("L"), cutoff=1)
     d = ImageOps.colorize(g, hexc(p["sombra"])[:3], hexc(p["alto"])[:3], mid=hexc(p["meio"])[:3])
@@ -71,7 +75,7 @@ def banner(im, rosto):
 
 def capa(v):
     p = PALETAS[v["paleta"]]
-    im = duotone(cobrir(Image.open(foto(v["capa"])).convert("RGB"), W, H, v.get("foco", (0.5, 0.45))), p, FORCA[v["paleta"]]).convert("RGBA")
+    im = duotone(cobrir(Image.open(foto(v["capa"])).convert("RGB"), W, H, v.get("foco", (0.5, 0.45))), p, v.get("forca", FORCA[v["paleta"]])).convert("RGBA")
     # foto clara demais é escurecida até a luminância média ficar baixa (contraste do título)
     lum = sum(ImageOps.grayscale(im.convert("RGB")).resize((64, 80)).getdata()) / (64 * 80 * 255)
     if lum > 0.30: im = Image.blend(Image.new("RGBA", (W, H), hexc(p["sombra"])), im, 0.30 / lum)
@@ -80,12 +84,15 @@ def capa(v):
     ov = Image.new("RGBA", (W, H), hexc(p["sombra"], 255)); ov.putalpha(sc.resize((W, H))); im = Image.alpha_composite(im, ov)
     im = Image.alpha_composite(im, vazamento(p))
     # horário gigante cortado na base
-    big = Image.new("RGBA", (W, H), (0, 0, 0, 0)); bd = ImageDraw.Draw(big)
-    px = 400
-    while sans(px, 330).getlength("19H30") < 1190: px += 8
-    fb = sans(px, 330); bb = bd.textbbox((0, 0), "19H30", font=fb); wb = bb[2] - bb[0]
-    bd.text(((W - wb) / 2 - bb[0], 1105 - bb[1]), "19H30", font=fb, fill=hexc(p["alto"], 92))
-    im = Image.alpha_composite(im, big)
+    GIG = v.get("gigante", "19H30")
+    if GIG:
+        big = Image.new("RGBA", (W, H), (0, 0, 0, 0)); bd = ImageDraw.Draw(big)
+        px = 400
+        GIG = v.get("gigante", "19H30")
+        while GIG and sans(px, 330).getlength(GIG) < 1190: px += 8
+        fb = sans(px, 330); bb = bd.textbbox((0, 0), GIG, font=fb); wb = bb[2] - bb[0]
+        bd.text(((W - wb) / 2 - bb[0], 1105 - bb[1]), GIG, font=fb, fill=hexc(p["alto"], 92))
+        im = Image.alpha_composite(im, big)
     d = ImageDraw.Draw(im, "RGBA")
     im.alpha_composite(SELO.resize((132, 132), Image.LANCZOS), (58, 70))
     for i, ln in enumerate(RODAPE): texto(d, (W - 58, 82 + i * 34), ln, sans(25, 500), CREME, ancora="r")
@@ -94,9 +101,10 @@ def capa(v):
     def ajusta(t, maxw, px=360):
         while serif(px).getlength(t) > maxw: px -= 4
         return serif(px)
-    f1 = ajusta(v["linha1"], 900); f2 = ajusta(v["linha2"], 1000)
+    esc = v.get("escala", 1.0)
+    f1 = ajusta(v["linha1"], 900 * esc); f2 = ajusta(v["linha2"], 1000 * esc)
     b1 = d.textbbox((0, 0), v["linha1"], font=f1); b2 = d.textbbox((0, 0), v["linha2"], font=f2)
-    topo = 430; gap = 46
+    topo = v.get("topo", 430); gap = 46
     texto(d, (cx, topo - b1[1]), v["linha1"], f1, CREME, ancora="c")
     y2 = topo + (b1[3] - b1[1]) + gap
     texto(d, (cx, y2 - b2[1]), v["linha2"], f2, CREME, ancora="c")
@@ -105,7 +113,7 @@ def capa(v):
     ysub = y2 + (b2[3] - b2[1]) + 36
     texto(d, (cx, ysub), v["sub"], sans(78, 480), CREME, ancora="c")
     im = grao(im)
-    banner(im, v["capa"] not in SEM_ROSTO)
+    banner(im, v["capa"] not in SEM_ROSTO and not v.get("sem_banner"))
     return im.convert("RGB")
 
 def moldura(im, caixa, raio=44, sombra=True):
@@ -113,6 +121,10 @@ def moldura(im, caixa, raio=44, sombra=True):
     return im, (x0, y0, w, h, raio)
 
 def colar(base, ph, x, y, w, h, raio, foco):
+    if len(foco) == 3:  # (fx, fy, zoom): recorta antes de cobrir
+        cw, ch = int(ph.width / foco[2]), int(ph.height / foco[2])
+        x0 = int(min(max(foco[0] * ph.width - cw / 2, 0), ph.width - cw)); y0 = int(min(max(foco[1] * ph.height - ch / 2, 0), ph.height - ch))
+        ph = ph.crop((x0, y0, x0 + cw, y0 + ch)); foco = (0.5, 0.5)
     f = cobrir(ph, w, h, foco).convert("RGBA")
     m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, w - 1, h - 1), radius=raio, fill=255)
     sh = Image.new("RGBA", (w + 120, h + 120), (0, 0, 0, 0)); sh.paste((0, 0, 0, 150), (60, 66, 60 + w, 66 + h), m)
@@ -145,32 +157,37 @@ def slide2(v):
         texto(d, (254, y), ln, sans(40, 700), CREME); y += 50
     texto(d, (254, y + 6), v["t3"], sans(40, 300), CREME)
     im = grao(im, 7)
-    banner(im, any(n not in SEM_ROSTO for n in v["colagem"]))
+    banner(im, any(n not in SEM_ROSTO for n in v["colagem"]) and not v.get("sem_banner"))
     return im.convert("RGB")
 
-VARS = [  # capa: só foto sem rosto sob o título (costas, palco); rostos ficam na colagem do slide 2
- dict(id="qvc1", paleta="petroleo", capa=15, foco=(0.5, 0.5), colagem=[13, 16, 3], focos=[(0.5, 0.5), (0.5, 0.45), (0.5, 0.45)]),
- dict(id="qvc2", paleta="petroleo", capa=13, foco=(0.5, 0.45), colagem=[15, 4, 10], focos=[(0.5, 0.55), (0.45, 0.45), (0.5, 0.45)]),
- dict(id="qvc3", paleta="vinho", capa=7, foco=(0.42, 0.5), colagem=[2, 4, 12], focos=[(0.55, 0.3), (0.45, 0.4), (0.5, 0.4)]),
- dict(id="qvc4", paleta="vinho", capa=13, foco=(0.5, 0.5), colagem=[9, 16, 5], focos=[(0.35, 0.4), (0.5, 0.45), (0.4, 0.3)]),
- dict(id="qvc5", paleta="violeta", capa=7, foco=(0.78, 0.5), colagem=[5, 4, 15], focos=[(0.4, 0.4), (0.45, 0.45), (0.5, 0.5)]),
- dict(id="qvc6", paleta="ouro", capa=15, foco=(0.5, 0.45), colagem=[11, 10, 13], focos=[(0.5, 0.3), (0.5, 0.42), (0.45, 0.5)]),
-]
-COPY = dict(linha1="QUINTA", ligacao="da", linha2="VITÓRIA", sub="toda quinta-feira",
-            legenda="LOUVOR · PALAVRA · COMUNHÃO", t1="ESTA QUINTA,", t2=["VEM ADORAR", "COM A GENTE"], t3="19H30")
-for v in VARS:
-    v.update(COPY)
-    a, b = capa(v), slide2(v)
-    a.save(os.path.join(OUT, v["id"] + "-1-capa.png")); b.save(os.path.join(OUT, v["id"] + "-2-colagem.png"))
-    ns = [v["capa"]] + v["colagem"]; sem = all(n in SEM_ROSTO for n in ns)
-    spec = {"id": v["id"], "familia": "F+K (carrossel de 2 slides)", "formato": "carrossel_4x5", "paleta": v["paleta"],
-            "rodape": "Rua General Roca, 340 · Tijuca",
-            "textos": {k: v[k] for k in ("linha1", "ligacao", "linha2", "sub", "legenda", "t1", "t2", "t3")},
-            "imagem": {"uso": "foto", "origem": "fotos de culto enviadas pelo dono em 2026-12-03 (REF-G)",
-                       "pessoas": "de costas/sem rosto" if sem else "rosto visível",
-                       "autorizacao": "n/a" if sem else "pendente (P-21/P-13)", "divulgacao_ia": False,
-                       "arquivos": [os.path.basename(foto(n)) for n in ns]},
-            "referencia_de_padrao": "carrossel de 2 slides do perfil de referência (post enviado pelo dono em 2026-12-03); só o padrão, nada do conteúdo",
-            "prova_interna": not sem}
-    json.dump(spec, open(os.path.join(R, "projeto/pecas", v["id"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    print("ok", v["id"])
+def principal():
+    VARS = [  # capa: só foto sem rosto sob o título (costas, palco); rostos ficam na colagem do slide 2
+     dict(id="qvc1", paleta="petroleo", capa=15, foco=(0.5, 0.5), colagem=[13, 16, 3], focos=[(0.5, 0.5), (0.5, 0.45), (0.5, 0.45)]),
+     dict(id="qvc2", paleta="petroleo", capa=13, foco=(0.5, 0.45), colagem=[15, 4, 10], focos=[(0.5, 0.55), (0.45, 0.45), (0.5, 0.45)]),
+     dict(id="qvc3", paleta="vinho", capa=7, foco=(0.42, 0.5), colagem=[2, 4, 12], focos=[(0.55, 0.3), (0.45, 0.4), (0.5, 0.4)]),
+     dict(id="qvc4", paleta="vinho", capa=13, foco=(0.5, 0.5), colagem=[9, 16, 5], focos=[(0.35, 0.4), (0.5, 0.45), (0.4, 0.3)]),
+     dict(id="qvc5", paleta="violeta", capa=7, foco=(0.78, 0.5), colagem=[5, 4, 15], focos=[(0.4, 0.4), (0.45, 0.45), (0.5, 0.5)]),
+     dict(id="qvc6", paleta="ouro", capa=15, foco=(0.5, 0.45), colagem=[11, 10, 13], focos=[(0.5, 0.3), (0.5, 0.42), (0.45, 0.5)]),
+    ]
+    COPY = dict(linha1="QUINTA", ligacao="da", linha2="VITÓRIA", sub="toda quinta-feira",
+                legenda="LOUVOR · PALAVRA · COMUNHÃO", t1="ESTA QUINTA,", t2=["VEM ADORAR", "COM A GENTE"], t3="19H30")
+    for v in VARS:
+        v.update(COPY)
+        a, b = capa(v), slide2(v)
+        a.save(os.path.join(OUT, v["id"] + "-1-capa.png")); b.save(os.path.join(OUT, v["id"] + "-2-colagem.png"))
+        ns = [v["capa"]] + v["colagem"]; sem = all(n in SEM_ROSTO for n in ns)
+        spec = {"id": v["id"], "familia": "F+K (carrossel de 2 slides)", "formato": "carrossel_4x5", "paleta": v["paleta"],
+                "rodape": "Rua General Roca, 340 · Tijuca",
+                "textos": {k: v[k] for k in ("linha1", "ligacao", "linha2", "sub", "legenda", "t1", "t2", "t3")},
+                "imagem": {"uso": "foto", "origem": "fotos de culto enviadas pelo dono em 2026-12-03 (REF-G)",
+                           "pessoas": "de costas/sem rosto" if sem else "rosto visível",
+                           "autorizacao": "n/a" if sem else "pendente (P-21/P-13)", "divulgacao_ia": False,
+                           "arquivos": [os.path.basename(foto(n)) for n in ns]},
+                "referencia_de_padrao": "carrossel de 2 slides do perfil de referência (post enviado pelo dono em 2026-12-03); só o padrão, nada do conteúdo",
+                "prova_interna": not sem}
+        json.dump(spec, open(os.path.join(R, "projeto/pecas", v["id"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        print("ok", v["id"])
+
+
+if __name__ == "__main__":
+    principal()
