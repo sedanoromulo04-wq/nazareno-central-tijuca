@@ -29,3 +29,6 @@ __pycache__/
 !projeto/design/assets/
 !projeto/design/assets/*
 drive
+
+# Saídas renderizadas para aprovação (geradas pelo script; peso fora do git)
+saidas/
