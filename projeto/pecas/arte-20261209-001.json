@@ -1,0 +1,35 @@
+{
+  "arte_id": "arte-20261209-001",
+  "evento_tipo": "evento_especial",
+  "formato": "paisagem_16x9",
+  "familia": "K",
+  "paleta": {
+    "base_topo": "#02040F",
+    "base_meio": "#0A101D",
+    "feixe": "#5A808B",
+    "texto": "#EDECE1",
+    "acento": "#FFD84A"
+  },
+  "textos": {
+    "kicker": "[KICKER · EX.: JNI CENTRAL DA TIJUCA]",
+    "titulo": "[NOME DO EVENTO]",
+    "apoio": "[FRASE DE APOIO EM UMA OU DUAS LINHAS]",
+    "data": "[DATA]",
+    "horario": "[HORÁRIO]",
+    "local": "[LOCAL]",
+    "chamada": "[CHAMADA]"
+  },
+  "slots_max": {"kicker": 40, "titulo": 22, "apoio": 70, "data": 18, "horario": 8, "local": 48, "chamada": 30},
+  "imagens": [
+    {"papel": "moldura_a", "ref": "saidas/banner-evento-referencia/F2-casal-jni.jpg", "recorte": [0.14, 0.10, 0.85, 0.80],
+     "origem": "drive", "pessoas_identificaveis": "sim", "autorizacao_imagem": "confirmada", "obs": "declarada pelo dono (D-036); termo a anexar; idade do casal a confirmar"},
+    {"papel": "moldura_b", "ref": "saidas/banner-evento-referencia/F1-camiseta-verde.jpg", "recorte": [0.0, 0.02, 0.732, 0.463],
+     "origem": "drive", "pessoas_identificaveis": "sim", "autorizacao_imagem": "confirmada", "obs": "bebê e rapaz de trás fora do recorte (RS-03, D-036)"},
+    {"papel": "moldura_c", "ref": "saidas/banner-evento-referencia/F3-selfie.jpg", "recorte": [0.06, 0.05, 0.88, 0.80],
+     "origem": "drive", "pessoas_identificaveis": "sim", "autorizacao_imagem": "confirmada", "obs": "declarada pelo dono (D-036); termo a anexar"}
+  ],
+  "fundo": {"origem": "codigo", "obs": "Flow não conectado (P-27); placa de fundo por IA entra depois, sem texto e sem rosto"},
+  "divulgacao_ia": false,
+  "hipotese": "[a definir com o dono]",
+  "metrica": "[a definir com o dono]"
+}
