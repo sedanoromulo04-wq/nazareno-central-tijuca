@@ -76,34 +76,46 @@ def quebrar(d, t, f, max_w):
     return ls + ([at] if at else [])
 
 def textos(base, s):
-    d = ImageDraw.Draw(base); p, tx = s["paleta"], s["textos"]
+    p, tx = s["paleta"], s["textos"]
     creme, ac = hexc(p["texto"]), hexc(p["acento"]); X, LARG = 120, 700
-    caixas = {}
-    y = 170
-    f = F("Poppins-SemiBold.ttf", 26); esp(d, (X, y), tx["kicker"].upper(), f, ac, 5); caixas["kicker"] = (X, y, X + LARG, y + 34)
-    y += 70
+    camada = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(camada)
+    caixas, estouro = {}, []
+    y = 0
+    if tx.get("kicker"):
+        f = F("Poppins-SemiBold.ttf", 26); esp(d, (X, y), tx["kicker"].upper(), f, ac, 5); caixas["kicker"] = (X, y, X + LARG, y + 34); y += 64
+    t0 = y
     linhas = quebrar(d, tx["titulo"].upper(), F("Anton-Regular.ttf", 168), LARG)
+    px = 168 if len(linhas) <= 2 else 128
     if len(linhas) > 2: linhas = quebrar(d, tx["titulo"].upper(), F("Anton-Regular.ttf", 128), LARG)
-    px = 168 if len(linhas) <= 2 and all(d.textlength(l, font=F("Anton-Regular.ttf", 168)) <= LARG for l in linhas) else 128
+    if len(linhas) > 3: estouro.append("titulo passa de 3 linhas")
     for l in linhas:
         ft = caber(d, l, "Anton-Regular.ttf", LARG, px)
         d.text((X - 4, y), l, font=ft, fill=creme); fundo_l = d.textbbox((X - 4, y), l, font=ft)[3]; y += int(ft.size * 1.0)
-    y = fundo_l; caixas["titulo"] = (X, 260, X + LARG, y)
+    y = fundo_l; caixas["titulo"] = (X, t0, X + LARG, y); y += 30
+    fa = F("Poppins-Regular.ttf", 30)
+    la = quebrar(d, tx["apoio"], fa, LARG - 40)
+    if tx.get("destaque"):
+        fd = F("Poppins-SemiBold.ttf", 34); ld = quebrar(d, tx["destaque"], fd, LARG - 20)
+    else: ld = []
+    if len(la) + len(ld) > 3: estouro.append("apoio + destaque passam de 3 linhas")
+    for l in la: d.text((X, y), l, font=fa, fill=creme[:3] + (215,)); y += 44
+    for l in ld: d.text((X, y), l, font=fd, fill=ac); y += 50
     y += 30
-    fa = F("Poppins-Regular.ttf", 32)
-    for l in quebrar(d, tx["apoio"], fa, LARG - 60)[:2]:
-        d.text((X, y), l, font=fa, fill=creme[:3] + (215,)); y += 46
-    y += 34
     fp = F("Poppins-SemiBold.ttf", 34); rot = f'{tx["data"]}  ·  {tx["horario"]}'.upper()
     pw = d.textlength(rot, font=fp) + 64
     d.rounded_rectangle((X, y, X + pw, y + 68), radius=34, fill=ac); d.text((X + 32, y + 13), rot, font=fp, fill=hexc("#0A101D"))
-    caixas["pilula"] = (X, y, X + pw, y + 68)
-    y += 100
-    fl = F("Poppins-Medium.ttf", 26); esp(d, (X, y), tx["local"].upper(), fl, creme, 3)
-    y += 74
-    d.line((X, y, X + 56, y), fill=ac, width=3)
-    fc = F("Poppins-Medium.ttf", 28); d.text((X + 76, y - 20), tx["chamada"], font=fc, fill=creme)
-    caixas["chamada"] = (X, y - 20, X + LARG, y + 20)
+    caixas["pilula"] = (X, y, X + pw, y + 68); y += 100
+    fl = F("Poppins-Medium.ttf", 28)
+    for k in ("valor", "atividades", "local"):
+        if not tx.get(k): continue
+        d.line((X, y + 20, X + 40, y + 20), fill=ac, width=3)
+        d.text((X + 58, y), tx[k], font=fl, fill=creme)
+        if d.textlength(tx[k], font=fl) > LARG - 58: estouro.append(f"{k} passa da coluna")
+        caixas[k] = (X, y, X + LARG, y + 40); y += 54
+    dy = int((H - y) / 2)                                    # centra o bloco na altura
+    base.alpha_composite(camada, (0, dy))
+    caixas = {k: (a0, b0 + dy, c0, e0 + dy) for k, (a0, b0, c0, e0) in caixas.items()}
+    caixas["_estouro"] = estouro
     return caixas
 
 def gerar(spec_path, fundo=None):
@@ -128,7 +140,8 @@ def conferir(out, molduras, caixas, s):
     if im.size != (W, H): falhas.append(f"proporção {im.size}")
     for k, v in s["textos"].items():
         if len(v) > s["slots_max"].get(k, 999): falhas.append(f"slot {k} com {len(v)} > {s['slots_max'][k]}")
-        if v.startswith("["): falhas.append(f"slot {k} ainda é campo marcado")
+        if "[" in v or "?" in v: falhas.append(f"slot {k} ainda é campo marcado")
+    falhas += caixas.pop("_estouro", [])
     for k, (x0, y0, x1, y1) in list(caixas.items()) + list(molduras.items()):
         if x0 < SEGURA or y0 < SEGURA * 0.5 or x1 > W - SEGURA * 0.5 or y1 > H - SEGURA * 0.3: falhas.append(f"{k} fora da zona segura {x0, y0, x1, y1}")
     def lum(c):
