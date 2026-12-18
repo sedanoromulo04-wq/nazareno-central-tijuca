@@ -68,24 +68,14 @@ def gerar(spec_path):
     base.alpha_composite(sl, (sx0, sy - sl.height // 2))
     caixas = {"selo": (sx0, sy - sl.height // 2, sx0 + sl.width, sy + sl.height // 2)}
     d = ImageDraw.Draw(base)
-    # título: "CANTATA de" acima, "NATAL" grande, com o "T" em ouro (linha da referência)
-    y = sy + sl.height // 2 + cm(2.6)
-    f1, fde = F("Prata-Regular.ttf", 190), F("Prata-Regular.ttf", 92)
-    l1, lde = tx["linha_1"].upper(), tx["ligacao"]
-    w1, wde = d.textlength(l1, font=f1), d.textlength(lde, font=fde)
-    x = (W - (w1 + 26 + wde)) / 2
-    d.text((x, y), l1, font=f1, fill=tuple(creme)); d.text((x + w1 + 26, y + 82), lde, font=fde, fill=tuple(creme))
-    y1 = y
-    y += 230
-    l2 = tx["linha_2"].upper()
-    f2 = F("Prata-Regular.ttf", 520)
-    while d.textlength(l2, font=f2) > W - 2 * MARGEM - cm(2.4): f2 = F("Prata-Regular.ttf", f2.size - 10)
-    w2 = d.textlength(l2, font=f2); x = (W - w2) / 2
-    meio = len(l2) // 2                                                                   # letra central em ouro (o "T" de NATAL)
-    for i, ch in enumerate(l2):
-        d.text((x, y), ch, font=f2, fill=tuple(ouro if i == meio else creme)); x += d.textlength(ch, font=f2)
-    bb = d.textbbox(((W - w2) / 2, y), l2, font=f2)
-    caixas["titulo"] = (min((W - w1 - 26 - wde) / 2, bb[0]), y1, max((W + w1 + 26 + wde) / 2, bb[2]), bb[3])
+    # título em uma linha, centralizado, na caixa em que o dono escreveu (D-037)
+    t = tx["titulo"]
+    f = F("Prata-Regular.ttf", 300)
+    while d.textlength(t, font=f) > W - 2 * MARGEM - cm(3.0): f = F("Prata-Regular.ttf", f.size - 6)
+    y = sy + sl.height // 2 + cm(2.4)
+    bb = d.textbbox((W / 2, y), t, font=f, anchor="mt")
+    d.text((W / 2, y), t, font=f, fill=tuple(creme), anchor="mt")
+    caixas["titulo"] = bb
     out_dir = os.path.join(R, "saidas/cantata-natal"); os.makedirs(out_dir, exist_ok=True)
     png = os.path.join(out_dir, s["arte_id"] + ".png"); pdf = os.path.join(out_dir, s["arte_id"] + ".pdf")
     rgb = base.convert("RGB"); rgb.save(png, dpi=(DPI, DPI), optimize=True); rgb.save(pdf, resolution=DPI)

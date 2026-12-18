@@ -205,5 +205,6 @@ Atualização (mesmo dia): textos recebidos. Churrasco especial de aniversário 
 
 ### D-037 · 2026-12-18 · Capa A4 do roteiro da Cantata de Natal, com selo provisório tirado da arte de Natal
 Pedido do dono: capa do roteiro impresso da cantata de Natal, em A4, azul, com o logo da igreja centralizado e o título "Cantata de Natal". Referência: a arte "Culto de Natal" (story) enviada por ele (céu noturno, serifa de alto contraste, "T" em ouro).
+Ajuste do dono (mesmo dia): título em uma linha só, "Cantata de Natal", centralizado, com maiúsculas e minúsculas como ele escreveu.
 Decisão: gerador `projeto/ferramentas/capa_cantata_natal.py`, spec `projeto/pecas/capa-cantata-natal-2026.json`, saída PNG + PDF A4 a 300 dpi (2480×3508) em `saidas/cantata-natal/` (fora do git). Fundo por código, sem IA. Título em Prata, a mesma serifa já usada (D-028).
 Selo: o logo oficial segue ausente (P-19). Por escolha do dono, o selo foi **recortado da arte de Natal** (~184 px) e redesenhado em escala por código: o traço creme vira máscara por luminância, ampliada e limiarizada; o anel externo, que é um círculo geométrico, é redesenhado por código. Nada é gerado por IA. A capa é **prova**: para impressão final, trocar pelo arquivo oficial (P-19) e gerar de novo.

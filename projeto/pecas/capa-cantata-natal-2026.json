@@ -2,12 +2,30 @@
   "arte_id": "capa-cantata-natal-2026",
   "formato": "a4_retrato_300dpi",
   "uso": "impressao",
-  "textos": {"linha_1": "Cantata", "ligacao": "de", "linha_2": "Natal"},
-  "paleta": {"topo": "#030A16", "meio": "#0B1C30", "base": "#1E3A52", "texto": "#F4F1EA", "ouro": "#E4C390"},
+  "textos": {
+    "titulo": "Cantata de Natal"
+  },
+  "paleta": {
+    "topo": "#030A16",
+    "meio": "#0B1C30",
+    "base": "#1E3A52",
+    "texto": "#F4F1EA",
+    "ouro": "#E4C390"
+  },
   "selo": {
     "origem": "recorte da arte de Natal enviada pelo dono (provisório, P-19)",
     "ref": "saidas/cantata-natal/referencia/REF-natal-culto-story.jpg",
-    "centro_px": [142.7, 258.3], "raio_px": 92, "largura_cm": 6.5
+    "centro_px": [
+      142.7,
+      258.3
+    ],
+    "raio_px": 92,
+    "largura_cm": 6.5
   },
-  "imagem": {"uso": "nenhuma foto", "origem": "codigo", "pessoas": false, "divulgacao_ia": false}
+  "imagem": {
+    "uso": "nenhuma foto",
+    "origem": "codigo",
+    "pessoas": false,
+    "divulgacao_ia": false
+  }
 }
