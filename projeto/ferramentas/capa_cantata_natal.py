@@ -91,7 +91,8 @@ def gerar(spec_path):
     while d.textlength(t, font=f) > W - 2 * MARGEM - cm(3.0): f = F("Prata-Regular.ttf", f.size - 6)
     y = sy + sl.height // 2 + cm(2.4)
     bb = d.textbbox((W / 2, y), t, font=f, anchor="mt")
-    d.text((W / 2, y), t, font=f, fill=tuple(creme), anchor="mt")
+    cor_t = tuple(int(x) for x in hexc(p.get("titulo", p["texto"])))
+    d.text((W / 2, y), t, font=f, fill=cor_t, anchor="mt")
     caixas["titulo"] = bb
     out_dir = os.path.join(R, "saidas/cantata-natal"); os.makedirs(out_dir, exist_ok=True)
     png = os.path.join(out_dir, s["arte_id"] + ".png"); pdf = os.path.join(out_dir, s["arte_id"] + ".pdf")
@@ -115,7 +116,7 @@ def conferir(png, pdf, caixas, s):
         return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
     a = np.asarray(im.convert("RGB").crop(tuple(int(v) for v in caixas["titulo"]))).reshape(-1, 3).astype(float)
     fundo_t = np.median(a[(a @ [0.299, 0.587, 0.114]) < 80], axis=0)
-    cr = min((lum(hexc(s["paleta"][k])) + 0.05) / (lum(fundo_t) + 0.05) for k in ("texto", "ouro"))
+    cr = min((lum(hexc(s["paleta"][k])) + 0.05) / (lum(fundo_t) + 0.05) for k in ("texto", "titulo") if k in s["paleta"])
     if cr < 4.5: f.append(f"contraste {cr:.1f} < 4,5")
     return f, round(cr, 1)
 
