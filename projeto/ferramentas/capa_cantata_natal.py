@@ -55,13 +55,30 @@ def selo(s, largura_px, creme):
     out.alpha_composite(cor)
     return out
 
+def logo_recortado(lg, largura_px, creme):
+    """Logo branco sobre azul chapado (arte de Ação Social): alfa pela menor das três cores (o azul tem R baixo),
+    ampliado e limiarizado para a borda ficar limpa. O desenho é o do arquivo de origem; nada é recriado (D-037)."""
+    ref = Image.open(os.path.join(R, lg["ref"])).convert("RGB").crop(tuple(lg["caixa"]))
+    a = np.asarray(ref).astype(np.float32).min(axis=2)
+    a = np.clip((a - 125) / (235 - 125), 0, 1)
+    k = largura_px / ref.width; alt = round(ref.height * k)
+    m = Image.fromarray((a * 255).astype(np.uint8)).resize((largura_px, alt), Image.BICUBIC)
+    m = m.filter(ImageFilter.GaussianBlur(k * 0.3))
+    v = np.asarray(m).astype(np.float32) / 255
+    v = np.clip((v - 0.32) / 0.22, 0, 1); v = v * v * (3 - 2 * v)
+    out = Image.new("RGBA", (largura_px, alt), tuple(creme) + (0,))
+    out.putalpha(Image.fromarray((v * 255).astype(np.uint8)))
+    bb = out.getchannel("A").getbbox()                                                    # corta o vazio em volta
+    return out.crop(bb)
+
 def gerar(spec_path):
     s = json.load(open(spec_path)); p = s["paleta"]; tx = s["textos"]
     creme = [int(x) for x in hexc(p["texto"])]; ouro = [int(x) for x in hexc(p["ouro"])]
-    lw = cm(s["selo"]["largura_cm"])
+    marca = s.get("logo") or s["selo"]
+    lw = cm(marca["largura_cm"])
     sy = round(H * 0.40)                                                                  # centro do selo
     base = fundo(p, sy)
-    sl = selo(s["selo"], lw, creme)
+    sl = logo_recortado(s["logo"], lw, creme) if s.get("logo") else selo(s["selo"], lw, creme)
     sx0 = (W - sl.width) // 2
     sombra = Image.new("RGBA", sl.size, (0, 0, 0, 0)); sombra.putalpha(sl.getchannel("A").point(lambda v: v // 3))
     base.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(30)), (sx0, sy - sl.height // 2 + 14))

@@ -27,5 +27,16 @@
     "origem": "codigo",
     "pessoas": false,
     "divulgacao_ia": false
+  },
+  "logo": {
+    "origem": "recorte do topo da arte de Ação Social enviada pelo dono (provisório, P-19)",
+    "ref": "saidas/cantata-natal/referencia/REF-acao-social.jpg",
+    "caixa": [
+      388,
+      8,
+      832,
+      128
+    ],
+    "largura_cm": 12.5
   }
 }
